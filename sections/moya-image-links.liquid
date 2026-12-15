@@ -1,0 +1,128 @@
+{% if section.blocks.size > 0 %}
+  <nav
+    class="moya-image-links"
+    aria-label="{{ section.settings.label | escape }}"
+    style="
+      background-color: {{ section.settings.background }};
+      color: {{ section.settings.text_color }};
+      --links-width: {{ section.settings.content_width }}px;
+      --links-height: {{ section.settings.image_height }}px;
+      --links-mobile-height: {{ section.settings.mobile_image_height }}px;
+      --links-columns: {{ section.blocks.size | at_most: 4 }};
+      --links-mobile-columns: {{ section.blocks.size | at_most: 2 }};
+      --links-top: {{ section.settings.padding_top }}px;
+      --links-bottom: {{ section.settings.padding_bottom }}px;
+    "
+  >
+    <ul role="list">
+      {% for block in section.blocks %}
+        {% liquid
+          assign item = block.settings
+          assign alt = item.image.alt | default: item.title | default: section.settings.label
+          if item.title != blank
+            assign alt = ''
+          endif
+          if item.image == blank and item.title == blank and request.design_mode == false
+            continue
+          endif
+        %}
+        <li {{ block.shopify_attributes }}>
+          {% if item.link != blank %}
+            <a class="moya-image-links__item" href="{{ item.link | escape }}">
+          {% else %}
+            <div class="moya-image-links__item">
+          {% endif %}
+            {% if item.image != blank %}
+              {{ item.image | image_url: width: 600 | image_tag: widths: '120, 240, 360, 480, 600', sizes: '(max-width: 650px) 44vw, 240px', loading: 'lazy', alt: alt }}
+            {% endif %}
+            {% if item.title != blank %}<span>{{ item.title | escape }}</span>{% endif %}
+          {% if item.link != blank %}</a>{% else %}</div>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+{% endif %}
+
+{% stylesheet %}
+  .moya-image-links {
+    padding: var(--links-top) 6% var(--links-bottom);
+    text-align: center;
+    font: 400 14px/1.35 var(--text-font-family);
+    letter-spacing: normal;
+  }
+  .moya-image-links > ul {
+    display: grid;
+    grid-template-columns: repeat(var(--links-columns), minmax(0, 1fr));
+    gap: 28px 24px;
+    max-width: var(--links-width);
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+  .moya-image-links__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .moya-image-links__item img {
+    width: 100%;
+    height: var(--links-height);
+    object-fit: contain;
+  }
+  .moya-image-links a:is(:hover, :focus-visible) span {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  @media (max-width: 650px) {
+    .moya-image-links { font-size: 15px; }
+    .moya-image-links > ul {
+      grid-template-columns: repeat(var(--links-mobile-columns), minmax(0, 1fr));
+      column-gap: 12px;
+    }
+    .moya-image-links__item { gap: 10px; }
+    .moya-image-links__item img { height: var(--links-mobile-height); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Moya Image Links",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "label", "label": "Accessibility label", "default": "Moya features" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#faf9f7" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#000000" },
+    { "type": "range", "id": "content_width", "label": "Maximum content width", "min": 640, "max": 1280, "step": 8, "unit": "px", "default": 856 },
+    { "type": "range", "id": "image_height", "label": "Desktop image height", "min": 40, "max": 200, "step": 2, "unit": "px", "default": 102 },
+    { "type": "range", "id": "mobile_image_height", "label": "Mobile image height", "min": 32, "max": 160, "step": 2, "unit": "px", "default": 70 },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 30 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 36 }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Image link",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Label" },
+        { "type": "url", "id": "link", "label": "Link", "info": "Choose a page or enter a section anchor, e.g. #science-touch." }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "Moya Image Links",
+    "blocks": [
+      { "type": "item", "settings": { "title": "Hugs & Gentle pats", "link": "#science-touch" } },
+      { "type": "item", "settings": { "title": "Warmth & Breathing", "link": "#science-warmth" } },
+      { "type": "item", "settings": { "title": "Conversation & Storytelling", "link": "#science-bedtime" } },
+      { "type": "item", "settings": { "title": "An easygoing AI friend", "link": "#science-conversation" } }
+    ]
+  }]
+}
+{% endschema %}

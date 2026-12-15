@@ -291,6 +291,12 @@
         "default": "#ffffff"
       },
       {
+        "type": "checkbox",
+        "id": "moya_header_overlay",
+        "label": "Allow header overlay on Moya heroes",
+        "default": false
+      },
+      {
         "type": "header",
         "content": "Footer"
       },
@@ -395,6 +401,13 @@
   {
     "name": "Typography",
     "settings": [
+      {
+        "type": "checkbox",
+        "id": "moya_albert_sans",
+        "label": "Use Albert Sans for headings and body",
+        "info": "Turn off to use the font pickers below.",
+        "default": true
+      },
       {
         "type": "header",
         "content": "Headings"
@@ -522,6 +535,18 @@
       {
         "type": "paragraph",
         "content": "Users who configured their preferences to minimize non-essential motion will automatically experience reduced animations."
+      },
+      {
+        "type": "select",
+        "id": "moya_smooth_scroll",
+        "label": "Smooth scrolling",
+        "options": [
+          { "value": "disabled", "label": "Disabled" },
+          { "value": "homepage", "label": "Homepage only" },
+          { "value": "all", "label": "Entire website" }
+        ],
+        "default": "homepage",
+        "info": "Smooths desktop scrolling. Open the storefront outside the theme editor to preview it. Touch scrolling stays native."
       },
       {
         "type": "checkbox",

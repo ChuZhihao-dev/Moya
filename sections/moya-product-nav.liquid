@@ -1,4 +1,3 @@
-{% render 'moya-fonts' %}
 {{ 'moya-product-nav.css' | asset_url | stylesheet_tag }}
 <script type="module" src='{{ 'moya-product-nav.js' | asset_url }}'></script>
 {% assign template_prefix = section.id | split: '__' | first %}

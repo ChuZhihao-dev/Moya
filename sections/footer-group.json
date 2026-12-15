@@ -17,7 +17,6 @@
         "feature_ReKddE": {
           "type": "feature",
           "settings": {
-            "icon": "warranty",
             "title": "<p>Warranty</p>",
             "description": "<p>Coverage you can count on.</p>"
           }
@@ -25,7 +24,6 @@
         "feature_Mndbjh": {
           "type": "feature",
           "settings": {
-            "icon": "secure",
             "title": "<p>Secure Checkout</p>",
             "description": "<p>Safe and secure payments.</p>"
           }
@@ -33,7 +31,6 @@
         "feature_jtgkFt": {
           "type": "feature",
           "settings": {
-            "icon": "returns",
             "title": "<p>Easy Returns</p>",
             "description": "<p>Simple, worry-free returns.</p>"
           }
@@ -41,7 +38,6 @@
         "feature_rPTiTU": {
           "type": "feature",
           "settings": {
-            "icon": "care",
             "title": "<p>Customer Care</p>",
             "description": "<p>We're here when you need us.</p>"
           }
@@ -60,7 +56,6 @@
         "background_color": "#f0f2f2",
         "title_color": "#003521",
         "text_color": "#003521",
-        "icon_color": "#003521",
         "divider_color": "#003521",
         "divider_opacity": 10
       }
@@ -68,6 +63,10 @@
     "moya_take_action_YtGkVm": {
       "type": "moya-take-action",
       "settings": {
+        "mode": "shop",
+        "anchor": "support",
+        "shop_label": "Shop Moya",
+        "shop_link": "/products/moya",
         "background_image": "shopify://shop_images/624af086ccb2e8a5136f6fce5225ebff5d0a9cf2.webp",
         "background_color": "#37584d",
         "overlay_color": "#000000",
@@ -85,8 +84,8 @@
         "media_label": "Media Inquiries:",
         "media_email": "media@Moya.com",
         "alignment": "center",
-        "padding_vertical": 120,
-        "padding_vertical_mobile": 72,
+        "padding_vertical": 90,
+        "padding_vertical_mobile": 45,
         "enable_animation": false,
         "animation_duration": 600,
         "animation_delay": 0

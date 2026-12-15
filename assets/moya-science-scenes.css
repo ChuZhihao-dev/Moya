@@ -1,0 +1,178 @@
+moya-science-scenes {
+  --scene-top: var(--sticky-area-height, 0px);
+  --scene-height: calc(100svh - var(--scene-top));
+  display: block;
+  position: relative;
+  isolation: isolate;
+  background: #211913;
+  color: #fff;
+  font-family: var(--text-font-family);
+  scroll-margin-top: var(--scene-top);
+}
+
+.moya-scenes__anchor {
+  display: block;
+  height: 0;
+  pointer-events: none;
+}
+moya-science-scenes.is-stacked > .moya-scenes__anchor {
+  position: absolute;
+  top: calc(var(--scene-height) * var(--scene-stop));
+}
+
+/* Without motion each panel stays in document flow, including oversized copy. */
+.moya-scenes__panel {
+  --scene-direction: to right;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  overflow: clip;
+  align-items: flex-start;
+  min-height: var(--scene-height);
+  padding: clamp(48px, 15svh, 160px) 5vw 72px;
+  background: #241d17;
+}
+.moya-scenes__panel--right {
+  --scene-direction: to left;
+  justify-content: flex-end;
+}
+moya-science-scenes.is-stacked {
+  height: calc(var(--scene-height) * var(--scene-length));
+}
+.is-stacked > .moya-scenes__stage {
+  position: sticky;
+  top: var(--scene-top);
+  height: var(--scene-height);
+  overflow: clip;
+  isolation: isolate;
+}
+.is-stacked > .moya-scenes__stage > .moya-scenes__panel {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+}
+.moya-scenes__media,
+.moya-scenes__media :is(img, video),
+.moya-scenes__panel::before,
+.moya-scenes__panel::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.moya-scenes__media { z-index: -2; }
+.moya-scenes__media :is(img, video) {
+  object-fit: cover;
+  object-position: var(--scene-focus) !important;
+}
+.moya-scenes__media video::-webkit-media-controls-start-playback-button { display: none !important; }
+.moya-scenes__media video:not(.has-frame) { opacity: 0; }
+.moya-scenes__panel::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(var(--scene-direction), #100e0c 0%, rgb(16 14 12 / .78) 26%, transparent 64%);
+  opacity: var(--scene-shade);
+}
+.moya-scenes__panel::after {
+  content: "";
+  pointer-events: none;
+  background: #130e09;
+  opacity: var(--scene-dim, 0);
+}
+.moya-scenes__copy {
+  width: min(34vw, 420px);
+  overflow-wrap: anywhere;
+  letter-spacing: normal;
+}
+.moya-scenes__copy h2 {
+  margin: 0;
+  font: 650 clamp(32px, 3.25vw, 46px)/1.08 var(--heading-font-family);
+  letter-spacing: -.035em;
+  color: inherit;
+  text-wrap: balance;
+  text-transform: none;
+}
+.moya-scenes__copy p {
+  margin: 0;
+  font: 400 clamp(17px, 1.35vw, 21px)/1.45 var(--text-font-family);
+  text-wrap: pretty;
+}
+.moya-scenes__copy h2 + p { margin-top: 16px; }
+.moya-scenes__chart {
+  width: min(100%, 310px);
+  margin: 24px 0 0;
+  padding: 16px 18px 12px;
+  background: rgb(255 255 255 / .065);
+  border: 1px solid rgb(255 255 255 / .2);
+  border-radius: 16px;
+}
+.moya-scenes__chart figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.moya-scenes__chart strong { font-weight: 600; }
+.moya-scenes__chart span { opacity: .84; font-size: 13px; }
+.moya-scenes__chart svg { display: block; width: 100%; margin-top: 10px; }
+
+@media (max-width: 749px) {
+  .moya-scenes__panel {
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 72px 6vw 80px;
+  }
+  .moya-scenes__media[data-landscape] {
+    height: 81%;
+    mask-image: linear-gradient(black 62%, transparent);
+  }
+  .moya-scenes__media :is(video, img) { object-position: var(--scene-mobile-focus) !important; }
+  .moya-scenes__panel::before {
+    background: linear-gradient(to top, #100d0b 0%, rgb(16 13 11 / .85) 34%, transparent 82%);
+  }
+  .moya-scenes__copy { width: min(100%, 420px); }
+  .moya-scenes__copy h2 { font-size: clamp(28px, 7.6vw, 34px); }
+  .moya-scenes__copy h2 + p { margin-top: 12px; }
+  .moya-scenes__copy p { font-size: 16px; }
+  .moya-scenes__chart { margin-top: 18px; padding: 12px 16px; }
+  .moya-scenes__chart svg { margin-top: 6px; }
+}
+
+/* The panel already travels a full screen. Keep the copy's own movement small. */
+@media (prefers-reduced-motion: no-preference) {
+  .is-stacked .moya-scenes__panel:not(.is-reading) .moya-scenes__copy { opacity: 0; }
+  .is-stacked .is-reading .moya-scenes__copy > h2 {
+    animation: moya-scene-enter .58s cubic-bezier(.22,.68,.28,1) backwards;
+  }
+  .is-stacked .is-reading .moya-scenes__copy > p {
+    --scene-rise: 8px;
+    animation: moya-scene-enter .56s cubic-bezier(.22,.68,.28,1) .09s backwards;
+  }
+  .is-stacked .is-reading .moya-scenes__chart {
+    animation: moya-scene-fade .46s ease-out .2s backwards;
+  }
+  .is-stacked .moya-scenes__chart svg:not(.is-drawing) :is(.moya-scenes__line, .moya-scenes__area) {
+    opacity: 0;
+  }
+  /* Use the same horizontal sweep for fill and stroke, including steep waves. */
+  .is-stacked .is-reading .moya-scenes__chart svg.is-drawing :is(.moya-scenes__line, .moya-scenes__area) {
+    animation: moya-scene-trace 1.05s cubic-bezier(.32,.08,.25,1) .32s backwards;
+  }
+  .is-stacked .is-reading .moya-scenes__chart svg.is-drawing .moya-scenes__area {
+    animation-name: moya-scene-trace, moya-scene-fade;
+    animation-duration: 1.05s, .72s;
+  }
+}
+@keyframes moya-scene-enter {
+  from { opacity: 0; transform: translateY(var(--scene-rise, 12px)); }
+}
+@keyframes moya-scene-trace {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes moya-scene-fade {
+  from { opacity: 0; }
+}

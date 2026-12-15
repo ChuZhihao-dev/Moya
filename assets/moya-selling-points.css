@@ -122,18 +122,6 @@
   height: 54px;
   object-fit: contain;
 }
-.moya-selling__icon-mark {
-  position: absolute;
-  left: 7.79px;
-  top: 6.61px;
-  width: 38.59px;
-  height: 38.479px;
-  background: #fff;
-  mask-image: var(--moya-selling-icon-mask);
-  mask-position: -3.568px -3.234px;
-  mask-size: 45.729px 42.271px;
-  mask-repeat: no-repeat;
-}
 .moya-selling__title {
   margin: 0 0 20px;
   font-family: var(--heading-font-family);

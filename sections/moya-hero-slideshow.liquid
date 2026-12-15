@@ -1,10 +1,9 @@
 {% comment %}
   Moya Hero Slideshow
-  Figma KV: viewport-relative desktop hero, bottom-aligned copy and action, original design imagery.
+  Figma KV: viewport-relative desktop hero, bottom-aligned copy and action.
   Merchant images, text, placement and controls remain editable; supports swipe and keyboard navigation.
 {% endcomment %}
 
-{% render 'moya-fonts' %}
 
 {%- assign moya_hero_label_alpha = section.settings.label_background_opacity | divided_by: 100.0 -%}
 {%- assign moya_hero_overlay_alpha = section.settings.overlay_opacity | divided_by: 100.0 -%}
@@ -12,7 +11,7 @@
 <style>
   #shopify-section-{{ section.id }} {
     --moya-hero-header-offset: 0px;
-    {%- if section.settings.allow_transparent_header -%}
+    {%- if settings.moya_header_overlay and section.settings.allow_transparent_header -%}
       --moya-hero-header-offset: calc(var(--header-height, 0px) * var(--section-is-first, 0));
       margin-block-start: calc(-1 * var(--moya-hero-header-offset));
     {%- endif -%}
@@ -36,7 +35,7 @@
     height: var(--moya-hero-height, 100vh);
     overflow: hidden;
     background-color: var(--moya-hero-background, #f0f2f2);
-    font-family: 'Outfit', var(--heading-font-family, sans-serif);
+    font-family: var(--heading-font-family, sans-serif);
     touch-action: pan-y;
     -webkit-user-select: none;
     user-select: none;
@@ -392,7 +391,7 @@
       min-width: 138px;
       min-height: 32px;
       padding: 8px 16px;
-      font-family: 'Montserrat', 'Outfit', sans-serif;
+      font-family: var(--heading-font-family);
       font-size: 12px;
       font-weight: 700;
       line-height: 16px;
@@ -419,7 +418,7 @@
   tabindex='0'
   data-moya-hero
   data-mobile-height-mode='{{ section.settings.mobile_height_mode | default: 'design' }}'
-  {% if section.settings.allow_transparent_header %}
+  {% if settings.moya_header_overlay and section.settings.allow_transparent_header %}
     allow-transparent-header
   {% endif %}
   data-navigation-tone='{{ section.blocks.first.settings.navigation_tone | default: 'dark' }}'
@@ -431,17 +430,13 @@
       {%- for block in section.blocks -%}
         {%- liquid
           assign moya_hero_mobile_poster = block.settings.mobile_image | default: block.settings.mobile_video.preview_image
-          case block.settings.mobile_layout
-            when 'centered'
-              assign moya_hero_mobile_centered = true
-            when 'inherit'
-              assign moya_hero_mobile_centered = false
-            else
-              assign moya_hero_mobile_centered = block.settings.use_design_image
-          endcase
+          assign moya_hero_mobile_centered = false
+          if block.settings.mobile_layout == 'centered'
+            assign moya_hero_mobile_centered = true
+          endif
         -%}
         <div
-          class='moya-hero__slide{% if moya_hero_mobile_centered %} moya-hero__slide--mobile-centered{% endif %}{% if forloop.first %} is-active{% endif %}{% if block.settings.image == blank and block.settings.use_design_image %} moya-hero__slide--design{% endif %}{% if block.settings.mobile_image != blank or block.settings.mobile_video != blank %} moya-hero__slide--mobile-media{% endif %}'
+          class='moya-hero__slide{% if moya_hero_mobile_centered %} moya-hero__slide--mobile-centered{% endif %}{% if forloop.first %} is-active{% endif %}{% if block.settings.mobile_image != blank or block.settings.mobile_video != blank %} moya-hero__slide--mobile-media{% endif %}'
           id='MoyaHeroSlide-{{ section.id }}-{{ block.id }}'
           dir='{% render 'direction' %}'
           data-moya-hero-slide
@@ -457,7 +452,6 @@
           {{ block.shopify_attributes }}
         >
           {%- if block.settings.image != blank
-            or block.settings.use_design_image
             or moya_hero_mobile_poster != blank
             or block.settings.mobile_video != blank
           -%}
@@ -469,7 +463,7 @@
               {%- assign moya_hero_priority = 'auto' -%}
             {%- endif -%}
             {%- assign moya_hero_alt = block.settings.heading | strip_html -%}
-            <div class='moya-hero__media{% if block.settings.image == blank and block.settings.use_design_image %} moya-hero__media--design{% elsif block.settings.image == blank %} moya-hero__media--mobile-only{% endif %}'>
+            <div class='moya-hero__media{% if block.settings.image == blank %} moya-hero__media--mobile-only{% endif %}'>
               <picture>
                 {%- if moya_hero_mobile_poster != blank -%}
                   <source
@@ -491,15 +485,6 @@
                       fetchpriority: moya_hero_priority,
                       alt: moya_hero_alt
                   }}
-                {%- elsif block.settings.use_design_image -%}
-                  <img
-                    src='{{ 'moya-hero-companion.png' | asset_url }}'
-                    width='3200'
-                    height='1838'
-                    loading='{{ moya_hero_loading }}'
-                    fetchpriority='{{ moya_hero_priority }}'
-                    alt='{{ moya_hero_alt | escape }}'
-                  >
                 {%- elsif moya_hero_mobile_poster != blank -%}
                   {{
                     moya_hero_mobile_poster
@@ -646,6 +631,7 @@
       "type": "checkbox",
       "id": "allow_transparent_header",
       "label": "启用透明页眉",
+      "visible_if": "{{ settings.moya_header_overlay }}",
       "info": "仅当此组件位于页面第一位时生效。透明状态的文字颜色和 Logo 请在页眉设置中调整。",
       "default": false
     },
@@ -852,13 +838,6 @@
           "info": "Upload or select a Shopify-hosted video. Takes priority over the mobile image; plays muted and loops on the active slide."
         },
         {
-          "type": "checkbox",
-          "id": "use_design_image",
-          "label": "Use original Moya design image",
-          "info": "Used when no background image is selected.",
-          "default": false
-        },
-        {
           "type": "text",
           "id": "label",
           "label": "Label",
@@ -886,7 +865,7 @@
             { "value": "inherit", "label": "Use content position settings" }
           ],
           "default": "auto",
-          "info": "Automatic uses the mobile design layout when Use original Moya design image is enabled, including when custom background images are selected."
+          "info": "Automatic follows the slide content position."
         },
         {
           "type": "select",
@@ -975,7 +954,7 @@
             "heading": "<p>Never feel alone again</p>",
             "subheading": "MoYa is your always-on companion — here to listen, comfort,\nand hold you through every moment, big and small.",
             "content_position": "left",
-            "use_design_image": true,
+            "mobile_layout": "centered",
             "vertical_position": "bottom",
             "button_label": "Explore Features",
             "button_link": "#moya-features"

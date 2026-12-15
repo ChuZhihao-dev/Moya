@@ -5102,7 +5102,11 @@ import { Delegate as Delegate7 } from "vendor";
       const anchorElement = document.querySelector(url.hash);
       if (anchorElement) {
         event.preventDefault();
-        anchorElement.scrollIntoView({ block: "start", behavior: "smooth" });
+        if (window.moyaLenis && !window.moyaLenis.isStopped) {
+          window.moyaLenis.scrollTo(anchorElement);
+        } else {
+          anchorElement.scrollIntoView({ block: "start", behavior: "smooth" });
+        }
       }
     });
   }

@@ -66,33 +66,18 @@
               {%- endif -%}
             </div>
             <div class='moya-selling__content'>
-              {%- if block.settings.show_icon -%}
+              {%- if block.settings.show_icon and block.settings.icon != blank -%}
                 <div class='moya-selling__icon' aria-hidden='true'>
-                  {%- if block.settings.icon != blank -%}
-                    {{
-                      block.settings.icon
-                      | image_url: width: 162
-                      | image_tag:
-                        loading: 'lazy',
-                        widths: '54,108,162',
-                        sizes: '54px',
-                        alt: '',
-                        draggable: false
-                    }}
-                  {%- else -%}
-                    <img
-                      src='{{ 'moya-selling-icon-disc.svg' | asset_url }}'
-                      alt=''
-                      width='54'
-                      height='54'
-                      loading='lazy'
-                      draggable='false'
-                    >
-                    <span
-                      class='moya-selling__icon-mark'
-                      style='--moya-selling-icon-mask: url({{ 'moya-selling-embrace-mask.png' | asset_url }});'
-                    ></span>
-                  {%- endif -%}
+                  {{
+                    block.settings.icon
+                    | image_url: width: 162
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '54,108,162',
+                      sizes: '54px',
+                      alt: '',
+                      draggable: false
+                  }}
                 </div>
               {%- endif -%}
               {%- if block.settings.heading != blank -%}
@@ -320,7 +305,7 @@
           "type": "image_picker",
           "id": "icon",
           "label": "Icon",
-          "info": "Leave empty to use the design's embrace icon."
+          "info": "Leave empty to hide the icon."
         },
         {
           "type": "text",

@@ -49,8 +49,8 @@
         </div>
         {%- if section.settings.coupon_code != blank -%}
           <div class='moya-pdp__coupon'>
-            <div class='moya-pdp__coupon-background' aria-hidden='true'>
-              {%- if section.settings.coupon_background_image != blank -%}
+            {%- if section.settings.coupon_background_image != blank -%}
+              <div class='moya-pdp__coupon-background' aria-hidden='true'>
                 {{
                   section.settings.coupon_background_image
                   | image_url: width: 1200
@@ -60,16 +60,8 @@
                     sizes: '(max-width: 749px) calc(100vw - 40px), 420px',
                     alt: ''
                 }}
-              {%- else -%}
-                <img
-                  src='{{ 'moya-pdp-coupon-background.jpg' | asset_url }}'
-                  alt=''
-                  width='397'
-                  height='120'
-                  loading='eager'
-                >
-              {%- endif -%}
-            </div>
+              </div>
+            {%- endif -%}
             {%- if section.settings.coupon_end != blank -%}
               <div
                 class='moya-pdp__countdown'
@@ -260,22 +252,15 @@
       </div>
       {%- for block in section.blocks -%}
         {%- if block.type == 'service' -%}
-          {%- assign icon_width = 24 -%}
-          {%- assign icon_height = 24 -%}
-          {%- if block.settings.icon == 'warranty' -%}
-            {%- assign icon_width = 16.0014 -%}
-            {%- assign icon_height = 16.7788 -%}
-          {%- endif -%}
           <details class='moya-pdp__service' {{ block.shopify_attributes }}>
             <summary>
-              <span class='moya-pdp__service-icon'
-                ><img
-                  src='{{ 'moya-pdp-' | append: block.settings.icon | append: '.svg' | asset_url }}'
-                  alt=''
-                  width='{{ icon_width }}'
-                  height='{{ icon_height }}'></span
-              ><span>{{ block.settings.title | escape }}</span
-              ><img src='{{ 'moya-pdp-info.svg' | asset_url }}' alt='' width='16' height='16'>
+              {%- if block.settings.icon_image != blank -%}
+                <span class='moya-pdp__service-icon'>
+                  {{ block.settings.icon_image | image_url: width: 72 | image_tag: widths: '24,48,72', sizes: '24px', loading: 'lazy', alt: '' }}
+                </span>
+              {%- endif -%}
+              <span>{{ block.settings.title | escape }}</span>
+              <img src='{{ 'moya-pdp-info.svg' | asset_url }}' alt='' width='16' height='16'>
             </summary>
             <div class='moya-pdp__accordion-content'>
               <div class='prose'>
@@ -406,7 +391,7 @@
       "type": "image_picker",
       "id": "coupon_background_image",
       "label": "Offer background image",
-      "info": "Optional replacement for the original design background. Leave empty to use the included MoYa background."
+      "info": "Leave empty for a solid background."
     },
     {
       "type": "text",
@@ -572,20 +557,9 @@
       "name": "Service information",
       "settings": [
         {
-          "type": "select",
-          "id": "icon",
-          "label": "Icon",
-          "default": "shipping",
-          "options": [
-            {
-              "value": "shipping",
-              "label": "Shipping"
-            },
-            {
-              "value": "warranty",
-              "label": "Warranty"
-            }
-          ]
+          "type": "image_picker",
+          "id": "icon_image",
+          "label": "Service icon"
         },
         {
           "type": "text",

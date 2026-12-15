@@ -1,8 +1,7 @@
 {% comment %}Moya footer, desktop 20:375 and mobile 58:805. Menus and social URLs remain editable; payment methods come from Shopify.{% endcomment %}
-{% render 'moya-fonts' %}
 {{ 'moya-footer.css' | asset_url | stylesheet_tag }}
 <script type="module" src="{{ 'moya-footer.js' | asset_url }}"></script>
-<moya-footer class="moya-footer moya-footer--{{ section.settings.layout }}" style="--mf-background: {{ section.settings.background }}; --mf-mobile-background: {{ section.settings.mobile_background }}; --mf-text: {{ section.settings.text_color.rgb }}; --mf-opacity: {{ section.settings.text_opacity | divided_by: 100.0 }}; --mf-padding: {{ section.settings.padding_vertical }}px; --mf-mobile-side: {{ section.settings.mobile_padding }}px; --mf-size: {{ section.settings.font_size }}px; --mf-mobile-size: {{ section.settings.mobile_font_size }}px; --mf-logo-width: {{ section.settings.logo_width }}px; --mf-mobile-logo-mask: url('{{ 'moya-footer-logo-mask.svg' | asset_url }}');">
+<moya-footer class="moya-footer moya-footer--{{ section.settings.layout }}" style="--mf-background: {{ section.settings.background }}; --mf-mobile-background: {{ section.settings.mobile_background }}; --mf-text: {{ section.settings.text_color.rgb }}; --mf-opacity: {{ section.settings.text_opacity | divided_by: 100.0 }}; --mf-padding: {{ section.settings.padding_vertical }}px; --mf-mobile-side: {{ section.settings.mobile_padding }}px; --mf-size: {{ section.settings.font_size }}px; --mf-mobile-size: {{ section.settings.mobile_font_size }}px; --mf-logo-width: {{ section.settings.logo_width }}px;">
   <div class="moya-footer__outer">
     <div class="moya-footer__inner">
       <div class="moya-footer__main">
@@ -12,8 +11,7 @@
               {% if section.settings.logo != blank %}
                 {{ section.settings.logo | image_url: width: 480 | image_tag: widths: '150, 300, 480', sizes: '240px', loading: 'lazy', alt: section.settings.logo_alt }}
               {% else %}
-                <img class="moya-footer__default-logo" src="{{ 'moya-footer-logo.svg' | asset_url }}" alt="{{ section.settings.logo_alt | escape }}" width="146" height="32" loading="lazy">
-                <span class="moya-footer__mobile-logo"><img src="{{ 'moya-footer-logo-mobile.svg' | asset_url }}" alt="{{ section.settings.logo_alt | escape }}" width="146" height="32" loading="lazy"></span>
+                {{ shop.name | escape }}
               {% endif %}
             </a>
             {% if section.settings.tagline != blank %}<p class="moya-footer__tagline">{{ section.settings.tagline | escape | newline_to_br }}</p>{% endif %}

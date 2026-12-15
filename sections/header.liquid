@@ -13,9 +13,6 @@ the underlying logic of the menu.
   {%- assign will_show_locale_selector = true -%}
 {%- endif -%}
 
-{{ 'moya-header-typography.css' | asset_url | stylesheet_tag }}
-{%- render 'moya-header-typography', header_settings: section.settings, section_id: section.id -%}
-
 <style>
   :root {
     --sticky-header-enabled: {%- if section.settings.enable_sticky -%}1{% else %}0{% endif %};
@@ -25,7 +22,9 @@ the underlying logic of the menu.
     --header-grid-template: "main-nav logo secondary-nav" / minmax(0, 1fr) auto minmax(0, 1fr);
     --header-padding-block: {% if section.settings.reduce_padding %}var(--spacing-3){% else %}var(--spacing-4-5){% endif %};
     --header-background-opacity: {{ section.settings.background_opacity | divided_by: 100.0 }};
-    --header-background-blur-radius: {{ section.settings.background_blur_radius }}px;
+    {% if section.settings.background_blur_radius > 0 %}
+      --header-background-blur-radius: {{ section.settings.background_blur_radius }}px;
+    {% endif %}
     --header-transparent-text-color: {{ section.settings.transparent_header_text_color.rgb }};
 
     {%- if section.settings.logo != blank -%}
@@ -38,11 +37,36 @@ the underlying logic of the menu.
     z-index: 10;
   }
 
-  /* Transparent surface is independent of the filled header. */
-  #shopify-section-{{ section.id }} .header[allow-transparency]:not(.is-filled) {
-    --background: {{ section.settings.transparent_header_background.rgb }};
-    --header-background-opacity: {{ section.settings.transparent_header_background_opacity | divided_by: 100.0 }};
-    --header-background-blur-radius: {{ section.settings.transparent_header_blur_radius }}px;
+  #shopify-section-{{ section.id }} .header__link-list,
+  #header-sidebar-menu {
+    --header-menu-size: {{ section.settings.desktop_menu_size }}px;
+    --header-menu-weight: {{ section.settings.desktop_menu_weight }};
+    --header-menu-leading: {{ section.settings.desktop_menu_line_height }};
+    --header-menu-tracking: {{ section.settings.desktop_menu_letter_spacing }}px;
+    --header-link-list-spacing: {{ section.settings.desktop_menu_gap }}px;
+  }
+
+  @media screen and (max-width: 1149px) {
+    #header-sidebar-menu {
+      --header-menu-size: {{ section.settings.mobile_menu_size }}px;
+      --header-menu-weight: {{ section.settings.mobile_menu_weight }};
+      --header-menu-leading: {{ section.settings.mobile_menu_line_height }};
+      --header-menu-tracking: {{ section.settings.mobile_menu_letter_spacing }}px;
+      --header-link-list-spacing: {{ section.settings.mobile_menu_gap }}px;
+    }
+  }
+
+  #header-sidebar-menu .panel__scroller > ul {
+    row-gap: var(--header-link-list-spacing);
+  }
+
+  #shopify-section-{{ section.id }} .header__menu-label,
+  #header-sidebar-menu .panel__scroller > ul > li > :is(a, button) {
+    font-family: var(--text-font-family);
+    font-size: var(--header-menu-size);
+    font-weight: var(--header-menu-weight);
+    line-height: var(--header-menu-leading);
+    letter-spacing: var(--header-menu-tracking);
   }
 
   {%- if section.settings.enable_sticky -%}
@@ -107,7 +131,7 @@ the underlying logic of the menu.
           </a>
 
           {%- if section.settings.layout != 'drawer' and section.settings.menu.links.size > 0 -%}
-            <nav class="header__link-list{% if section.settings.desktop_type_enabled %} moya-header-desktop-type{% endif %} {% if section.settings.layout == 'logo_left_navigation_center' %}justify-center{% endif %} wrap" role="navigation">
+            <nav class="header__link-list {% if section.settings.layout == 'logo_left_navigation_center' %}justify-center{% endif %} wrap" role="navigation">
               <ul class="contents" role="list">
                 {%- for link in section.settings.menu.links -%}
                   {% liquid
@@ -127,7 +151,7 @@ the underlying logic of the menu.
 
                   <li>
                     {%- if link.levels == 0 and mega_menu_block == '' -%}
-                      <a href="{{ link.url }}" class="moya-header-menu-link bold link-faded-reverse" {% if link.current %}aria-current="page"{% endif %}>{{- link.title -}}</a>
+                      <a href="{{ link.url }}" class="header__menu-label link-faded-reverse" {% if link.current %}aria-current="page"{% endif %}>{{- link.title -}}</a>
                     {%- else -%}
                       {%- if mega_menu_block != '' -%}
                         {%- comment -%}
@@ -138,14 +162,14 @@ the underlying logic of the menu.
                         {%- endcomment -%}
                         {%- unless mega_menu_block.settings.layout == 'drawer' -%}
                           <details is="mega-menu-disclosure" trigger="{{ section.settings.menu_open_trigger | escape }}" {{ mega_menu_block.shopify_attributes }}>
-                            <summary class="moya-header-menu-link text-with-icon gap-2.5 bold link-faded-reverse" {% if link.url != '#' %}data-url="{{ link.url | escape }}"{% endif %}>
+                            <summary class="text-with-icon gap-2.5 header__menu-label link-faded-reverse" {% if link.url != '#' %}data-url="{{ link.url | escape }}"{% endif %}>
                               {{- link.title -}} {%- render 'icon' with 'chevron-bottom' -%}
                             </summary>
 
                            {%- render 'mega-menu-horizontal', link: link, mega_menu_block: mega_menu_block -%}
                           </details>
                         {%- else -%}
-                          <button aria-controls="navigation-drawer-{{ forloop.index }}" aria-expanded="false" class="moya-header-menu-link text-with-icon gap-2.5 bold link-faded-reverse">
+                          <button aria-controls="navigation-drawer-{{ forloop.index }}" aria-expanded="false" class="text-with-icon gap-2.5 header__menu-label link-faded-reverse">
                             {{- link.title -}} {%- render 'icon' with 'chevron-bottom' -%}
                           </button>
 
@@ -155,7 +179,7 @@ the underlying logic of the menu.
                         {%- endunless -%}
                       {%- else -%}
                         <details class="relative" is="dropdown-disclosure" trigger="{{ section.settings.menu_open_trigger | escape }}">
-                          <summary class="moya-header-menu-link text-with-icon gap-2.5 bold link-faded-reverse" {% if link.url != '#' %}data-url="{{ link.url | escape }}"{% endif %}>
+                          <summary class="text-with-icon gap-2.5 header__menu-label link-faded-reverse" {% if link.url != '#' %}data-url="{{ link.url | escape }}"{% endif %}>
                             {{- link.title -}} {%- render 'icon' with 'chevron-bottom' -%}
                           </summary>
 
@@ -239,11 +263,11 @@ the underlying logic of the menu.
 
       <div class="header__secondary-nav">
         {%- if section.settings.header != 'drawer' and section.settings.secondary_menu.links.size > 0 -%}
-          <nav class="header__link-list{% if section.settings.desktop_type_enabled %} moya-header-desktop-type{% endif %}" role="navigation">
+          <nav class="header__link-list" role="navigation">
             <ul class="contents">
               {%- for link in section.settings.secondary_menu.links -%}
                 <li>
-                  <a href="{{ link.url }}" class="moya-header-menu-link bold link-faded-reverse">{{ link.title }}</a>
+                  <a href="{{ link.url }}" class="header__menu-label link-faded-reverse">{{ link.title }}</a>
                 </li>
               {%- endfor -%}
             </ul>
@@ -301,7 +325,7 @@ the underlying logic of the menu.
 {%- assign secondary_menu = section.settings.secondary_menu -%}
 
 {%- if main_menu.links.size > 0 or secondary_menu.links.size > 0 -%}
-  <navigation-drawer mobile-opening="{{ section.settings.opening_from }}" open-from="left" id="header-sidebar-menu" class="navigation-drawer drawer{% if section.settings.mobile_type_enabled %} moya-header-mobile-type{% endif %} {% if section.settings.layout != 'drawer' %}lg:hidden{% endif %}" {% if request.design_mode %}handle-section-events{% endif %}>
+  <navigation-drawer mobile-opening="{{ section.settings.opening_from }}" open-from="left" id="header-sidebar-menu" class="navigation-drawer drawer {% if section.settings.layout != 'drawer' %}lg:hidden{% endif %}" {% if request.design_mode %}handle-section-events{% endif %}>
     <button is="close-button" aria-label="{{ 'general.accessibility.close' | t | escape }}" {%- if section.settings.opening_from == 'bottom' -%}class="sm-max:hidden"{%- endif -%}>
       {%- render 'icon' with 'close', width: 19, height: 19 -%}
     </button>
@@ -461,211 +485,109 @@ the underlying logic of the menu.
     },
     {
       "type": "header",
-      "content": "桌面一级菜单排版"
-    },
-    {
-      "type": "checkbox",
-      "id": "desktop_type_enabled",
-      "label": "自定义排版",
-      "info": "关闭时沿用主题原有排版。适用于桌面一级主菜单和辅助菜单。",
-      "default": false
-    },
-    {
-      "type": "checkbox",
-      "id": "desktop_type_theme_font",
-      "label": "沿用主题字体",
-      "default": true,
-      "visible_if": "{{ section.settings.desktop_type_enabled }}"
-    },
-    {
-      "type": "font_picker",
-      "id": "desktop_type_font",
-      "label": "独立字体",
-      "default": "outfit_n4",
-      "visible_if": "{{ section.settings.desktop_type_enabled and section.settings.desktop_type_theme_font == false }}"
+      "content": "Desktop menu typography",
+      "info": "Top-level links only."
     },
     {
       "type": "range",
-      "id": "desktop_type_size",
-      "label": "字号",
+      "id": "desktop_menu_size",
+      "label": "Font size",
       "min": 12,
       "max": 28,
       "step": 1,
-      "unit": "px",
       "default": 16,
-      "visible_if": "{{ section.settings.desktop_type_enabled }}"
-    },
-    {
-      "type": "select",
-      "id": "desktop_type_weight",
-      "label": "字重",
-      "options": [
-        {
-          "value": "400",
-          "label": "400"
-        },
-        {
-          "value": "500",
-          "label": "500"
-        },
-        {
-          "value": "600",
-          "label": "600"
-        },
-        {
-          "value": "700",
-          "label": "700"
-        }
-      ],
-      "default": "700",
-      "visible_if": "{{ section.settings.desktop_type_enabled }}"
+      "unit": "px"
     },
     {
       "type": "range",
-      "id": "desktop_type_line_height",
-      "label": "行高倍数",
+      "id": "desktop_menu_weight",
+      "label": "Font weight",
+      "min": 300,
+      "max": 800,
+      "step": 100,
+      "default": 500
+    },
+    {
+      "type": "range",
+      "id": "desktop_menu_line_height",
+      "label": "Line height",
       "min": 1,
       "max": 2,
       "step": 0.1,
-      "default": 1.5,
-      "visible_if": "{{ section.settings.desktop_type_enabled }}"
+      "default": 1.4
     },
     {
       "type": "range",
-      "id": "desktop_type_letter_spacing",
-      "label": "字间距",
+      "id": "desktop_menu_letter_spacing",
+      "label": "Letter spacing",
       "min": -1,
-      "max": 3,
+      "max": 4,
       "step": 0.1,
-      "unit": "px",
       "default": 0,
-      "visible_if": "{{ section.settings.desktop_type_enabled }}"
+      "unit": "px"
     },
     {
       "type": "range",
-      "id": "desktop_type_opacity",
-      "label": "文字不透明度（Opacity）",
+      "id": "desktop_menu_gap",
+      "label": "Space between links",
       "min": 0,
-      "max": 100,
+      "max": 80,
       "step": 1,
-      "unit": "%",
-      "default": 100,
-      "visible_if": "{{ section.settings.desktop_type_enabled }}"
-    },
-    {
-      "type": "range",
-      "id": "desktop_type_gap",
-      "label": "菜单项间距",
-      "min": 0,
-      "max": 64,
-      "step": 1,
-      "unit": "px",
-      "default": 24,
-      "visible_if": "{{ section.settings.desktop_type_enabled }}"
+      "default": 32,
+      "unit": "px"
     },
     {
       "type": "header",
-      "content": "移动端菜单排版"
-    },
-    {
-      "type": "checkbox",
-      "id": "mobile_type_enabled",
-      "label": "自定义排版",
-      "info": "关闭时沿用主题原有排版。适用于小于 1150px 的抽屉菜单。",
-      "default": false
-    },
-    {
-      "type": "checkbox",
-      "id": "mobile_type_theme_font",
-      "label": "沿用主题字体",
-      "default": true,
-      "visible_if": "{{ section.settings.mobile_type_enabled }}"
-    },
-    {
-      "type": "font_picker",
-      "id": "mobile_type_font",
-      "label": "独立字体",
-      "default": "outfit_n4",
-      "visible_if": "{{ section.settings.mobile_type_enabled and section.settings.mobile_type_theme_font == false }}"
+      "content": "Mobile menu typography",
+      "info": "Top-level drawer links on mobile and tablet."
     },
     {
       "type": "range",
-      "id": "mobile_type_size",
-      "label": "字号",
+      "id": "mobile_menu_size",
+      "label": "Font size",
       "min": 12,
       "max": 40,
       "step": 1,
-      "unit": "px",
-      "default": 28,
-      "visible_if": "{{ section.settings.mobile_type_enabled }}"
-    },
-    {
-      "type": "select",
-      "id": "mobile_type_weight",
-      "label": "字重",
-      "options": [
-        {
-          "value": "400",
-          "label": "400"
-        },
-        {
-          "value": "500",
-          "label": "500"
-        },
-        {
-          "value": "600",
-          "label": "600"
-        },
-        {
-          "value": "700",
-          "label": "700"
-        }
-      ],
-      "default": "400",
-      "visible_if": "{{ section.settings.mobile_type_enabled }}"
+      "default": 24,
+      "unit": "px"
     },
     {
       "type": "range",
-      "id": "mobile_type_line_height",
-      "label": "行高倍数",
+      "id": "mobile_menu_weight",
+      "label": "Font weight",
+      "min": 300,
+      "max": 800,
+      "step": 100,
+      "default": 500
+    },
+    {
+      "type": "range",
+      "id": "mobile_menu_line_height",
+      "label": "Line height",
       "min": 1,
       "max": 2,
       "step": 0.1,
-      "default": 1.5,
-      "visible_if": "{{ section.settings.mobile_type_enabled }}"
+      "default": 1.3
     },
     {
       "type": "range",
-      "id": "mobile_type_letter_spacing",
-      "label": "字间距",
+      "id": "mobile_menu_letter_spacing",
+      "label": "Letter spacing",
       "min": -1,
-      "max": 3,
+      "max": 4,
       "step": 0.1,
-      "unit": "px",
       "default": 0,
-      "visible_if": "{{ section.settings.mobile_type_enabled }}"
+      "unit": "px"
     },
     {
       "type": "range",
-      "id": "mobile_type_opacity",
-      "label": "文字不透明度（Opacity）",
+      "id": "mobile_menu_gap",
+      "label": "Space between links",
       "min": 0,
-      "max": 100,
+      "max": 80,
       "step": 1,
-      "unit": "%",
-      "default": 100,
-      "visible_if": "{{ section.settings.mobile_type_enabled }}"
-    },
-    {
-      "type": "range",
-      "id": "mobile_type_gap",
-      "label": "菜单项间距",
-      "min": 0,
-      "max": 64,
-      "step": 1,
-      "unit": "px",
       "default": 16,
-      "visible_if": "{{ section.settings.mobile_type_enabled }}"
+      "unit": "px"
     },
     {
       "type": "header",
@@ -719,32 +641,6 @@ the underlying logic of the menu.
     },
     {
       "type": "color",
-      "id": "transparent_header_background",
-      "label": "透明状态背景色",
-      "default": "#addbce"
-    },
-    {
-      "type": "range",
-      "id": "transparent_header_background_opacity",
-      "label": "透明状态背景不透明度",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "%",
-      "default": 6
-    },
-    {
-      "type": "range",
-      "id": "transparent_header_blur_radius",
-      "label": "透明状态背景模糊",
-      "min": 0,
-      "max": 30,
-      "step": 1,
-      "unit": "px",
-      "default": 15
-    },
-    {
-      "type": "color",
       "id": "transparent_header_text_color",
       "label": "Text color",
       "default": "#ffffff"
@@ -773,7 +669,7 @@ the underlying logic of the menu.
       "step": 1,
       "unit": "%",
       "label": "Background opacity",
-      "default": 1
+      "default": 100
     },
     {
       "type": "range",
@@ -783,7 +679,7 @@ the underlying logic of the menu.
       "step": 2,
       "unit": "px",
       "label": "Background blur radius",
-      "default": 4
+      "default": 0
     }
   ],
   "blocks": [

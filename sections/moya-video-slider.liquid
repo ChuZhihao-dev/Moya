@@ -1,0 +1,99 @@
+{% liquid
+  assign film_count = 0
+  assign control_rendered = false
+  for block in section.blocks
+    if block.settings.video != blank
+      assign film_count = film_count | plus: 1
+    endif
+  endfor
+%}
+
+{% if film_count > 0 %}
+  {{ 'moya-video-slider.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'moya-video-slider.js' | asset_url }}" defer></script>
+  <moya-films
+    role="region"
+    aria-label="{{ section.settings.label | escape }}"
+    style="background-color: {{ section.settings.background }};"
+    {% if section.settings.autoplay %}autoplay{% endif %}
+  >
+    <div class="moya-films__rail">
+      {% for block in section.blocks %}
+        {% liquid
+          assign film = block.settings.video
+          if film == blank
+            continue
+          endif
+          assign cover = block.settings.cover | default: film.preview_image
+          assign title = block.settings.title | default: film.alt | default: 'Moya film'
+        %}
+        <div class="moya-films__slide" {{ block.shopify_attributes }}>
+          <video
+            aria-label="{{ title | escape }}"
+            muted playsinline preload="none"
+            {% if cover != blank %}poster="{{ cover | image_url: width: 1920 }}"{% endif %}
+          >
+            {% for source in film.sources %}
+              <source src="{{ source.url | escape }}" type="{{ source.mime_type | escape }}">
+            {% endfor %}
+          </video>
+          {% unless control_rendered %}
+            {% assign control_rendered = true %}
+            <button type="button" class="moya-films__control" aria-label="Play film">
+              <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                <circle cx="24" cy="24" r="21" stroke-opacity=".42"/>
+                <circle class="moya-films__progress" cx="24" cy="24" r="21" pathLength="1" transform="rotate(-90 24 24)"/>
+                <path class="moya-films__play" d="M19 17.5Q19 15.6 20.7 16.6L32 23Q33.7 24 32 25L20.7 31.4Q19 32.4 19 30.5Z"/>
+                <g class="moya-films__pause">
+                  <rect x="17.5" y="16" width="4.5" height="16" rx="1.3"/>
+                  <rect x="26" y="16" width="4.5" height="16" rx="1.3"/>
+                </g>
+              </svg>
+            </button>
+          {% endunless %}
+        </div>
+      {% endfor %}
+    </div>
+    {% if film_count > 1 %}
+      <div class="moya-films__arrows">
+        <button type="button" aria-label="Previous film" disabled>
+          <img src="{{ 'moya-film-prev.svg' | asset_url }}" width="19" height="19" alt="">
+        </button>
+        <button type="button" aria-label="Next film">
+          <img src="{{ 'moya-film-next.svg' | asset_url }}" width="19" height="19" alt="">
+        </button>
+      </div>
+    {% endif %}
+    <span class="sr-only" aria-live="polite"></span>
+  </moya-films>
+{% elsif request.design_mode %}
+  <p class="text-center">Select a video in a Film block to show this slider.</p>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Moya Video Slider",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    {"type":"text","id":"label","label":"Accessibility label","default":"Moya films"},
+    {"type":"checkbox","id":"autoplay","label":"Play muted when visible","default":true},
+    {"type":"color","id":"background","label":"Background","default":"#faf9f7"}
+  ],
+  "blocks": [
+    {
+      "type":"film",
+      "name":"Film",
+      "settings":[
+        {"type":"text","id":"title","label":"Video description"},
+        {"type":"video","id":"video","label":"Video"},
+        {"type":"image_picker","id":"cover","label":"Custom poster"}
+      ]
+    }
+  ],
+  "presets":[{"name":"Moya Video Slider","blocks":[
+    {"type":"film","settings":{"title":"A hug from MoYa"}},
+    {"type":"film","settings":{"title":"Talking with MoYa"}},
+    {"type":"film","settings":{"title":"Gentle pats from MoYa"}}
+  ]}]
+}
+{% endschema %}

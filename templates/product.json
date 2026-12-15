@@ -43,7 +43,6 @@
         "shipping": {
           "type": "service",
           "settings": {
-            "icon": "shipping",
             "title": "Shipping information",
             "content": "<p>See our shipping policy for delivery information.</p>",
             "page": ""
@@ -52,7 +51,6 @@
         "warranty": {
           "type": "service",
           "settings": {
-            "icon": "warranty",
             "title": "Warranty & Support",
             "content": "<p>Contact our customer care team for warranty and product support.</p>",
             "page": ""

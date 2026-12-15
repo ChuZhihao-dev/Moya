@@ -26,7 +26,7 @@ Supported variables
           </button>
         {%- endif -%}
 
-        <ul class="moya-header-menu-list v-stack gap-4">
+        <ul class="v-stack gap-4">
           {%- for link in main_menu.links -%}
             {%- unless is_mega_menu -%}
               {% liquid
@@ -58,7 +58,7 @@ Supported variables
 
             {%- endunless -%}
 
-            <li class="moya-header-menu-item h3 sm:h4">
+            <li class="h3 sm:h4">
               {%- if link.links.size > 0 or mega_menu_block != '' and is_mega_menu == false -%}
                 <button class="text-with-icon w-full group justify-between" aria-expanded="false" data-panel="1-{% increment level_1 %}">
                   <span>{{ link.title }}</span>
@@ -76,7 +76,7 @@ Supported variables
                 {{- link_level_2 -}}
 
                 <div class="panel__wrapper" {% if mega_menu_block.settings.promo_content_layout == 'grid' or mega_menu_block.settings.promo_content_layout == 'collage' %}style="--panel-wrapper-justify-content: flex-start"{% endif %} hidden>
-                  <ul class="moya-header-menu-list v-stack {% if is_mega_menu and is_image_shown == 'show' %}gap-3{% else %}gap-4{% endif %}">
+                  <ul class="v-stack {% if is_mega_menu and is_image_shown == 'show' %}gap-3{% else %}gap-4{% endif %}">
                     <li class="{% if layout != 'drawer' %}lg:hidden{% endif %}">
                       <button class="text-with-icon h6 text-subdued" data-panel="0">
                         {%- render 'icon' with 'chevron-left', direction_aware: true -%} {{ link.title }}
@@ -85,7 +85,7 @@ Supported variables
 
                     {%- if link.links.size > 0 -%}
                       {%- for sub_link in link.links -%}
-                        <li class="moya-header-menu-item h3 {% if is_mega_menu %}sm:h5{% else %}sm:h4{% endif %}">
+                        <li class="h3 {% if is_mega_menu %}sm:h5{% else %}sm:h4{% endif %}">
                           {%- if sub_link.links.size > 0 -%}
                             <button class="text-with-icon w-full justify-between" aria-expanded="false" data-panel="2-{% increment level_2 %}">
                               <span>{{ sub_link.title }}</span>
@@ -125,7 +125,7 @@ Supported variables
                             {{- link_level_3 -}}
 
                             <div class="panel__wrapper" hidden>
-                              <ul class="moya-header-menu-list v-stack {% if is_image_shown %}gap-3{% else %}gap-4{% endif %}">
+                              <ul class="v-stack {% if is_image_shown %}gap-3{% else %}gap-4{% endif %}">
                                 <li class="text-with-icon {% if layout != 'drawer' %}lg:hidden{% endif %}">
                                   <button class="text-with-icon h6 text-subdued" data-panel="1">
                                     {%- render 'icon' with 'chevron-left', direction_aware: true -%} {{ sub_link.title }}
@@ -133,7 +133,7 @@ Supported variables
                                 </li>
 
                                 {%- for sub_sub_link in sub_link.links -%}
-                                  <li class="moya-header-menu-item {% if mobile_opening == 'left' %}h3{% else %}h5{% endif %} sm:h5">
+                                  <li class="{% if mobile_opening == 'left' %}h3{% else %}h5{% endif %} sm:h5">
                                     <a class="group {% if is_image_shown %}h-stack gap-4{% else %}block w-full{% endif %}"
                                        href="{{ sub_sub_link.url }}">
                                       {%- if is_image_shown and sub_sub_link.object != blank -%}
@@ -182,10 +182,10 @@ Supported variables
         </ul>
 
         {%- if secondary_menu != blank -%}
-          <ul class="moya-header-menu-list v-stack gap-3">
+          <ul class="v-stack gap-3">
             {%- for link in secondary_menu.links -%}
               <li>
-                <a href="{{ link.url }}" class="moya-header-menu-item h6 group"><span><span class="reversed-link">{{ link.title }}</span></span></a>
+                <a href="{{ link.url }}" class="h6 group"><span><span class="reversed-link">{{ link.title }}</span></span></a>
               </li>
             {%- endfor -%}
           </ul>

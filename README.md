@@ -12,7 +12,7 @@ Shopify 主题项目。主题文件沿用现有目录；开发脚本与说明单
 | `config/` | 主题配置 |
 | `locales/` | 多语言文案 |
 | `docs/` | 文件索引和维护说明 |
-| `agents/skills/` | 项目开发规范 |
+| [`.agents/`](.agents/README.md) | 项目技能索引、Shopify 开发规范与 GSAP 技能 |
 | `skills-lock.json` | 技能来源锁定记录 |
 | `.shopify/` | Shopify CLI 本地文件 |
 
@@ -29,5 +29,3 @@ npm test
 ```
 
 语法检查和逻辑测试不能替代浏览器中的布局、滚动及交互验证。
-
-Science 摄影叙事组件的配置、依赖及验证记录见 [组件说明](docs/moya-science-storytelling.md)。

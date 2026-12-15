@@ -10,7 +10,7 @@
 {
   "current": {
     "cusicon": "shopify://shop_images/1280X1280.png",
-    "page_width": 1232,
+    "page_width": 1280,
     "section_vertical_spacing": "medium",
     "button_border_radius": 60,
     "input_border_radius": 8,
@@ -19,8 +19,8 @@
     "block_shadow_vertical_offset": 18,
     "background": "#FFFFFF",
     "text_color": "#1a1a1a",
-    "header_background": "#ADDBCE",
-    "header_text_color": "#003521",
+    "header_background": "#FAF9F7",
+    "header_text_color": "#000000",
     "footer_background": "#ffffff",
     "footer_text_color": "#1a1a1a",
     "primary_button_background": "#1a1a1a",
@@ -33,6 +33,7 @@
     "heading_font_size": "large",
     "heading_letter_spacing": -2,
     "text_font": "outfit_n4",
+    "show_page_transition": true,
     "heading_apparition": "split_fade",
     "product_color_display": "swatch",
     "product_info_alignment": "start",

@@ -17,7 +17,7 @@ html.moya-product-nav-takeover [data-moya-header-replaced] {
   background: rgb(var(--product-nav-surface, 221 221 221) / var(--product-nav-opacity, 0.06));
   -webkit-backdrop-filter: blur(15px);
   backdrop-filter: blur(15px);
-  font-family: 'Outfit', var(--text-font-family, sans-serif);
+  font-family: var(--text-font-family, sans-serif);
 }
 .moya-product-nav[hidden] {
   display: none;

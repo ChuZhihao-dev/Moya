@@ -22,8 +22,7 @@ Section 直接引用 `assets/` 中的 CSS 和 JavaScript，不生成额外的压
 ## 其他资源
 
 - `moya-hero-*`：首页轮播脚本与素材。
-- `moya-science-*`：科学介绍脚本、样式和素材。
-- `moya-meet-*`、`moya-customer-voices.*`、`moya-tab-slider.*`：对应内容模块。
+- `moya-customer-voices.*`：用户评价模块。
 - `moya-pdp-*`：商品详情图标和图片，供 `moya-product-details` 等模块使用。
 - `moya-selling-physics.js`、`moya-loop-geometry.js`：卖点与轮播使用的共享源码。
 - `moya-public-sans-*`：字体及许可证，需一并保留。

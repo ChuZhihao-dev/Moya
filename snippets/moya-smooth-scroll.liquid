@@ -1,0 +1,11 @@
+{%- comment -%}Shared by the storefront layouts. Keep editor positioning native.{%- endcomment -%}
+{%- unless request.design_mode -%}
+  {%- assign scope = settings.moya_smooth_scroll | default: 'homepage' -%}
+  {%- if scope == 'all' or scope == 'homepage' and request.page_type == 'index' -%}
+    <script
+      src="{{ 'moya-smooth-scroll.js' | asset_url }}"
+      data-lenis-src="{{ 'lenis.min.js' | asset_url }}"
+      defer
+    ></script>
+  {%- endif -%}
+{%- endunless -%}

@@ -9,715 +9,203 @@
  */
 {
   "sections": {
-    "moya_hero_slideshow_JHHLaR": {
-      "type": "moya-hero-slideshow",
-      "blocks": {
-        "slide_8EX7WJ": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/kv.webp",
-            "mobile_image": "shopify://shop_images/Mask_group_1.webp",
-            "use_design_image": true,
-            "label": "",
-            "heading": "<p>Never feel alone again</p>",
-            "subheading": "MoYa is your always-on companion — here to listen, comfort,\nand hold you through every moment, big and small.",
-            "mobile_layout": "auto",
-            "content_position": "left",
-            "vertical_position": "bottom",
-            "button_label": "Explore Features",
-            "button_link": "#moya-features",
-            "heading_color": "",
-            "subheading_color": "",
-            "navigation_tone": "dark"
-          }
-        },
-        "slide_xRhjJG": {
-          "type": "slide",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/pic1_1.webp",
-            "use_design_image": false,
-            "label": "02 / SLEEP COMPANIONSHIP",
-            "heading": "<p>Here when the&nbsp;<br/>world gets quiet.</p>",
-            "subheading": "Share the small thoughts, long days,\nand ordinary moments that matter.",
-            "mobile_layout": "auto",
-            "content_position": "left",
-            "vertical_position": "center",
-            "button_label": "",
-            "button_link": "",
-            "heading_color": "#ffffff",
-            "subheading_color": "#ffffff",
-            "navigation_tone": "light"
-          }
-        },
-        "slide_WfA9f3": {
-          "type": "slide",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/pic1_2.webp",
-            "use_design_image": false,
-            "label": "03 / HUG & COMFORT",
-            "heading": "<p>Comfort you&nbsp;<br/>can feel.</p>",
-            "subheading": "A warm embrace and a gentle pat \nwhen words are not enough.",
-            "mobile_layout": "auto",
-            "content_position": "left",
-            "vertical_position": "center",
-            "button_label": "",
-            "button_link": "",
-            "heading_color": "#ffffff",
-            "subheading_color": "#ffffff",
-            "navigation_tone": "dark"
-          }
-        }
-      },
-      "block_order": [
-        "slide_8EX7WJ",
-        "slide_xRhjJG",
-        "slide_WfA9f3"
-      ],
-      "name": "Moya Hero Slideshow",
+    "moya_hero_WfJKQm": {
+      "type": "moya-hero",
+      "name": "Moya Hero",
       "settings": {
-        "allow_transparent_header": true,
-        "desktop_height_vh": 95,
-        "mobile_height_mode": "design",
-        "mobile_height_vh": 100,
-        "background_color": "#f0f2f2",
-        "show_bottom_fade": true,
-        "heading_color": "#385950",
-        "subheading_color": "#4a5565",
-        "label_background": "#ffffff",
-        "label_background_opacity": 20,
-        "label_text_color": "#ffffff",
-        "overlay_color": "#000000",
-        "overlay_opacity": 0,
-        "show_dots": true,
-        "dot_color": "#ffffff",
-        "autoplay": false,
-        "autoplay_interval": 5,
-        "transition_duration": 900,
-        "slideshow_label": "Highlights",
-        "show_arrows": true,
-        "button_background": "#addbce",
-        "button_text_color": "#003521"
+        "mode": "screen",
+        "height": 900,
+        "mobile_height": 680,
+        "allow_transparent_header": false,
+        "title": "Moya",
+        "tag": "h2",
+        "description": "A friend that can hold a conversation and hold you close.",
+        "label": "Shop Moya",
+        "link": "/products/moya",
+        "text_color": "#ffffff",
+        "overlay": 100,
+        "bottom": 12,
+        "mobile_bottom": 10
       }
     },
-    "moya_meet_fenGT4": {
-      "type": "moya-meet",
-      "blocks": {
-        "scene_FiWijp": {
-          "type": "scene",
-          "settings": {
-            "media_type": "video",
-            "image": "shopify://shop_images/pic1_1_01396bfa-a733-438b-81a0-9ff430e8c791.webp",
-            "video": "shopify://files/videos/scene-sleep.mp4",
-            "desktop_image_position": 50,
-            "mobile_media_type": "image",
-            "mobile_image_position": 50,
-            "eyebrow": "BY YOUR SIDE",
-            "heading": "<p>A listener for everyday moment</p>",
-            "body": "Share what is on your mind while you work, pause, or simply need someone there.",
-            "mobile_eyebrow": "",
-            "mobile_heading": "",
-            "mobile_body": ""
-          }
-        },
-        "scene_WXxdhN": {
-          "type": "scene",
-          "settings": {
-            "media_type": "video",
-            "video": "shopify://files/videos/scene-everyday.mp4",
-            "desktop_image_position": 50,
-            "mobile_media_type": "image",
-            "mobile_image_position": 50,
-            "eyebrow": "CLOSE COMFORT",
-            "heading": "<p>Comfort you can hold</p>",
-            "body": "Soft, reassuring, and ready to meet you where the words are not enough.",
-            "mobile_eyebrow": "",
-            "mobile_heading": "",
-            "mobile_body": ""
-          }
-        },
-        "scene_hafWyR": {
-          "type": "scene",
-          "settings": {
-            "media_type": "video",
-            "video": "shopify://files/videos/scene-hug.mp4",
-            "desktop_image_position": 50,
-            "mobile_media_type": "image",
-            "mobile_image_position": 36,
-            "eyebrow": "AT NIGHT",
-            "heading": "<p>Here when the world get quiet</p>",
-            "body": "Settle with a familiar voice and gentle present beside you.",
-            "mobile_eyebrow": "SLEEP COMPANIONSHIP",
-            "mobile_heading": "Here when the world gets quiet.",
-            "mobile_body": "Share the small thoughts, long days, and ordinary moments that matter."
-          }
-        }
-      },
-      "block_order": [
-        "scene_FiWijp",
-        "scene_WXxdhN",
-        "scene_hafWyR"
-      ],
-      "name": "Moya Meet",
+    "moya_text_intro_N7zi89": {
+      "type": "moya-text-intro",
+      "name": "Moya Text Intro",
       "settings": {
-        "heading_color": "#ffffff",
-        "body_color": "#ffffff",
-        "eyebrow_background": "#ffffff",
-        "eyebrow_background_opacity": 20,
-        "eyebrow_text_color": "#ffffff",
-        "show_progress": true,
-        "progress_color": "#ffffff",
-        "progress_icon_color": "#ffffff",
-        "progress_icon": "shopify://shop_images/Vector.svg",
-        "cover_next_science": true,
-        "scene_scroll": 100,
-        "mobile_scroll_hint": "Swipe to explore More",
-        "enable_transition": true,
-        "transition_duration": 400
+        "heading": "A hug says a lot.",
+        "description": "Love in a hug / Ease in a hug / Comfort in a hug",
+        "background": "#faf9f7",
+        "text_color": "#000000",
+        "padding_top": 160,
+        "padding_bottom": 152,
+        "mobile_padding_top": 74,
+        "mobile_padding_bottom": 52
       }
     },
-    "moya_talk": {
-      "type": "moya-talk",
+    "moya_video_slider_nGQK6e": {
+      "type": "moya-video-slider",
       "blocks": {
-        "opening": {
-          "type": "dialogue",
+        "film_JpQrbP": {
+          "type": "film",
           "settings": {
-            "key": "opening",
-            "prompt": "Hi, I'm MoYa. What kind of company would feel right today?",
-            "text_start": 0,
-            "text_end": 0,
-            "option_1_label": "Let's talk a little",
-            "option_1_reply": "I'm all ears. You can start anywhere.",
-            "option_1_next": "conversation",
-            "option_1_motion": "look-up",
-            "option_1_action": "next",
-            "option_1_link": "",
-            "option_2_label": "Just stay with me",
-            "option_2_reply": "We can make room for quiet, too. I'll stay close.",
-            "option_2_next": "quiet",
-            "option_2_motion": "hug",
-            "option_2_action": "next",
-            "option_2_link": ""
+            "title": "A hug from MoYa"
           }
         },
-        "conversation": {
-          "type": "dialogue",
+        "film_VMtezM": {
+          "type": "film",
           "settings": {
-            "key": "conversation",
-            "prompt": "When words feel heavy, what would help most?",
-            "text_start": 0,
-            "text_end": 0,
-            "option_1_label": "Just listen to me",
-            "option_1_reply": "I'm listening. No need to make it neat or sensible.",
-            "option_1_next": "closing",
-            "option_1_motion": "look-up",
-            "option_1_action": "next",
-            "option_1_link": "",
-            "option_2_label": "Let's breathe together",
-            "option_2_reply": "Okay. We'll take one slow breath at a time.",
-            "option_2_next": "closing",
-            "option_2_motion": "breathe",
-            "option_2_action": "next",
-            "option_2_link": ""
+            "title": "Talking with MoYa"
           }
         },
-        "quiet": {
-          "type": "dialogue",
+        "film_jVi9aA": {
+          "type": "film",
           "settings": {
-            "key": "quiet",
-            "prompt": "Would a little comfort help?",
-            "text_start": 0,
-            "text_end": 0,
-            "option_1_label": "A soft hug, please",
-            "option_1_reply": "Come closer. We can be still for a moment.",
-            "option_1_next": "closing",
-            "option_1_motion": "hug",
-            "option_1_action": "next",
-            "option_1_link": "",
-            "option_2_label": "Breathe with me",
-            "option_2_reply": "In gently, out slowly. I'll keep the rhythm with you.",
-            "option_2_next": "closing",
-            "option_2_motion": "breathe",
-            "option_2_action": "next",
-            "option_2_link": ""
-          }
-        },
-        "closing": {
-          "type": "dialogue",
-          "settings": {
-            "key": "closing",
-            "prompt": "Want to see the idea behind that kind of comfort?",
-            "text_start": 0,
-            "text_end": 0,
-            "option_1_label": "Show me the science",
-            "option_1_reply": "",
-            "option_1_next": "",
-            "option_1_motion": "breathe",
-            "option_1_action": "link",
-            "option_1_link": "#moya-science",
-            "option_2_label": "Let's start again",
-            "option_2_reply": "",
-            "option_2_next": "opening",
-            "option_2_motion": "breathe",
-            "option_2_action": "restart",
-            "option_2_link": ""
+            "title": "Gentle pats from MoYa"
           }
         }
       },
       "block_order": [
-        "opening",
-        "conversation",
-        "quiet",
-        "closing"
+        "film_JpQrbP",
+        "film_VMtezM",
+        "film_jVi9aA"
       ],
-      "name": "Moya Talk",
+      "name": "Moya Video Slider",
       "settings": {
-        "heading": "Talk to MoYa",
-        "introduction": "Choose a conversation and spend a little time with MoYa.",
-        "listening_label": "Listening ...",
-        "asked_label": "YOU ASKED",
-        "options_label": "Choose your reply",
-        "start_node": "opening",
-        "background": "#f0f2f2",
-        "text_color": "#37584d",
-        "enable_motion": true,
-        "enable_reveal": true,
-        "scroll_distance": 100,
-        "text_speed": 30,
-        "option_delay": 300,
-        "desktop_scale": 100,
-        "desktop_position": 50,
-        "mobile_scale": 100,
-        "mobile_position": 50
+        "label": "Moya films",
+        "autoplay": true,
+        "background": "#faf9f7"
       }
     },
-    "moya_meet_CFRBe8": {
-      "type": "moya-meet",
+    "moya_image_links_ccJ9c4": {
+      "type": "moya-image-links",
       "blocks": {
-        "scene_tQgmAh": {
+        "item_KXnpjz": {
+          "type": "item",
+          "settings": {
+            "title": "Hugs & Gentle pats",
+            "link": "#science-touch"
+          }
+        },
+        "item_4bzM84": {
+          "type": "item",
+          "settings": {
+            "title": "Warmth & Breathing",
+            "link": "#science-warmth"
+          }
+        },
+        "item_y8pP77": {
+          "type": "item",
+          "settings": {
+            "title": "Conversation & Storytelling",
+            "link": "#science-bedtime"
+          }
+        },
+        "item_63RHjY": {
+          "type": "item",
+          "settings": {
+            "title": "An easygoing AI friend",
+            "link": "#science-conversation"
+          }
+        }
+      },
+      "block_order": [
+        "item_KXnpjz",
+        "item_4bzM84",
+        "item_y8pP77",
+        "item_63RHjY"
+      ],
+      "name": "Moya Image Links",
+      "settings": {
+        "label": "Moya features",
+        "background": "#faf9f7",
+        "text_color": "#000000",
+        "content_width": 856,
+        "image_height": 102,
+        "mobile_image_height": 70,
+        "padding_top": 30,
+        "padding_bottom": 36
+      }
+    },
+    "moya_science_scenes_NMadet": {
+      "type": "moya-science-scenes",
+      "blocks": {
+        "scene_CNfqFR": {
           "type": "scene",
           "settings": {
-            "media_type": "image",
-            "image": "shopify://shop_images/pic1_5ef50940-d149-4146-8499-e33c4a5e0325.webp",
-            "desktop_image_position": 50,
-            "mobile_media_type": "image",
-            "mobile_image_position": 50,
-            "eyebrow": "AT HOME",
-            "heading": "<p>A quiet presence always within reach</p>",
-            "body": "Moya stays close through slow morning, busy afternoon, and everything in between.",
-            "mobile_eyebrow": "",
-            "mobile_heading": "",
-            "mobile_body": ""
+            "title": "Responsive hugs",
+            "anchor": "science-touch",
+            "description": "Research linked handholding and a hug to a smaller rise in heart rate under stress. This informed Moya’s hug design.",
+            "side": "left",
+            "loop": false,
+            "trend": "down",
+            "metric": "Heart rate",
+            "note": "Illustrative trend"
           }
         },
-        "scene_x9XFd6": {
+        "scene_VA6JjQ": {
           "type": "scene",
           "settings": {
-            "media_type": "image",
-            "image": "shopify://shop_images/pic1_1_01396bfa-a733-438b-81a0-9ff430e8c791.webp",
-            "desktop_image_position": 50,
-            "mobile_media_type": "image",
-            "mobile_image_position": 50,
-            "eyebrow": "BY YOUR SIDE",
-            "heading": "<p>A listener for everyday moment</p>",
-            "body": "Share what is on your mind while you work, pause, or simply need someone there.",
-            "mobile_eyebrow": "",
-            "mobile_heading": "",
-            "mobile_body": ""
+            "title": "Gentle warmth",
+            "anchor": "science-warmth",
+            "description": "Warmth can feel more pleasant when your body is cooler. Moya brings gentle, reassuring warmth to your back.",
+            "side": "right",
+            "loop": true,
+            "trend": "up",
+            "metric": "Sense of security",
+            "note": "Illustrative trend"
           }
         },
-        "scene_e8Up7q": {
+        "scene_xMTgJE": {
           "type": "scene",
           "settings": {
-            "media_type": "image",
-            "image": "shopify://shop_images/pic1_2_515b11d8-4391-4563-aa4f-cc329cb4c827.webp",
-            "desktop_image_position": 50,
-            "mobile_media_type": "image",
-            "mobile_image_position": 50,
-            "eyebrow": "CLOSE COMFORT",
-            "heading": "<p>Comfort you can hold</p>",
-            "body": "Soft, reassuring, and ready to meet you where the words are not enough.",
-            "mobile_eyebrow": "",
-            "mobile_heading": "",
-            "mobile_body": ""
+            "title": "Bedtime conversations",
+            "anchor": "science-bedtime",
+            "description": "Gratitude is linked to more positive thoughts before sleep. Moya’s bedtime chats make space to reflect on one good thing from your day.",
+            "side": "right",
+            "loop": false,
+            "trend": "wave",
+            "metric": "Winding down",
+            "note": "Illustrative trend"
           }
         },
-        "scene_t8YFeh": {
+        "scene_kHY7Bh": {
           "type": "scene",
           "settings": {
-            "media_type": "image",
-            "image": "shopify://shop_images/pic1_3.webp",
-            "desktop_image_position": 50,
-            "mobile_media_type": "image",
-            "mobile_image_position": 36,
-            "eyebrow": "AT NIGHT",
-            "heading": "<p>Here when the world get quiet</p>",
-            "body": "Settle with a familiar voice and gentle present beside you.",
-            "mobile_eyebrow": "SLEEP COMPANIONSHIP",
-            "mobile_heading": "Here when the world gets quiet.",
-            "mobile_body": "Share the small thoughts, long days, and ordinary moments that matter."
+            "title": "Connection",
+            "anchor": "science-conversation",
+            "description": "Active listening can help people feel understood. Moya listens closely, asks follow-up questions, and builds on what you’ve shared.",
+            "side": "left",
+            "loop": false,
+            "trend": "none",
+            "metric": "",
+            "note": "Illustrative trend"
           }
         }
       },
       "block_order": [
-        "scene_tQgmAh",
-        "scene_x9XFd6",
-        "scene_e8Up7q",
-        "scene_t8YFeh"
+        "scene_CNfqFR",
+        "scene_VA6JjQ",
+        "scene_xMTgJE",
+        "scene_kHY7Bh"
       ],
-      "name": "Moya Meet",
+      "name": "Moya Science Scenes",
       "settings": {
-        "heading_color": "#ffffff",
-        "body_color": "#ffffff",
-        "eyebrow_background": "#ffffff",
-        "eyebrow_background_opacity": 20,
-        "eyebrow_text_color": "#ffffff",
-        "show_progress": true,
-        "progress_color": "#ffffff",
-        "progress_icon_color": "#ffffff",
-        "progress_icon": "shopify://shop_images/Vector.svg",
-        "cover_next_science": true,
-        "scene_scroll": 100,
-        "mobile_scroll_hint": "Swipe to explore More",
-        "enable_transition": true,
-        "transition_duration": 400
+        "label": "The science behind Moya",
+        "shade": 90,
+        "motion": true,
+        "hold": 50,
+        "depth": 20,
+        "mobile_motion": true,
+        "mobile_hold": 30,
+        "mobile_depth": 10
       }
-    },
-    "moya_science_intro": {
-      "type": "moya-science-intro",
-      "blocks": {
-        "study_touch": {
-          "type": "study",
-          "settings": {
-            "interaction": "touch",
-            "tab_label": "Touch",
-            "eyebrow": "",
-            "note": "",
-            "title": "A little touch. A softer moment.",
-            "description": "A soft embrace and a gentle rhythm, for the moments when you need to unwind.",
-            "caption": "A soft point of contact"
-          }
-        },
-        "study_safety": {
-          "type": "study",
-          "disabled": true,
-          "settings": {
-            "interaction": "safety",
-            "tab_label": "Safety",
-            "eyebrow": "",
-            "note": "",
-            "title": "A little hello. A feeling of safety.",
-            "description": "A gentle signal, a quiet response. A small reminder that you are not alone.",
-            "caption": "A rhythm shared"
-          }
-        },
-        "study_sleep": {
-          "type": "study",
-          "disabled": true,
-          "settings": {
-            "interaction": "sleep",
-            "tab_label": "Sleep",
-            "eyebrow": "",
-            "note": "",
-            "title": "A slower rhythm. A softer landing.",
-            "description": "Let the day settle. Follow a softer rhythm toward a quieter moment.",
-            "caption": "Find your resting rhythm"
-          }
-        }
-      },
-      "block_order": [
-        "study_touch",
-        "study_safety",
-        "study_sleep"
-      ],
-      "name": "Moya Science Experience",
-      "settings": {
-        "eyebrow": "Science behind MoYa",
-        "heading": "<p>The science of feeling held.</p>",
-        "body": "From touch to context, MoYa bring signals together\nto create calmer, more meaningful moments.",
-        "enable_animation": true,
-        "background_opacity": 62,
-        "background_color": "#050907",
-        "heading_color": "#ffffff",
-        "body_color": "#ffffff"
-      }
-    },
-    "moya_innovation_research_mDzrmc": {
-      "type": "moya-innovation-research",
-      "blocks": {
-        "logo_V3wXiw": {
-          "type": "logo",
-          "settings": {
-            "logo": "shopify://shop_images/Frame_1948755490_4.png",
-            "title": "Red Dot Award",
-            "link": ""
-          }
-        },
-        "logo_ezCqNi": {
-          "type": "logo",
-          "settings": {
-            "logo": "shopify://shop_images/Frame_1948755490_3.png",
-            "title": "Design Intelligence Award",
-            "link": ""
-          }
-        },
-        "logo_BNzp3b": {
-          "type": "logo",
-          "settings": {
-            "logo": "shopify://shop_images/Frame_1948755490_2.png",
-            "title": "Beyond Expo",
-            "link": ""
-          }
-        },
-        "logo_bhebnc": {
-          "type": "logo",
-          "settings": {
-            "logo": "shopify://shop_images/Frame_1948755490_1.png",
-            "title": "Milano Design Week",
-            "link": ""
-          }
-        },
-        "logo_jHAFCB": {
-          "type": "logo",
-          "settings": {
-            "logo": "shopify://shop_images/Frame_1948755490.png",
-            "title": "Tom's Guide",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "logo_V3wXiw",
-        "logo_ezCqNi",
-        "logo_BNzp3b",
-        "logo_bhebnc",
-        "logo_jHAFCB"
-      ],
-      "name": "Moya Innovation Research",
-      "settings": {
-        "eyebrow": "Recognition",
-        "mobile_eyebrow": "Science behind MoYa",
-        "heading": "Innovation & Research",
-        "subheading": "<p>Years of research and innovation go into every embrace.<br/>MoYa is protected by a global portfolio of patents.</p>",
-        "background_color": "#f0f2f2",
-        "eyebrow_color": "#37584d",
-        "heading_color": "#003521",
-        "body_color": "#4a5565",
-        "card_background": "#ffffff"
-      }
-    },
-    "moya_customer_voices_4NnbFN": {
-      "type": "moya-customer-voices",
-      "blocks": {
-        "testimonial_4hMM4k": {
-          "type": "testimonial",
-          "settings": {
-            "image": "shopify://shop_images/blogger_2.webp",
-            "blogger_name": "Blogger Name",
-            "quote": "A calm presence when I need it most",
-            "show_tag": false
-          }
-        },
-        "testimonial_FkbQir": {
-          "type": "testimonial",
-          "settings": {
-            "image": "shopify://shop_images/blogger_5.webp",
-            "blogger_name": "Blogger Name",
-            "quote": "A calm presence when I need it most",
-            "show_tag": false
-          }
-        },
-        "testimonial_TjCdt6": {
-          "type": "testimonial",
-          "settings": {
-            "image": "shopify://shop_images/blogger_3.webp",
-            "blogger_name": "Blogger Name",
-            "quote": "A calm presence when I need it most",
-            "show_tag": false
-          }
-        },
-        "testimonial_FmLEcG": {
-          "type": "testimonial",
-          "settings": {
-            "image": "shopify://shop_images/blogger_1.webp",
-            "blogger_name": "Blogger Name",
-            "quote": "A calm presence when I need it most",
-            "show_tag": false
-          }
-        },
-        "testimonial_T6N97n": {
-          "type": "testimonial",
-          "settings": {
-            "image": "shopify://shop_images/blogger_6.webp",
-            "blogger_name": "Blogger Name",
-            "quote": "A calm presence when I need it most",
-            "show_tag": false
-          }
-        },
-        "testimonial_WgGGkh": {
-          "type": "testimonial",
-          "settings": {
-            "image": "shopify://shop_images/blogger_4.webp",
-            "blogger_name": "Blogger Name",
-            "quote": "A calm presence when I need it most",
-            "show_tag": false
-          }
-        }
-      },
-      "block_order": [
-        "testimonial_4hMM4k",
-        "testimonial_FkbQir",
-        "testimonial_TjCdt6",
-        "testimonial_FmLEcG",
-        "testimonial_T6N97n",
-        "testimonial_WgGGkh"
-      ],
-      "name": "Customer Voices",
-      "settings": {
-        "eyebrow": "Community",
-        "heading": "Customer Voices",
-        "subheading": "Real stories from people who found more comfort, calm, and connection with MoYa.",
-        "background_color": "#f0f2f2",
-        "heading_color": "#003521",
-        "body_color": "#4a5565",
-        "quote_color": "#37584d",
-        "tag_color": "#003521",
-        "intro_animation": true
-      }
-    },
-    "moya_science_storytelling": {
-      "type": "moya-science-storytelling",
-      "name": "Moya Science Storytelling",
-      "settings": {
-        "eyebrow": "Science behind MoYa",
-        "heading": "The science\nof feeling held.",
-        "intro_link": "Follow the thread",
-        "intro_nav": "Introduction",
-        "navigation_label": "Explore the science behind MoYa",
-        "layout": "journey",
-        "enable_motion": true,
-        "enable_lenis": true,
-        "enable_particles": true,
-        "show_route": true,
-        "scroll_distance": 100,
-        "reading_hold": 1.2,
-        "intro_delay": 0,
-        "scrub": 0.2,
-        "glass_blur": 16,
-        "day_color": "#f2f2f2",
-        "dusk_color": "#dcd6ce",
-        "night_color": "#242423",
-        "ink_color": "#385950",
-        "anchor_id": "moya-science"
-      },
-      "blocks": {
-        "chapter_1": {
-          "type": "chapter",
-          "settings": {
-            "nav_label": "Daytime",
-            "moment": "Daytime",
-            "mood": "day",
-            "default_photo": "conversation",
-            "photo_heading": "A little space.\nJust to be heard.",
-            "read_label": "Discover why",
-            "heading": "Listening makes\nroom for connection.",
-            "companion_label": "With MoYa",
-            "effect": "conversation",
-            "particle_x": 0,
-            "particle_y": 0,
-            "particle_scale": 100,
-            "explanation": "<p>Feeling understood is part of what makes a conversation meaningful. In a study of first conversations, people who received active listening responses felt more understood than those who received advice or simple acknowledgements.</p>",
-            "companion_text": "Space for everyday thoughts, with conversation that follows your pace.",
-            "evidence_label": "Active listening · 2014 study",
-            "evidence_url": "https://doi.org/10.1080/10904018.2013.813234",
-            "evidence_note": "Research on human conversation; MoYa is not a replacement for human relationships.",
-            "topic_label": "Being heard"
-          }
-        },
-        "chapter_2": {
-          "type": "chapter",
-          "settings": {
-            "nav_label": "Evening",
-            "moment": "Evening",
-            "mood": "dusk",
-            "default_photo": "care",
-            "photo_heading": "A moment to pause.\nA little room for you.",
-            "read_label": "Discover why",
-            "heading": "Care begins with\nhow we meet ourselves.",
-            "companion_label": "With MoYa",
-            "effect": "care",
-            "particle_x": 0,
-            "particle_y": 0,
-            "particle_scale": 100,
-            "explanation": "<p>Self-care includes the way we respond to our own difficult moments. Self-compassion means meeting those moments with kindness rather than harsh judgement. Research explores how practising this approach relates to stress and emotional wellbeing.</p>",
-            "companion_text": "A familiar companion for a quiet pause and a small moment of care.",
-            "evidence_label": "Self-compassion · 2023 review",
-            "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/37362192/",
-            "evidence_note": "Research on self-compassion practices, not a clinical study of MoYa.",
-            "topic_label": "Self-care"
-          }
-        },
-        "chapter_3": {
-          "type": "chapter",
-          "settings": {
-            "nav_label": "Night",
-            "moment": "Night",
-            "mood": "night",
-            "default_photo": "touch",
-            "photo_heading": "Some comfort\ndoesn’t need words.",
-            "read_label": "Discover why",
-            "heading": "Why touch\ncan feel reassuring.",
-            "companion_label": "With MoYa",
-            "effect": "touch",
-            "particle_x": 0,
-            "particle_y": 0,
-            "particle_scale": 100,
-            "explanation": "<p>A welcome embrace makes closeness something we can physically feel. Research on touch interventions suggests that touch can support wellbeing, although the experience depends on the person, the context, and the kind of contact.</p>",
-            "companion_text": "A soft presence to hold, bringing a familiar gesture of closeness into everyday life.",
-            "evidence_label": "Touch & wellbeing · 2024 review",
-            "evidence_url": "https://www.nature.com/articles/s41562-024-01841-8",
-            "evidence_note": "Research on touch, not a clinical study of MoYa.",
-            "topic_label": "Touch"
-          }
-        },
-        "chapter_4": {
-          "type": "chapter",
-          "settings": {
-            "nav_label": "Warmth",
-            "moment": "Night",
-            "mood": "night",
-            "default_photo": "warmth",
-            "photo_heading": "A little warmth.\nA little closer.",
-            "read_label": "Feel the warmth",
-            "heading": "Warmth,\nwithin reach.",
-            "companion_label": "With MoYa",
-            "effect": "warmth",
-            "particle_x": 0,
-            "particle_y": 0,
-            "particle_scale": 100,
-            "explanation": "<p>Soft contact and gentle warmth come together in the same embrace.</p>",
-            "companion_text": "A warming feature adds another layer to the feeling of being held.",
-            "topic_label": "Warmth"
-          }
-        }
-      },
-      "block_order": [
-        "chapter_1",
-        "chapter_2",
-        "chapter_3",
-        "chapter_4"
-      ]
     }
   },
   "order": [
-    "moya_hero_slideshow_JHHLaR",
-    "moya_meet_fenGT4",
-    "moya_talk",
-    "moya_meet_CFRBe8",
-    "moya_science_intro",
-    "moya_science_storytelling",
-    "moya_innovation_research_mDzrmc",
-    "moya_customer_voices_4NnbFN"
+    "moya_hero_WfJKQm",
+    "moya_text_intro_N7zi89",
+    "moya_video_slider_nGQK6e",
+    "moya_image_links_ccJ9c4",
+    "moya_science_scenes_NMadet"
   ]
 }

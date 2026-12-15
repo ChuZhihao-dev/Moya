@@ -22,10 +22,10 @@
   -%}
   {%- if bar_settings[enabled_key] -%}
     <style>
-      {{ component_font | font_face: font_display: 'swap' }}
+      {% unless bar_settings[theme_font_key] and settings.moya_albert_sans %}{{ component_font | font_face: font_display: 'swap' }}{% endunless %}
       @media screen and ({% if mode == 'desktop' %}min-width: 700px{% else %}max-width: 699px{% endif %}) {
         #shopify-section-{{ section_id }} .moya-announcement-{{ mode }}-type {
-          --moya-announcement-font: {{ component_font.family }}, {{ component_font.fallback_families }};
+          --moya-announcement-font: {% if bar_settings[theme_font_key] and settings.moya_albert_sans %}var(--text-font-family){% else %}{{ component_font.family }}, {{ component_font.fallback_families }}{% endif %};
           --moya-announcement-style: {{ component_font.style }};
           --moya-announcement-size: {{ bar_settings[size_key] }}px;
           --moya-announcement-weight: {{ component_weight }};

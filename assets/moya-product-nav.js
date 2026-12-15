@@ -240,6 +240,8 @@ class MoyaProductNav extends HTMLElement {
 
   navigate(entry, updateHistory, animate = true) {
     this.cancelNavigation();
+    // End wheel inertia before this component starts tracking the moving header.
+    window.moyaLenis?.reset();
     this.navigation = entry;
     this.setActive(entry);
     if (updateHistory && location.hash !== entry.link.hash)

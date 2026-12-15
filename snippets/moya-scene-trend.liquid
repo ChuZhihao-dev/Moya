@@ -1,0 +1,30 @@
+{% liquid
+  case scene.trend
+    when 'down'
+      assign line = 'M4 14 C28 14 32 29 56 29 S86 21 104 28 S128 43 153 43 S183 50 201 54 S228 63 252 64'
+      assign summary = 'Downward trend'
+    when 'up'
+      assign line = 'M4 65 C31 65 43 53 62 53 S87 44 109 44 S138 47 157 36 S184 24 204 20 S231 14 252 14'
+      assign summary = 'Upward trend'
+    when 'wave'
+      assign line = 'M4 41 C12 41 12 9 20 9 S28 70 36 70 S44 17 52 17 S60 62 68 62 S76 23 84 23 S92 56 100 56 S108 29 116 29 S124 51 132 51 S140 33 148 33 S156 47 164 47 S172 36 180 36 S188 45 196 45 S204 38 212 38 S220 43 228 43 S240 40 252 41'
+      assign summary = 'Waves gradually settling'
+  endcase
+%}
+<figure class="moya-scenes__chart">
+  <figcaption>
+    <strong>{{ scene.metric | escape }}</strong>
+    <span>{{ scene.note | escape }}</span>
+  </figcaption>
+  <svg viewBox="0 0 256 82" role="img" aria-label="{{ summary }}">
+    <defs>
+      <linearGradient id="shade-{{ chart_id }}" x2="0" y2="1">
+        <stop stop-color="white" stop-opacity=".32"/>
+        <stop offset="1" stop-color="white" stop-opacity=".02"/>
+      </linearGradient>
+    </defs>
+    <path d="M4 78H252" stroke="white" stroke-opacity=".28"/>
+    <path class="moya-scenes__area" d="{{ line }} V78 H4Z" fill="url(#shade-{{ chart_id }})"/>
+    <path class="moya-scenes__line" d="{{ line }}" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" pathLength="1"/>
+  </svg>
+</figure>

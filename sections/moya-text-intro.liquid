@@ -1,0 +1,92 @@
+{% if section.settings.heading != blank or section.settings.description != blank %}
+  <div
+    class="moya-text-intro"
+    style="
+      background-color: {{ section.settings.background }};
+      color: {{ section.settings.text_color }};
+      --intro-top: {{ section.settings.padding_top }}px;
+      --intro-bottom: {{ section.settings.padding_bottom }}px;
+      --intro-mobile-top: {{ section.settings.mobile_padding_top }}px;
+      --intro-mobile-bottom: {{ section.settings.mobile_padding_bottom }}px;
+    "
+  >
+    {% if section.settings.heading != blank %}
+      <h2>{{ section.settings.heading | escape }}</h2>
+    {% endif %}
+    {% if section.settings.description != blank %}
+      <p>{{ section.settings.description | escape | newline_to_br }}</p>
+    {% endif %}
+  </div>
+{% endif %}
+
+{% stylesheet %}
+  .moya-text-intro {
+    display: grid;
+    justify-items: center;
+    gap: clamp(16px, 2vw, 28px);
+    padding: var(--intro-top) 6vw var(--intro-bottom);
+    text-align: center;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .moya-text-intro > h2 {
+    margin: 0;
+    color: inherit;
+    font: 650 clamp(28px, 3.25vw, 46px)/1.08 var(--heading-font-family);
+    letter-spacing: -.045em;
+    text-transform: none;
+  }
+
+  .moya-text-intro > p {
+    margin: 0;
+    max-width: 80ch;
+    font: 400 clamp(16px, 1.45833vw, 28px)/1.6 var(--text-font-family);
+    letter-spacing: normal;
+  }
+
+  @media (max-width: 699px) {
+    .moya-text-intro {
+      gap: 18px;
+      padding-block: var(--intro-mobile-top) var(--intro-mobile-bottom);
+    }
+
+    .moya-text-intro > h2 {
+      font-size: clamp(24px, 6.2vw, 28px);
+    }
+
+    .moya-text-intro > p {
+      line-height: 1.55;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Moya Text Intro",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "A hug says a lot."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Love in a hug / Ease in a hug / Comfort in a hug"
+    },
+    { "type": "color", "id": "background", "label": "Background", "default": "#faf9f7" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#000000" },
+    { "type": "header", "content": "Desktop spacing" },
+    { "type": "range", "id": "padding_top", "label": "Top", "min": 0, "max": 240, "step": 4, "unit": "px", "default": 160 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom", "min": 0, "max": 240, "step": 4, "unit": "px", "default": 152 },
+    { "type": "header", "content": "Mobile spacing" },
+    { "type": "range", "id": "mobile_padding_top", "label": "Top", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 74 },
+    { "type": "range", "id": "mobile_padding_bottom", "label": "Bottom", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 52 }
+  ],
+  "presets": [{ "name": "Moya Text Intro" }]
+}
+{% endschema %}

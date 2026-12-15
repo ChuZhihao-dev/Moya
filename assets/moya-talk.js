@@ -623,11 +623,7 @@ class MoyaTalk extends HTMLElement {
       el.className = 'moya-talk__option';
       el.dataset.choice = String(index);
       if (choice.action === 'link') {
-        const science = document.querySelector('moya-science-intro[id]');
-        el.href =
-          choice.href === '#moya-science' && science
-            ? `#${science.id}`
-            : this.#safeHref(choice.href);
+        el.href = this.#safeHref(choice.href);
       } else el.type = 'button';
       const label = document.createElement('span');
       label.textContent = choice.label;
