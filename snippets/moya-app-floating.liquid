@@ -1,0 +1,38 @@
+{{ 'moya-app-floating.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'moya-app-floating.js' | asset_url }}" defer></script>
+<moya-app-floating role="region" aria-label="{{ section.settings.label | escape }}"
+  style="--app-count: {{ section.blocks.size }}; --app-base: {{ section.settings.background }}">
+  <div class="maf-stage">
+    <div class="maf-content">
+      {% if section.settings.title != blank %}<h2>{{ section.settings.title | escape }}</h2>{% endif %}
+      <div class="maf-list">
+        {% for block in section.blocks %}
+          <div class="maf-feature" {{ block.shopify_attributes }}>
+            <button type="button" aria-controls="AppText-{{ section.id }}-{{ block.id }}" aria-expanded="{{ forloop.first }}">
+              <span aria-hidden="true">{{ forloop.index | prepend: '0' }}</span>{{ block.settings.heading | escape }}
+            </button>
+            <div class="maf-detail" id="AppText-{{ section.id }}-{{ block.id }}">
+              <p>{{ block.settings.description | escape | newline_to_br }}</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="maf-device">
+      <div class="maf-frame">
+        <div class="maf-screen">
+          {% for block in section.blocks %}
+            {% assign item = block.settings %}
+            <div class="maf-page" data-view="{{ item.preset }}" aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}">
+              {% if item.screen != blank %}
+                {{ item.screen | image_url: width: 960 | image_tag: loading: 'lazy', widths: '390,600,780,960', sizes: 'min(40vw, 360px)' }}
+              {% elsif request.design_mode %}
+                {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</moya-app-floating>

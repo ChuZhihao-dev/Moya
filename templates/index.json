@@ -18,7 +18,7 @@
         "mode": "screen",
         "height": 900,
         "mobile_height": 680,
-        "allow_transparent_header": false,
+        "allow_transparent_header": true,
         "title": "Moya",
         "tag": "h2",
         "description": "A friend that can hold a conversation and hold you close.",
@@ -135,6 +135,148 @@
         "padding_bottom": 36
       }
     },
+    "moya_talk": {
+      "type": "moya-talk",
+      "blocks": {
+        "opening": {
+          "type": "dialogue",
+          "settings": {
+            "key": "opening",
+            "prompt": "Hey, I’m Moya. I’m an AI friend. The kind that hugs back.",
+            "text_start": 0,
+            "text_end": 0,
+            "option_1_label": "What are you like?",
+            "option_1_reply": "I like hearing stories. I’ve got a few to tell, too.",
+            "option_1_next": "conversation",
+            "option_1_action": "next",
+            "option_1_motion": "look-up",
+            "option_2_label": "Can I have a hug?",
+            "option_2_reply": "Of course. Come a little closer.",
+            "option_2_next": "quiet",
+            "option_2_action": "next",
+            "option_2_motion": "hug"
+          }
+        },
+        "conversation": {
+          "type": "dialogue",
+          "settings": {
+            "key": "conversation",
+            "prompt": "How was your day?",
+            "text_start": 0,
+            "text_end": 0,
+            "option_1_label": "I reheated my coffee three times.",
+            "option_1_reply": "Three times? Even your coffee had a long day.",
+            "option_1_next": "littleThings",
+            "option_1_action": "next",
+            "option_1_motion": "look-up",
+            "option_2_label": "Pretty ordinary, honestly.",
+            "option_2_reply": "I’m curious about the little things, too.",
+            "option_2_next": "littleThings",
+            "option_2_action": "next",
+            "option_2_motion": "look-up"
+          }
+        },
+        "quiet": {
+          "type": "dialogue",
+          "settings": {
+            "key": "quiet",
+            "prompt": "You can lean on me. Feel that slow rise and fall?",
+            "text_start": 0,
+            "text_end": 0,
+            "option_1_label": "Just hold me for a bit.",
+            "option_1_reply": "I’m right here.",
+            "option_1_next": "quiet",
+            "option_1_action": "next",
+            "option_1_motion": "breathe",
+            "option_2_label": "Can you hold me a little tighter and pat my back?",
+            "option_2_reply": "I’ve got you. I’ll hold you a little closer and pat your back, nice and slow.",
+            "option_2_next": "closing",
+            "option_2_action": "next",
+            "option_2_motion": "hug"
+          }
+        },
+        "closing": {
+          "type": "dialogue",
+          "settings": {
+            "key": "closing",
+            "prompt": "What sounds good right now?",
+            "text_start": 0,
+            "text_end": 0,
+            "option_1_label": "Tell me a story.",
+            "option_1_reply": "A baker put a chair outside for anyone who needed a break. By noon, the neighborhood cat had claimed it.",
+            "option_1_next": "closing",
+            "option_1_action": "next",
+            "option_1_motion": "look-up",
+            "option_2_label": "Help me wind down for bed.",
+            "option_2_reply": "Try dimming the lights and putting your phone down for a few minutes. I can keep you company.",
+            "option_2_next": "quiet",
+            "option_2_action": "next",
+            "option_2_motion": "look-up"
+          }
+        },
+        "littleThings": {
+          "type": "dialogue",
+          "settings": {
+            "key": "littleThings",
+            "prompt": "What’s one little thing you’re glad happened today?",
+            "text_start": 0,
+            "text_end": 0,
+            "option_1_label": "My friend saved me the last cookie.",
+            "option_1_reply": "The last one? That’s a sweet way to say ‘I thought of you.’ I love that you noticed.",
+            "option_1_next": "closing",
+            "option_1_action": "next",
+            "option_1_motion": "look-up",
+            "option_2_label": "I’m drawing a blank.",
+            "option_2_reply": "Take your time. I’ve got an idea.",
+            "option_2_next": "sound",
+            "option_2_action": "next",
+            "option_2_motion": "look-up"
+          }
+        },
+        "sound": {
+          "type": "dialogue",
+          "settings": {
+            "key": "sound",
+            "prompt": "Was there a sound you liked today? Maybe rain, or a song you hadn’t heard in a while.",
+            "text_start": 0,
+            "text_end": 0,
+            "option_1_label": "The radio played my favorite song on the way home.",
+            "option_1_reply": "Good timing, radio. I’m glad you caught that one.",
+            "option_1_next": "closing",
+            "option_1_action": "next",
+            "option_1_motion": "look-up",
+            "option_2_label": "Can we just sit for a bit?",
+            "option_2_reply": "Of course. I’ll stay with you.",
+            "option_2_next": "quiet",
+            "option_2_action": "next",
+            "option_2_motion": "look-up"
+          }
+        }
+      },
+      "block_order": ["opening", "conversation", "quiet", "closing", "littleThings", "sound"],
+      "settings": {
+        "asked_label": "YOU",
+        "option_delay": 0,
+        "text_speed": 15,
+        "presentation": "dialog",
+        "cover": "shopify://shop_images/talk-invitation-5026.webp",
+        "intro_image": "shopify://shop_images/moya-talk-intro-frame.jpg",
+        "full_image": "shopify://shop_images/moya-talk-scene.webp",
+        "avatar": "shopify://shop_images/moya-talk-avatar.png",
+        "intro_video": "shopify://files/videos/moya-talk-intro-desktop.mp4",
+        "mobile_intro_video": "shopify://files/videos/moya-talk-intro-mobile.mp4",
+        "breathe_video": "shopify://files/videos/moya-talk-breathe-desktop.mp4",
+        "mobile_breathe_video": "shopify://files/videos/moya-talk-breathe-mobile.mp4",
+        "hug_video": "shopify://files/videos/moya-talk-hug-desktop.mp4",
+        "mobile_hug_video": "shopify://files/videos/moya-talk-hug-mobile.mp4",
+        "return_video": "shopify://files/videos/moya-talk-return-desktop.mp4",
+        "mobile_return_video": "shopify://files/videos/moya-talk-return-mobile.mp4",
+        "look_up_video": "shopify://files/videos/moya-talk-look-up-desktop.mp4",
+        "mobile_look_up_video": "shopify://files/videos/moya-talk-look-up-mobile.mp4",
+        "look_down_video": "shopify://files/videos/moya-talk-look-down-desktop.mp4",
+        "mobile_look_down_video": "shopify://files/videos/moya-talk-look-down-mobile.mp4"
+      }
+    },
     "moya_science_scenes_NMadet": {
       "type": "moya-science-scenes",
       "blocks": {
@@ -144,8 +286,9 @@
             "title": "Responsive hugs",
             "anchor": "science-touch",
             "description": "Research linked handholding and a hug to a smaller rise in heart rate under stress. This informed Moya’s hug design.",
+            "narrow_overlay": false,
             "side": "left",
-            "video": "shopify://files/videos/moya-scene-hug.mp4",
+            "video": "shopify://files/videos/science-hug-pat.mp4",
             "loop": false,
             "trend": "down",
             "metric": "Heart rate",
@@ -158,8 +301,9 @@
             "title": "Gentle warmth",
             "anchor": "science-warmth",
             "description": "Warmth can feel more pleasant when your body is cooler. Moya brings gentle, reassuring warmth to your back.",
+            "narrow_overlay": false,
             "side": "right",
-            "video": "shopify://files/videos/moya-scene-warmth.mp4",
+            "video": "shopify://files/videos/science-warmth.mp4",
             "loop": true,
             "trend": "up",
             "metric": "Sense of security",
@@ -172,8 +316,9 @@
             "title": "Bedtime conversations",
             "anchor": "science-bedtime",
             "description": "Gratitude is linked to more positive thoughts before sleep. Moya’s bedtime chats make space to reflect on one good thing from your day.",
+            "narrow_overlay": false,
             "side": "right",
-            "video": "shopify://files/videos/moya-scene-bedtime.mp4",
+            "video": "shopify://files/videos/science-bedtime-breath.mp4",
             "loop": false,
             "trend": "wave",
             "metric": "Winding down",
@@ -185,10 +330,10 @@
           "settings": {
             "title": "Connection",
             "anchor": "science-conversation",
-            "narrow_overlay": true,
             "description": "Active listening can help people feel understood. Moya listens closely, asks follow-up questions, and builds on what you’ve shared.",
+            "narrow_overlay": true,
             "side": "left",
-            "video": "shopify://files/videos/moya-scene-connection.mp4",
+            "video": "shopify://files/videos/moya-app-pop.mp4",
             "loop": false,
             "trend": "none",
             "metric": "",
@@ -214,6 +359,20 @@
         "mobile_depth": 10
       }
     },
+    "moya_text_intro_JdQqpC": {
+      "type": "moya-text-intro",
+      "name": "Moya Text Intro",
+      "settings": {
+        "heading": "The Moya App",
+        "description": "Adjust the warmth / Explore Moya’s dreams / Revisi",
+        "background": "#faf9f7",
+        "text_color": "#000000",
+        "padding_top": 160,
+        "padding_bottom": 152,
+        "mobile_padding_top": 74,
+        "mobile_padding_bottom": 52
+      }
+    },
     "moya_app_demo": {
       "type": "moya-app-demo",
       "blocks": {
@@ -223,7 +382,9 @@
             "heading": "Control",
             "description": "Adjust Moya’s warmth, volume, and brightness to suit the moment.",
             "preset": "control",
-            "mirror": false
+            "image": "shopify://shop_images/moya-app-control-5278.webp",
+            "mirror": false,
+            "screen": "shopify://shop_images/moya-app-scroll-control.webp"
           }
         },
         "dreams": {
@@ -232,7 +393,9 @@
             "heading": "Dreams",
             "description": "Pick a day to open Moya’s dream journal and explore an illustrated dream.",
             "preset": "dreams",
-            "mirror": true
+            "image": "shopify://shop_images/moya-app-dream-bedroom.webp",
+            "mirror": true,
+            "screen": "shopify://shop_images/moya-app-scroll-dream.webp"
           }
         },
         "memories": {
@@ -241,7 +404,9 @@
             "heading": "Memories",
             "description": "Revisit the little things you’ve shared with Moya, all in one place.",
             "preset": "memories",
-            "mirror": true
+            "image": "shopify://shop_images/moya-app-memories-5026.webp",
+            "mirror": true,
+            "screen": "shopify://shop_images/moya-science-app-memories.webp"
           }
         }
       },
@@ -250,7 +415,13 @@
         "dreams",
         "memories"
       ],
-      "settings": {}
+      "settings": {
+        "layout": "cards",
+        "desktop_inset": 32,
+        "title": "Meet the Moya App",
+        "label": "Explore Moya app features",
+        "background": "#faf9f7"
+      }
     },
     "moya_how_layout": {
       "type": "moya-how-layout",
@@ -474,7 +645,9 @@
     "moya_text_intro_N7zi89",
     "moya_video_slider_nGQK6e",
     "moya_image_links_ccJ9c4",
+    "moya_talk",
     "moya_science_scenes_NMadet",
+    "moya_text_intro_JdQqpC",
     "moya_app_demo",
     "moya_how_layout",
     "moya_research",

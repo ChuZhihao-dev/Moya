@@ -21,6 +21,7 @@
     "text_color": "#1a1a1a",
     "header_background": "#FAF9F7",
     "header_text_color": "#000000",
+    "moya_header_overlay": true,
     "footer_background": "#ffffff",
     "footer_text_color": "#1a1a1a",
     "primary_button_background": "#1a1a1a",

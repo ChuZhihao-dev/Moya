@@ -1,4 +1,31 @@
 {{ 'moya-talk.css' | asset_url | stylesheet_tag }}
+{% if section.settings.presentation == 'dialog' %}
+  <script type="module" src="{{ 'moya-talk-entry.js' | asset_url }}"></script>
+  <moya-talk-entry>
+    <div class="moya-invite">
+      <div>
+        <h2>{{ section.settings.invite_title | escape }}</h2>
+        <p>{{ section.settings.invite_text | escape }}</p>
+      </div>
+      <button class="moya-invite__card" type="button" aria-haspopup="dialog" aria-controls="TalkDialog-{{ section.id }}">
+        {% if section.settings.cover != blank %}
+          {{ section.settings.cover | image_url: width: 2000 | image_tag: widths: '480,750,960,1280,1600,2000', sizes: '(max-width: 749px) 90vw, 54vw', loading: 'lazy', alt: '' }}
+        {% else %}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {% endif %}
+        <span>{{ section.settings.invite_button | escape }}<span aria-hidden="true">↗</span></span>
+      </button>
+    </div>
+    <dialog class="moya-invite__dialog" id="TalkDialog-{{ section.id }}" aria-label="{{ section.settings.heading | escape }}">
+      <button type="button" class="moya-invite__close" aria-label="Close conversation" autofocus>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+          <path d="M4 4L16 16M16 4L4 16" stroke="currentColor" stroke-width="2.2"/>
+        </svg>
+      </button>
+      <div class="moya-invite__body"></div>
+    </dialog>
+    <template data-conversation>
+{% endif %}
 <moya-talk
   id='Moya-Talk-{{ section.id }}'
   class='moya-talk'
@@ -132,7 +159,12 @@
       aria-hidden='true'
   ></template>
 </moya-talk>
-<script type='module' src='{{ 'moya-talk.js' | asset_url }}'></script>
+{% if section.settings.presentation == 'dialog' %}
+    </template>
+  </moya-talk-entry>
+{% else %}
+  <script type="module" src="{{ 'moya-talk.js' | asset_url }}"></script>
+{% endif %}
 
 {% schema %}
 {
@@ -144,6 +176,14 @@
     "groups": ["header", "footer", "aside"]
   },
   "settings": [
+    { "type": "select", "id": "presentation", "label": "Presentation", "default": "scroll", "options": [
+      { "value": "scroll", "label": "Scroll conversation" },
+      { "value": "dialog", "label": "Invitation and dialog" }
+    ] },
+    { "type": "text", "id": "invite_title", "label": "Invitation heading", "default": "Go ahead. Say hi." },
+    { "type": "text", "id": "invite_text", "label": "Invitation text", "default": "Pick a line and see where it goes." },
+    { "type": "text", "id": "invite_button", "label": "Invitation button", "default": "Try a chat" },
+    { "type": "image_picker", "id": "cover", "label": "Invitation image" },
     {
       "type": "text",
       "id": "heading",
@@ -225,7 +265,7 @@
       "label": "Text speed",
       "min": 10,
       "max": 60,
-      "step": 5,
+      "step": 1,
       "unit": "ms",
       "default": 30
     },
@@ -537,82 +577,120 @@
   "presets": [
     {
       "name": "Moya Talk",
+      "settings": { "presentation": "dialog", "asked_label": "YOU", "option_delay": 0, "text_speed": 15 },
       "blocks": [
         {
           "type": "dialogue",
           "settings": {
             "key": "opening",
-            "prompt": "Hi, I'm MoYa. What kind of company would feel right today?",
+            "prompt": "Hey, I’m Moya. I’m an AI friend. The kind that hugs back.",
             "text_start": 0,
             "text_end": 0,
-            "option_1_label": "Let's talk a little",
-            "option_1_reply": "I'm all ears. You can start anywhere.",
+            "option_1_label": "What are you like?",
+            "option_1_reply": "I like hearing stories. I’ve got a few to tell, too.",
             "option_1_next": "conversation",
-            "option_1_motion": "look-up",
             "option_1_action": "next",
-            "option_2_label": "Just stay with me",
-            "option_2_reply": "We can make room for quiet, too. I'll stay close.",
+            "option_1_motion": "look-up",
+            "option_2_label": "Can I have a hug?",
+            "option_2_reply": "Of course. Come a little closer.",
             "option_2_next": "quiet",
-            "option_2_motion": "hug",
-            "option_2_action": "next"
+            "option_2_action": "next",
+            "option_2_motion": "hug"
           }
         },
         {
           "type": "dialogue",
           "settings": {
             "key": "conversation",
-            "prompt": "When words feel heavy, what would help most?",
+            "prompt": "How was your day?",
             "text_start": 0,
             "text_end": 0,
-            "option_1_label": "Just listen to me",
-            "option_1_reply": "I'm listening. No need to make it neat or sensible.",
-            "option_1_next": "closing",
-            "option_1_motion": "look-up",
+            "option_1_label": "I reheated my coffee three times.",
+            "option_1_reply": "Three times? Even your coffee had a long day.",
+            "option_1_next": "littleThings",
             "option_1_action": "next",
-            "option_2_label": "Let's breathe together",
-            "option_2_reply": "Okay. We'll take one slow breath at a time.",
-            "option_2_next": "closing",
-            "option_2_motion": "breathe",
-            "option_2_action": "next"
+            "option_1_motion": "look-up",
+            "option_2_label": "Pretty ordinary, honestly.",
+            "option_2_reply": "I’m curious about the little things, too.",
+            "option_2_next": "littleThings",
+            "option_2_action": "next",
+            "option_2_motion": "look-up"
           }
         },
         {
           "type": "dialogue",
           "settings": {
             "key": "quiet",
-            "prompt": "Would a little comfort help?",
+            "prompt": "You can lean on me. Feel that slow rise and fall?",
             "text_start": 0,
             "text_end": 0,
-            "option_1_label": "A soft hug, please",
-            "option_1_reply": "Come closer. We can be still for a moment.",
-            "option_1_next": "closing",
-            "option_1_motion": "hug",
+            "option_1_label": "Just hold me for a bit.",
+            "option_1_reply": "I’m right here.",
+            "option_1_next": "quiet",
             "option_1_action": "next",
-            "option_2_label": "Breathe with me",
-            "option_2_reply": "In gently, out slowly. I'll keep the rhythm with you.",
+            "option_1_motion": "breathe",
+            "option_2_label": "Can you hold me a little tighter and pat my back?",
+            "option_2_reply": "I’ve got you. I’ll hold you a little closer and pat your back, nice and slow.",
             "option_2_next": "closing",
-            "option_2_motion": "breathe",
-            "option_2_action": "next"
+            "option_2_action": "next",
+            "option_2_motion": "hug"
           }
         },
         {
           "type": "dialogue",
           "settings": {
             "key": "closing",
-            "prompt": "Want to see the idea behind that kind of comfort?",
+            "prompt": "What sounds good right now?",
             "text_start": 0,
             "text_end": 0,
-            "option_1_label": "Show me the science",
-            "option_1_reply": "",
-            "option_1_next": "",
-            "option_1_motion": "breathe",
-            "option_1_action": "link",
-            "option_2_label": "Let's start again",
-            "option_2_reply": "",
-            "option_2_next": "opening",
-            "option_2_motion": "breathe",
-            "option_2_action": "restart",
-            "option_1_link": "#moya-science"
+            "option_1_label": "Tell me a story.",
+            "option_1_reply": "A baker put a chair outside for anyone who needed a break. By noon, the neighborhood cat had claimed it.",
+            "option_1_next": "closing",
+            "option_1_action": "next",
+            "option_1_motion": "look-up",
+            "option_2_label": "Help me wind down for bed.",
+            "option_2_reply": "Try dimming the lights and putting your phone down for a few minutes. I can keep you company.",
+            "option_2_next": "quiet",
+            "option_2_action": "next",
+            "option_2_motion": "look-up"
+          }
+        },
+        {
+          "type": "dialogue",
+          "settings": {
+            "key": "littleThings",
+            "prompt": "What’s one little thing you’re glad happened today?",
+            "text_start": 0,
+            "text_end": 0,
+            "option_1_label": "My friend saved me the last cookie.",
+            "option_1_reply": "The last one? That’s a sweet way to say ‘I thought of you.’ I love that you noticed.",
+            "option_1_next": "closing",
+            "option_1_action": "next",
+            "option_1_motion": "look-up",
+            "option_2_label": "I’m drawing a blank.",
+            "option_2_reply": "Take your time. I’ve got an idea.",
+            "option_2_next": "sound",
+            "option_2_action": "next",
+            "option_2_motion": "look-up"
+          }
+        },
+        {
+          "type": "dialogue",
+          "settings": {
+            "key": "sound",
+            "prompt": "Was there a sound you liked today? Maybe rain, or a song you hadn’t heard in a while.",
+            "text_start": 0,
+            "text_end": 0,
+            "option_1_label": "The radio played my favorite song on the way home.",
+            "option_1_reply": "Good timing, radio. I’m glad you caught that one.",
+            "option_1_next": "closing",
+            "option_1_action": "next",
+            "option_1_motion": "look-up",
+            "option_2_label": "Can we just sit for a bit?",
+            "option_2_reply": "Of course. I’ll stay with you.",
+            "option_2_next": "quiet",
+            "option_2_action": "next",
+            "option_2_motion": "look-up"
           }
         }
       ]
