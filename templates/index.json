@@ -148,13 +148,15 @@
             "option_1_label": "What are you like?",
             "option_1_reply": "I like hearing stories. I’ve got a few to tell, too.",
             "option_1_next": "conversation",
-            "option_1_action": "next",
             "option_1_motion": "look-up",
+            "option_1_action": "next",
+            "option_1_link": "",
             "option_2_label": "Can I have a hug?",
             "option_2_reply": "Of course. Come a little closer.",
             "option_2_next": "quiet",
+            "option_2_motion": "hug",
             "option_2_action": "next",
-            "option_2_motion": "hug"
+            "option_2_link": ""
           }
         },
         "conversation": {
@@ -167,13 +169,15 @@
             "option_1_label": "I reheated my coffee three times.",
             "option_1_reply": "Three times? Even your coffee had a long day.",
             "option_1_next": "littleThings",
-            "option_1_action": "next",
             "option_1_motion": "look-up",
+            "option_1_action": "next",
+            "option_1_link": "",
             "option_2_label": "Pretty ordinary, honestly.",
             "option_2_reply": "I’m curious about the little things, too.",
             "option_2_next": "littleThings",
+            "option_2_motion": "look-up",
             "option_2_action": "next",
-            "option_2_motion": "look-up"
+            "option_2_link": ""
           }
         },
         "quiet": {
@@ -186,13 +190,15 @@
             "option_1_label": "Just hold me for a bit.",
             "option_1_reply": "I’m right here.",
             "option_1_next": "quiet",
-            "option_1_action": "next",
             "option_1_motion": "breathe",
+            "option_1_action": "next",
+            "option_1_link": "",
             "option_2_label": "Can you hold me a little tighter and pat my back?",
             "option_2_reply": "I’ve got you. I’ll hold you a little closer and pat your back, nice and slow.",
             "option_2_next": "closing",
+            "option_2_motion": "hug",
             "option_2_action": "next",
-            "option_2_motion": "hug"
+            "option_2_link": ""
           }
         },
         "closing": {
@@ -205,13 +211,15 @@
             "option_1_label": "Tell me a story.",
             "option_1_reply": "A baker put a chair outside for anyone who needed a break. By noon, the neighborhood cat had claimed it.",
             "option_1_next": "closing",
-            "option_1_action": "next",
             "option_1_motion": "look-up",
+            "option_1_action": "next",
+            "option_1_link": "",
             "option_2_label": "Help me wind down for bed.",
             "option_2_reply": "Try dimming the lights and putting your phone down for a few minutes. I can keep you company.",
             "option_2_next": "quiet",
+            "option_2_motion": "look-up",
             "option_2_action": "next",
-            "option_2_motion": "look-up"
+            "option_2_link": ""
           }
         },
         "littleThings": {
@@ -224,13 +232,15 @@
             "option_1_label": "My friend saved me the last cookie.",
             "option_1_reply": "The last one? That’s a sweet way to say ‘I thought of you.’ I love that you noticed.",
             "option_1_next": "closing",
-            "option_1_action": "next",
             "option_1_motion": "look-up",
+            "option_1_action": "next",
+            "option_1_link": "",
             "option_2_label": "I’m drawing a blank.",
             "option_2_reply": "Take your time. I’ve got an idea.",
             "option_2_next": "sound",
+            "option_2_motion": "look-up",
             "option_2_action": "next",
-            "option_2_motion": "look-up"
+            "option_2_link": ""
           }
         },
         "sound": {
@@ -243,26 +253,50 @@
             "option_1_label": "The radio played my favorite song on the way home.",
             "option_1_reply": "Good timing, radio. I’m glad you caught that one.",
             "option_1_next": "closing",
-            "option_1_action": "next",
             "option_1_motion": "look-up",
+            "option_1_action": "next",
+            "option_1_link": "",
             "option_2_label": "Can we just sit for a bit?",
             "option_2_reply": "Of course. I’ll stay with you.",
             "option_2_next": "quiet",
+            "option_2_motion": "look-up",
             "option_2_action": "next",
-            "option_2_motion": "look-up"
+            "option_2_link": ""
           }
         }
       },
-      "block_order": ["opening", "conversation", "quiet", "closing", "littleThings", "sound"],
+      "block_order": [
+        "opening",
+        "conversation",
+        "quiet",
+        "closing",
+        "littleThings",
+        "sound"
+      ],
       "settings": {
-        "asked_label": "YOU",
-        "option_delay": 0,
-        "text_speed": 15,
         "presentation": "dialog",
-        "cover": "shopify://shop_images/talk-invitation-5026.webp",
-        "intro_image": "shopify://shop_images/moya-talk-intro-frame.jpg",
-        "full_image": "shopify://shop_images/moya-talk-scene.webp",
-        "avatar": "shopify://shop_images/moya-talk-avatar.png",
+        "shared_dialog_clips": true,
+        "invite_title": "Go ahead. Say hi.",
+        "invite_text": "Pick a line and see where it goes.",
+        "invite_button": "Try a chat",
+        "cover": "shopify://shop_images/Image.webp",
+        "heading": "Talk to MoYa",
+        "introduction": "Choose a conversation and spend a little time with MoYa.",
+        "listening_label": "Listening ...",
+        "asked_label": "YOU",
+        "options_label": "Choose your reply",
+        "start_node": "opening",
+        "background": "#f0f2f2",
+        "text_color": "#37584d",
+        "enable_motion": true,
+        "enable_reveal": true,
+        "scroll_distance": 100,
+        "text_speed": 15,
+        "option_delay": 0,
+        "desktop_scale": 100,
+        "desktop_position": 50,
+        "mobile_scale": 100,
+        "mobile_position": 50,
         "intro_video": "shopify://files/videos/moya-talk-intro-desktop.mp4",
         "mobile_intro_video": "shopify://files/videos/moya-talk-intro-mobile.mp4",
         "breathe_video": "shopify://files/videos/moya-talk-breathe-desktop.mp4",

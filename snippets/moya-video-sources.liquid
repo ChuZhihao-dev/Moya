@@ -1,0 +1,10 @@
+{% comment %}Prefer progressive MP4 for short clips. Keep HLS as a fallback.{% endcomment %}
+{%- assign mp4_sources = video.sources | where: 'mime_type', 'video/mp4' | sort: 'width' | reverse -%}
+{%- for source in mp4_sources -%}
+  <source src="{{ source.url | escape }}" type="video/mp4">
+{%- endfor -%}
+{%- for source in video.sources -%}
+  {% unless source.mime_type == 'video/mp4' %}
+    <source src="{{ source.url | escape }}" type="{{ source.mime_type | escape }}">
+  {% endunless %}
+{%- endfor -%}

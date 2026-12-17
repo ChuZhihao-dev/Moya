@@ -20,7 +20,7 @@ the underlying logic of the menu.
 
   #shopify-section-{{ section.id }} {
     --header-grid-template: "main-nav logo secondary-nav" / minmax(0, 1fr) auto minmax(0, 1fr);
-    --header-padding-block: {% if section.settings.reduce_padding %}var(--spacing-3){% else %}var(--spacing-4-5){% endif %};
+    --header-padding-block: {{ section.settings.mobile_vertical_padding }}px;
     --header-background-opacity: {{ section.settings.background_opacity | divided_by: 100.0 }};
     {% if section.settings.background_blur_radius > 0 %}
       --header-background-blur-radius: {{ section.settings.background_blur_radius }}px;
@@ -90,7 +90,7 @@ the underlying logic of the menu.
         --header-logo-height: {{ section.settings.logo_max_width | divided_by: section.settings.logo.aspect_ratio | round }}px;
       {%- endif -%}
 
-      --header-padding-block: {% if section.settings.reduce_padding %}var(--spacing-6){% else %}var(--spacing-8-5){% endif %};
+      --header-padding-block: {{ section.settings.desktop_vertical_padding }}px;
     }
   }
 
@@ -656,10 +656,24 @@ the underlying logic of the menu.
       "content": "Appearance"
     },
     {
-      "type": "checkbox",
-      "id": "reduce_padding",
-      "label": "Reduce padding",
-      "default": false
+      "type": "range",
+      "id": "desktop_vertical_padding",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "label": "Desktop vertical padding",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "mobile_vertical_padding",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "label": "Mobile vertical padding",
+      "default": 12
     },
     {
       "type": "range",

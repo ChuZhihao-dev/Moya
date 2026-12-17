@@ -42,7 +42,12 @@ class MoyaScienceScenes extends HTMLElement {
     }, { signal });
 
     for (const video of this.querySelectorAll('video')) {
-      video.addEventListener('playing', () => video.classList.add('has-frame'), { signal });
+      video.addEventListener('playing', () => {
+        video.classList.add('has-frame');
+        if (video === this.video && this.visible && !navigator.connection?.saveData) {
+          this.prepare(this.panels[this.active + 1]?.querySelector('video'));
+        }
+      }, { signal });
       video.addEventListener('error', () => video.classList.remove('has-frame'), { signal });
     }
 
@@ -74,6 +79,14 @@ class MoyaScienceScenes extends HTMLElement {
       this.update(this.trigger?.progress || 0, true);
     }, { threshold: .25 });
     this.observer.observe(this.stage);
+    if (!navigator.connection?.saveData) {
+      this.warmup = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting && this.trigger && !this.reduced.matches && !document.hidden) {
+          this.prepare(this.panels[Math.max(this.active, 0)]?.querySelector('video'));
+        }
+      }, { rootMargin: '500px 0px 1200px' });
+      this.warmup.observe(this.stage);
+    }
     this.reveals = new IntersectionObserver(entries => {
       for (const entry of entries) {
         const target = entry.target;
@@ -178,6 +191,19 @@ class MoyaScienceScenes extends HTMLElement {
     this.playCurrent();
   }
 
+  prepare(video) {
+    if (!video || video.src) return video;
+    const sources = [...video.querySelectorAll('source')].filter(item =>
+      (!item.media || matchMedia(item.media).matches) && video.canPlayType(item.type));
+    const source = sources.filter(item => item.type === 'video/mp4')
+      .sort((a, b) => Number(b.dataset.width) - Number(a.dataset.width))[0] || sources[0];
+    if (!source) return null;
+    video.muted = true;
+    video.preload = 'auto';
+    video.src = source.dataset.src;
+    return video;
+  }
+
   playCurrent() {
     const video = this.video;
     if (!video) return;
@@ -185,19 +211,7 @@ class MoyaScienceScenes extends HTMLElement {
       if (!video.paused) video.pause();
       return;
     }
-    if (!video.src) {
-      const sources = [...video.querySelectorAll('source')].filter(item =>
-        (!item.media || matchMedia(item.media).matches) && video.canPlayType(item.type));
-      const target = this.mobile.matches ? 1280 : 1920;
-      const source = sources.find(item => item.type === 'application/x-mpegURL')
-        || sources.sort((a, b) => Math.abs(a.dataset.width - target) - Math.abs(b.dataset.width - target))[0];
-      if (!source) {
-        this.video = null;
-        return;
-      }
-      video.src = source.dataset.src;
-      video.muted = true;
-    }
+    if (!this.prepare(video)) return;
     if (video.paused && !video.error) {
       // Restart completed films on re-entry. Looping stays a per-scene choice.
       if (video.ended) video.currentTime = 0;
@@ -237,6 +251,7 @@ class MoyaScienceScenes extends HTMLElement {
   disconnectedCallback() {
     this.abort.abort();
     cancelAnimationFrame(this.frame);
+    this.warmup?.disconnect();
     this.observer?.disconnect();
     this.reveals?.disconnect();
     this.resize?.disconnect();

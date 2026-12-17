@@ -18,7 +18,7 @@
           "type": "links",
           "settings": {
             "title": "Discover",
-            "menu": "",
+            "menu": "discover",
             "label_1": "Meet MoYa",
             "url_1": "",
             "label_2": "How It Works",
@@ -35,7 +35,7 @@
           "type": "links",
           "settings": {
             "title": "Help",
-            "menu": "",
+            "menu": "help",
             "label_1": "FAQ",
             "url_1": "",
             "label_2": "Order Track",
@@ -52,7 +52,7 @@
           "type": "links",
           "settings": {
             "title": "Policies",
-            "menu": "",
+            "menu": "policies",
             "label_1": "Privacy Policy",
             "url_1": "",
             "label_2": "Terms & Conditions",
@@ -72,21 +72,24 @@
         "policies"
       ],
       "settings": {
+        "logo": "shopify://shop_images/soulx-logo.png",
         "logo_alt": "MoYa",
-        "logo_width": 150,
+        "logo_width": 116,
         "tagline": "A warmer kind of intelligent companionship.",
-        "copyright": "SoulX",
-        "show_powered_by": true,
+        "copyright": "MoYa",
+        "bottom_note": "Designed for comfort, built with care.",
+        "show_powered_by": false,
         "show_social_media": true,
         "show_payment_icons": true,
         "background": "#ffffff",
-        "mobile_background": "#f7f7f7",
-        "text_color": "#003521",
-        "text_opacity": 60,
-        "padding_vertical": 40,
-        "mobile_padding": 13,
+        "mobile_background": "#ffffff",
+        "text_color": "#000000",
+        "text_opacity": 100,
+        "padding_vertical": 72,
+        "mobile_padding": 26,
         "font_size": 16,
         "mobile_font_size": 16,
+        "mobile_accordion": false,
         "layout": "columns"
       }
     }

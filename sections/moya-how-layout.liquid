@@ -26,9 +26,7 @@
             aria-label="{{ item.alt | default: video.alt | default: item.heading | escape }}"
             style="object-position: {{ item.focus }}% center"
           >
-            {% for source in video.sources %}
-              <source src="{{ source.url | escape }}" type="{{ source.mime_type | escape }}">
-            {% endfor %}
+            {% render 'moya-video-sources', video: video %}
           </video>
         {% elsif photo != blank %}
           {{ photo | image_url: width: 2200 | image_tag:

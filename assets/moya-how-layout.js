@@ -47,11 +47,35 @@ class MoyaHowLayout extends HTMLElement {
       this.querySelectorAll('.moya-how__caption').forEach(caption => this.observer.observe(caption));
       this.classList.add('has-caption-reveal');
     }
-    this.querySelectorAll('video').forEach(video => this.observer.observe(video));
+    if (!navigator.connection?.saveData) {
+      // Give the first film extra runway without fetching the entire mobile stack.
+      const first = this.querySelector('video');
+      if (first) {
+        this.firstWarmup = new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting || motion.matches || document.hidden) return;
+          first.preload = 'auto';
+          this.firstWarmup.disconnect();
+        }, { rootMargin: '0px 0px 1500px' });
+        this.firstWarmup.observe(first);
+      }
+      this.warmup = new IntersectionObserver(entries => {
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting || motion.matches || document.hidden) continue;
+          target.preload = 'auto';
+          this.warmup.unobserve(target);
+        }
+      }, { rootMargin: '500px 0px' });
+    }
+    this.querySelectorAll('video').forEach(video => {
+      this.warmup?.observe(video);
+      this.observer.observe(video);
+    });
   }
 
   disconnectedCallback() {
     this.controller?.abort();
+    this.firstWarmup?.disconnect();
+    this.warmup?.disconnect();
     this.observer?.disconnect();
     this.querySelectorAll('video').forEach(video => video.pause());
     this.classList.remove('has-caption-reveal');

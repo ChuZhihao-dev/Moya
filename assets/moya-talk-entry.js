@@ -1,4 +1,9 @@
 // The invitation has its own playback clock. Inline Moya Talk remains scroll driven.
+function clipDevice(settings) {
+  const shared = settings.sharedClips === 'true' && !navigator.connection?.saveData;
+  return !shared && matchMedia('(max-width: 749px)').matches ? 'mobile' : 'desktop';
+}
+
 class MoyaTalkEntry extends HTMLElement {
   #dialog;
   #body;
@@ -10,12 +15,39 @@ class MoyaTalkEntry extends HTMLElement {
     const { signal } = this.#controller;
     this.#dialog = this.querySelector('dialog');
     this.#body = this.querySelector('.moya-invite__body');
-    this.querySelector('.moya-invite__card').addEventListener('click', () => {
+    const card = this.querySelector('.moya-invite__card');
+    const template = this.querySelector('[data-conversation]');
+    const settings = template.content.querySelector('moya-talk').dataset;
+    let intro;
+    // Reuse the buffered element on first open. No playback until the user opens the dialog.
+    const warmup = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || document.hidden || navigator.connection?.saveData ||
+          settings.motion === 'false' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      warmup.disconnect();
+      const original = template.content.querySelector('[data-clip="intro"]');
+      if (!original) return;
+      intro = document.importNode(original, true);
+      intro.muted = true;
+      intro.preload = 'auto';
+      intro.src = intro.dataset[clipDevice(settings)];
+    }, { rootMargin: '400px 0px' });
+    warmup.observe(card);
+    signal.addEventListener('abort', () => {
+      warmup.disconnect();
+      intro?.removeAttribute('src');
+      intro = null;
+    }, { once: true });
+    card.addEventListener('click', () => {
       if (this.#dialog.open) return;
       this.#reset();
       this.#dialog.showModal();
-      const template = this.querySelector('[data-conversation]');
-      this.#session = new MoyaConversation(this.#body, template.content.cloneNode(true));
+      warmup.disconnect();
+      const fragment = template.content.cloneNode(true);
+      if (intro && !intro.error && intro.getAttribute('src') === intro.dataset[clipDevice(settings)]) {
+        fragment.querySelector('[data-clip="intro"]').replaceWith(intro);
+      }
+      intro = null;
+      this.#session = new MoyaConversation(this.#body, fragment);
     }, { signal });
     this.#dialog.addEventListener('click', event => {
       if (event.target === this.#dialog || event.target.closest('.moya-invite__close, a[href]')) this.#dialog.close();
@@ -65,7 +97,7 @@ class MoyaConversation {
     this.answer = this.ui.querySelector('[data-answer]');
     this.live = this.ui.querySelector('[data-live]');
     this.clips = new Map([...this.stage.querySelectorAll('[data-clip]')].map(v => [v.dataset.clip, v]));
-    this.device = matchMedia('(max-width: 749px)').matches ? 'mobile' : 'desktop';
+    this.device = clipDevice(this.settings);
     body.append(this.stage);
     if (this.motion) this.play('intro');
     else this.begin();

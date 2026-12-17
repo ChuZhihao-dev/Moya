@@ -7,7 +7,7 @@ if (!customElements.get('moya-footer')) {
         this.controller?.abort();
         this.controller = new AbortController();
         const { signal } = this.controller;
-        const mobile = window.matchMedia('(max-width: 749px)');
+        const mobile = window.matchMedia('(max-width: 650px)');
         const buttons = [...this.querySelectorAll('.moya-footer__toggle')];
         const setExpanded = (button, expanded) => {
           button.setAttribute('aria-expanded', String(expanded));

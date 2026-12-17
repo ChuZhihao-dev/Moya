@@ -109,6 +109,14 @@ if (!customElements.get('moya-films')) {
       select(0);
       this.resize = new ResizeObserver(() => go(active, true));
       this.resize.observe(rail);
+      if (autoplay && !navigator.connection?.saveData) {
+        this.warmup = new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting || document.hidden || reduced.matches) return;
+          videos[active].preload = 'auto';
+          this.warmup.disconnect();
+        }, { rootMargin: '600px 0px' });
+        this.warmup.observe(rail);
+      }
       this.visibility = new IntersectionObserver(([entry]) => {
         visible = entry.intersectionRatio >= 0.25;
         syncPlayback();
@@ -120,6 +128,7 @@ if (!customElements.get('moya-films')) {
     disconnectedCallback() {
       this.controller.abort();
       this.resize.disconnect();
+      this.warmup?.disconnect();
       this.visibility.disconnect();
       this.querySelectorAll('video').forEach(video => video.pause());
     }

@@ -33,9 +33,7 @@
             muted playsinline preload="none"
             {% if cover != blank %}poster="{{ cover | image_url: width: 1920 }}"{% endif %}
           >
-            {% for source in film.sources %}
-              <source src="{{ source.url | escape }}" type="{{ source.mime_type | escape }}">
-            {% endfor %}
+            {% render 'moya-video-sources', video: film %}
           </video>
           {% unless control_rendered %}
             {% assign control_rendered = true %}

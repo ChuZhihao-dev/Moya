@@ -31,6 +31,7 @@
   class='moya-talk'
   role='region'
   aria-labelledby='Moya-Talk-Heading-{{ section.id }}'
+  data-shared-clips='{{ section.settings.shared_dialog_clips }}'
   data-motion='{{ section.settings.enable_motion }}'
   data-reveal='{{ section.settings.enable_reveal }}'
   data-start='{{ section.settings.start_node | escape }}'
@@ -64,8 +65,8 @@
         {% liquid
           assign desktop_key = clip | append: '_video'
           assign mobile_key = 'mobile_' | append: desktop_key
-          assign desktop_source = section.settings[desktop_key].sources | where: 'mime_type', 'video/mp4' | first
-          assign mobile_source = section.settings[mobile_key].sources | where: 'mime_type', 'video/mp4' | first
+          assign desktop_source = section.settings[desktop_key].sources | where: 'mime_type', 'video/mp4' | sort: 'width' | last
+          assign mobile_source = section.settings[mobile_key].sources | where: 'mime_type', 'video/mp4' | sort: 'width' | last
           if desktop_source == blank and mobile_source == blank
             continue
           endif
@@ -236,6 +237,13 @@
       "id": "text_color",
       "label": "Text",
       "default": "#37584d"
+    },
+    {
+      "type": "checkbox",
+      "id": "shared_dialog_clips",
+      "label": "Use desktop clips on mobile in dialog",
+      "info": "Enable for matching compositions. Data saver uses the mobile clips when available.",
+      "default": false
     },
     {
       "type": "checkbox",
