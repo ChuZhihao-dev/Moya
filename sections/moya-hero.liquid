@@ -37,7 +37,10 @@
 </style>
 
 <div id="MoyaBanner-{{ section.id }}" class="moya-banner moya-banner--{{ hero.mode }}"
-  {% if settings.moya_header_overlay and hero.allow_transparent_header %}allow-transparent-header{% endif %}>
+  {% if settings.moya_header_overlay and hero.allow_transparent_header %}
+    allow-transparent-header
+    {% if section.index == 1 %}data-moya-initial-overlay{% endif %}
+  {% endif %}>
   {% if photo != blank %}
     <picture>
       {% if hero.mobile_image != blank %}

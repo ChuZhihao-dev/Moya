@@ -3949,60 +3949,73 @@ import { animate as animate11, timeline as timeline9, stagger as stagger5, Deleg
 var reduceMenuAnimation = window.themeVariables.settings.reduceMenuAnimation;
 var StoreHeader = class extends HTMLElement {
   connectedCallback() {
-    if (this.hasAttribute("hide-on-scroll") && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-      this._lastScrollTop = 0;
-      this._accumulatedScroll = 0;
-      this._isVisible = true;
-      this._hasSwitchedToSticky = false;
-      window.addEventListener("scroll", throttle(this._onScroll.bind(this)));
-    }
-    this.addEventListener("toggle", this._checkTransparency.bind(this), { capture: true });
-    window.addEventListener("pageshow", (event) => {
-      if (event.persisted) {
-        this.classList.remove("is-filled");
-        this._setupTransparentHeader();
-      }
+    this._controller = new AbortController();
+    const { signal } = this._controller;
+    this._lastScrollTop = Math.max(0, window.scrollY);
+    this._accumulatedScroll = 0;
+    this._isVisible = !this.closest(".shopify-section").classList.contains("is-scroll-hidden");
+    this._hasSwitchedToSticky = false;
+    const hideOnScroll = this.hasAttribute("hide-on-scroll") && window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+    const onScroll = throttle(() => {
+      if (hideOnScroll) this._onScroll();
+      if (this.hasAttribute("sticky") && this.hasAttribute("allow-transparency")) this._checkTransparency();
     });
+    if (hideOnScroll || this.hasAttribute("sticky")) {
+      window.addEventListener("scroll", onScroll, { signal, passive: true });
+      signal.addEventListener("abort", onScroll.cancel, { once: true });
+    }
+    this.addEventListener("toggle", () => this._checkTransparency(), { capture: true, signal });
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) this._setupTransparentHeader();
+    }, { signal });
     this._setupTransparentHeader();
-    if (this.hasAttribute("sticky")) {
-      if (Shopify.designMode) {
-        document.addEventListener("shopify:section:load", this._setupTransparentHeader.bind(this));
-        document.addEventListener("shopify:section:unload", this._setupTransparentHeader.bind(this));
-        document.addEventListener("shopify:section:reorder", this._setupTransparentHeader.bind(this));
+    if (Shopify.designMode) {
+      for (const event of ["shopify:section:load", "shopify:section:unload", "shopify:section:reorder"]) {
+        document.addEventListener(event, () => this._setupTransparentHeader(), { signal });
       }
     }
   }
-  async hide() {
-    if (this._isVisible) {
-      this._isVisible = false;
-      document.documentElement.style.setProperty("--header-is-visible", "0");
-      await animate11(this, { transform: ["translateY(0)", "translateY(-100%)"] }, { duration: 0.2, easing: "ease" }).finished;
-      this.closest(".shopify-section").style.visibility = "hidden";
-    }
+  disconnectedCallback() {
+    this._controller.abort();
+    clearTimeout(this._overlayTimer);
+    cancelAnimationFrame(this._readyFrame);
+  }
+  hide() {
+    if (!this._isVisible) return;
+    this._isVisible = false;
+    document.documentElement.style.setProperty("--header-is-visible", "0");
+    this.closest(".shopify-section").classList.add("is-scroll-hidden");
   }
   show() {
-    if (!this._isVisible) {
-      this.closest(".shopify-section").style.visibility = "visible";
-      document.documentElement.style.setProperty("--header-is-visible", "1");
-      animate11(this, { transform: ["translateY(-100%)", "translateY(0)"] }, { duration: 0.2, easing: "ease" });
-      this._accumulatedScroll = 0;
-      this._isVisible = true;
+    if (this._isVisible) return;
+    // When returning from offscreen, set the palette before sliding into view.
+    if (this.hasAttribute("allow-transparency") && getComputedStyle(this).visibility === "hidden") {
+      this._overlayPeak = Number(this.getAttribute("hide-on-scroll"));
+      this.removeAttribute("data-palette-ready");
+      this._enablePaletteTransition();
     }
+    this._isVisible = true;
+    this._accumulatedScroll = 0;
+    document.documentElement.style.setProperty("--header-is-visible", "1");
+    this.closest(".shopify-section").classList.remove("is-scroll-hidden");
   }
   _onScroll() {
-    if (window.scrollY < 0) {
-      return;
-    }
-    this._accumulatedScroll = Math.max(0, this._accumulatedScroll + (window.scrollY - this._lastScrollTop));
-    if (window.scrollY < this._lastScrollTop) {
+    const top = Math.max(0, window.scrollY);
+    this._accumulatedScroll = Math.max(0, this._accumulatedScroll + (top - this._lastScrollTop));
+    if (top === 0 || top < this._lastScrollTop) {
       this.show();
     } else if (this._accumulatedScroll > parseInt(this.getAttribute("hide-on-scroll")) && this.querySelectorAll("[open]").length === 0) {
       this.hide();
     }
-    this._lastScrollTop = window.scrollY;
+    this._lastScrollTop = top;
   }
   _checkTransparency() {
-    let hasFallbackScrollDetection = false;
+    if (this.hasAttribute("sticky") && this.hasAttribute("hide-on-scroll") && this.hasAttribute("allow-transparency")) {
+      this._syncOverlay();
+      return;
+    }
+    clearTimeout(this._overlayTimer);
+    this._overlayTimer = null;
     if (CSS.supports("selector(:has(> *))") && this.hasAttribute("sticky") && !this.hasAttribute("hide-on-scroll") && this.hasAttribute("allow-transparency")) {
       const offsetBeforeChanging = 500;
       if (this.querySelectorAll("[open]").length > 0) {
@@ -4023,22 +4036,81 @@ var StoreHeader = class extends HTMLElement {
         }
       }
     } else {
-      hasFallbackScrollDetection = window.scrollY > 20;
+      const hasFallbackScrollDetection = window.scrollY > 20;
       this.classList.toggle("is-filled", !this.hasAttribute("allow-transparency") || this.querySelectorAll("[open]").length > 0 || hasFallbackScrollDetection);
     }
   }
-  _setupTransparentHeader() {
-    if (document.querySelector(".shopify-section:first-child [allow-transparent-header]")) {
-      this.setAttribute("allow-transparency", "");
-      this.addEventListener("mouseenter", this._checkTransparency.bind(this));
-      this.addEventListener("mouseleave", this._checkTransparency.bind(this));
-      if (this.hasAttribute("sticky")) {
-        window.addEventListener("scroll", throttle(this._checkTransparency.bind(this)));
-      }
-      this._checkTransparency();
-    } else {
-      this.removeAttribute("allow-transparency");
+  _syncOverlay() {
+    clearTimeout(this._overlayTimer);
+    if (!this._isVisible) return;
+    const y = Math.max(0, window.scrollY);
+    const limit = Number(this.getAttribute("hide-on-scroll"));
+    const filled = this.classList.contains("is-filled");
+
+    if (this.querySelector("[open]") || y >= limit) {
+      this._overlayPeak = limit;
+      this._setReturnFill(1);
+      if (!filled) this.classList.add("is-filled");
+      return;
     }
+
+    // Complete the return before the last pixels of smooth scrolling or rubber banding.
+    if (y <= 12) {
+      this._overlayPeak = 0;
+      this._setReturnFill(0);
+      if (filled) this.classList.remove("is-filled");
+      return;
+    }
+
+    if (filled || !this.hasAttribute("data-palette-ready")) {
+      if (!filled && y <= 20) return;
+      this._overlayPeak = Math.max(this._overlayPeak || 0, y);
+      const progress = (y - 12) / (this._overlayPeak - 12);
+      // If the user reverses during fade-in, let CSS reverse from the current
+      // frame instead of jumping to the fully opaque start of a scroll fade.
+      if (progress < 1 && this._returnFill === 1 && filled &&
+          this.querySelector(".header__wrapper").getAnimations().some(a => a.transitionProperty === "background-color")) {
+        this.classList.remove("is-filled");
+        return;
+      }
+      this._setReturnFill(progress * progress * (3 - 2 * progress));
+      if (!filled) this.classList.add("is-filled");
+      return;
+    }
+
+    // Debounce only the downward activation, never the return to transparent.
+    if (y > 20) {
+      this._overlayTimer = setTimeout(() => {
+        this._overlayPeak = y;
+        this._setReturnFill(1);
+        this.classList.add("is-filled");
+      }, 300);
+    }
+  }
+  _setReturnFill(value) {
+    if (this._returnFill === value) return;
+    this._returnFill = value;
+    this.toggleAttribute("data-returning", value < 1);
+    if (value < 1) this.style.setProperty("--header-return-fill", value);
+    else this.style.removeProperty("--header-return-fill");
+  }
+  _setupTransparentHeader() {
+    clearTimeout(this._overlayTimer);
+    this._overlayPeak = 0;
+    this._setReturnFill(1);
+    this.removeAttribute("data-palette-ready");
+    const overlay = !!document.querySelector(".shopify-section:first-child [allow-transparent-header]");
+    this.toggleAttribute("allow-transparency", overlay);
+    if (overlay) this._checkTransparency();
+    else this.classList.remove("is-filled");
+    this._enablePaletteTransition();
+  }
+  _enablePaletteTransition() {
+    cancelAnimationFrame(this._readyFrame);
+    // Commit the initial colors before enabling transitions, even on a cached load.
+    this._readyFrame = requestAnimationFrame(() => {
+      this._readyFrame = requestAnimationFrame(() => this.setAttribute("data-palette-ready", ""));
+    });
   }
 };
 var DropdownDisclosure = class _DropdownDisclosure extends AnimatedDetails {

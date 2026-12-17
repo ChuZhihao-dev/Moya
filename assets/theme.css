@@ -6907,6 +6907,22 @@ product-rerender {
   transition: color 0.25s, background 0.25s, -webkit-backdrop-filter 0.25s,
     backdrop-filter 0.25s;
 }
+/* Keep the wrapper's color fade separate from the reversible scroll motion. */
+.header[hide-on-scroll] .header__wrapper {
+  transition: color 0.25s, background-color 0.25s, -webkit-backdrop-filter 0.25s,
+    backdrop-filter 0.25s;
+}
+.header[hide-on-scroll] {
+  transition: transform 0.2s ease;
+}
+.shopify-section--header.is-scroll-hidden {
+  visibility: hidden;
+  transition: visibility 0s 0.2s;
+}
+.shopify-section--header.is-scroll-hidden .header[hide-on-scroll] {
+  transform: translateY(-100%);
+}
+body[data-moya-initial-overlay] store-header:not(:defined),
 .header[allow-transparency]:not(.is-filled) {
   --header-background-opacity: 0;
   --header-logo-opacity: 0;
@@ -6916,6 +6932,21 @@ product-rerender {
 .header[allow-transparency] .header__logo-image {
   transition: opacity 0.25s;
 }
+/* On the way back, all three colors follow the scroll position without a time lag. */
+.header[allow-transparency][data-returning].is-filled .header__wrapper {
+  --header-logo-opacity: var(--header-return-fill);
+  background-color: rgb(var(--background) / calc(var(--header-background-opacity) * var(--header-return-fill)));
+  color: color-mix(in srgb, rgb(var(--header-text)) calc(100% * var(--header-return-fill)), rgb(var(--header-transparent-text-color)));
+  -webkit-backdrop-filter: blur(calc(var(--header-background-blur-radius, 0px) * var(--header-return-fill)));
+  backdrop-filter: blur(calc(var(--header-background-blur-radius, 0px) * var(--header-return-fill)));
+}
+.header[allow-transparency][data-returning] :is(.header__wrapper, .header__logo-image) {
+  transition: none;
+}
+/* Never animate the initial palette, including while the first section is being parsed. */
+store-header.header:not([data-palette-ready]) :is(.header__wrapper, .header__logo-image) {
+  transition: none;
+}
 @supports selector(:has(> *)) {
   :has(.shopify-section:first-child [allow-transparent-header])
     .header:not(.is-filled) {
@@ -6924,7 +6955,7 @@ product-rerender {
     --text-color: var(--header-transparent-text-color);
   }
   :has(.shopify-section:first-child [allow-transparent-header])
-    .shopify-section--header:not(:has(.header.is-filled)) {
+    .shopify-section--header:not(:has(.header.is-filled, .header[sticky][hide-on-scroll])) {
     position: relative !important;
     top: 0 !important;
   }

@@ -420,6 +420,7 @@
   data-mobile-height-mode='{{ section.settings.mobile_height_mode | default: 'design' }}'
   {% if settings.moya_header_overlay and section.settings.allow_transparent_header %}
     allow-transparent-header
+    {% if section.index == 1 %}data-moya-initial-overlay{% endif %}
   {% endif %}
   data-navigation-tone='{{ section.blocks.first.settings.navigation_tone | default: 'dark' }}'
   data-autoplay='{{ section.settings.autoplay }}'
