@@ -1,0 +1,176 @@
+{% liquid
+  assign research = section.settings
+  assign count = 0
+  for block in section.blocks
+    if block.settings.logo != blank or request.design_mode
+      assign count = count | plus: 1
+    endif
+  endfor
+%}
+<div class="moya-research" style="
+  --research-bg: {{ research.background }};
+  --research-ink: {{ research.text_color }};
+  --research-height: {{ research.card_height }}px;
+  --research-mobile-height: {{ research.mobile_card_height }}px;
+  --research-top: {{ research.padding_top }}px;
+  --research-bottom: {{ research.padding_bottom }}px;
+  --research-mobile-top: {{ research.mobile_top }}px;
+  --research-mobile-bottom: {{ research.mobile_bottom }}px;
+">
+  <div class="moya-research__intro">
+    {% if research.eyebrow != blank %}<p class="moya-research__eyebrow">{{ research.eyebrow | escape }}</p>{% endif %}
+    {% if research.heading != blank %}<h2>{{ research.heading | escape }}</h2>{% endif %}
+    {% if research.description != blank %}<p class="moya-research__description">{{ research.description | escape | newline_to_br }}</p>{% endif %}
+  </div>
+  {% if count > 0 %}
+    <ul class="moya-research__awards" role="list">
+      {% for block in section.blocks %}
+        {% liquid
+          assign award = block.settings
+          if award.logo == blank and request.design_mode == false
+            continue
+          endif
+          assign alt = award.alt | default: award.logo.alt | default: research.heading
+        %}
+        <li {{ block.shopify_attributes }}>
+          {% if award.logo != blank %}
+            {{ award.logo | image_url: width: 600 | image_tag: widths: '100, 160, 240, 360, 480, 600', sizes: '(max-width: 650px) 40vw, 240px', loading: 'lazy', alt: alt }}
+          {% else %}
+            <span>{{ award.alt | default: 'Select logo' | escape }}</span>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</div>
+
+{% stylesheet %}
+  .moya-research {
+    padding: var(--research-top) max(6vw, 24px) var(--research-bottom);
+    background: var(--research-bg);
+    color: var(--research-ink);
+    text-align: center;
+    font-family: var(--text-font-family);
+    letter-spacing: normal;
+    -webkit-font-smoothing: antialiased;
+  }
+  .moya-research__intro {
+    max-width: 800px;
+    margin-inline: auto;
+    overflow-wrap: anywhere;
+  }
+  .moya-research__intro:empty { display: none; }
+  .moya-research__intro > * { margin: 0; }
+  .moya-research__eyebrow {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+  }
+  .moya-research__intro h2 {
+    color: inherit;
+    font: 650 clamp(28px, 3.25vw, 46px)/1.08 var(--heading-font-family);
+    letter-spacing: -.055em;
+    text-transform: none;
+    text-wrap: balance;
+  }
+  .moya-research__eyebrow + h2 { margin-top: 13px; }
+  .moya-research__intro > * + .moya-research__description { margin-top: 24px; }
+  .moya-research__description {
+    font: 400 clamp(16px, 1.45vw, 21px)/1.5 var(--text-font-family);
+    text-wrap: balance;
+  }
+  .moya-research__awards {
+    --gap: clamp(14px, 1.6vw, 28px);
+    --columns: 5;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--gap);
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+  .moya-research__intro:has(> *) + .moya-research__awards {
+    margin-top: clamp(58px, 5vw, 90px);
+  }
+  .moya-research__awards li {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: 0 0 calc((100% + var(--gap)) / var(--columns) - var(--gap));
+    min-width: 0;
+    height: var(--research-height);
+    overflow: hidden;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgb(42 67 59 / 4%);
+  }
+  .moya-research__awards img {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .moya-research__awards span { font-size: 14px; overflow-wrap: anywhere; padding: 8px; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .moya-research__awards li { transition: transform .35s ease, box-shadow .35s ease; }
+    .moya-research__awards li:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 44px rgb(42 67 59 / 9%);
+    }
+  }
+  @media (max-width: 900px) {
+    .moya-research__awards { --columns: 3; }
+  }
+  @media (max-width: 650px) {
+    .moya-research { padding: var(--research-mobile-top) 18px var(--research-mobile-bottom); }
+    .moya-research__eyebrow { font-size: 12px; }
+    .moya-research__intro h2 { font-size: clamp(24px, 6.2vw, 30px); }
+    .moya-research__intro > * + .moya-research__description { margin-top: 16px; }
+    .moya-research__description { font-size: 15px; }
+    .moya-research__awards { --columns: 2; --gap: 12px; }
+    .moya-research__intro:has(> *) + .moya-research__awards { margin-top: 40px; }
+    .moya-research__awards li { height: var(--research-mobile-height); border-radius: 12px; }
+
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Moya Innovation Research",
+  "tag": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "max_blocks": 10,
+  "settings": [
+    {"type":"text","id":"eyebrow","label":"Eyebrow","default":"Recognition"},
+    {"type":"text","id":"heading","label":"Heading","default":"Innovation & Research"},
+    {"type":"textarea","id":"description","label":"Description","default":"Years of research and innovation go into every embrace.\nMoYa is protected by a global portfolio of patents."},
+    {"type":"color","id":"background","label":"Background","default":"#f1f1f1"},
+    {"type":"color","id":"text_color","label":"Text","default":"#000000"},
+    {"type":"range","id":"card_height","label":"Desktop card height","min":80,"max":280,"step":2,"unit":"px","default":150},
+    {"type":"range","id":"mobile_card_height","label":"Mobile card height","min":60,"max":200,"step":2,"unit":"px","default":110},
+    {"type":"range","id":"padding_top","label":"Desktop top padding","min":0,"max":200,"step":2,"unit":"px","default":100},
+    {"type":"range","id":"padding_bottom","label":"Desktop bottom padding","min":0,"max":200,"step":2,"unit":"px","default":54},
+    {"type":"range","id":"mobile_top","label":"Mobile top padding","min":0,"max":160,"step":2,"unit":"px","default":72},
+    {"type":"range","id":"mobile_bottom","label":"Mobile bottom padding","min":0,"max":160,"step":2,"unit":"px","default":44}
+  ],
+  "blocks": [{
+    "type":"award","name":"Award","settings":[
+      {"type":"image_picker","id":"logo","label":"Logo","info":"Upload a white-background image with the desired spacing around the logo."},
+      {"type":"text","id":"alt","label":"Award name and alternative text"}
+    ]
+  }],
+  "presets":[{"name":"Moya Innovation Research","blocks":[
+    {"type":"award","settings":{"alt":"Red Dot"}},
+    {"type":"award","settings":{"alt":"DIA"}},
+    {"type":"award","settings":{"alt":"BEYOND Expo"}},
+    {"type":"award","settings":{"alt":"Milano Design Week"}},
+    {"type":"award","settings":{"alt":"Tom’s Guide"}}
+  ]}]
+}
+{% endschema %}

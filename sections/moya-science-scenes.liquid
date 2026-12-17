@@ -34,7 +34,7 @@
         %}
         <span class="moya-scenes__anchor" id="{{ target_id }}" aria-hidden="true"></span>
         <article
-          class="moya-scenes__panel moya-scenes__panel--{{ scene.side }}"
+          class="moya-scenes__panel moya-scenes__panel--{{ scene.side }}{% if scene.narrow_overlay %} moya-scenes__panel--narrow{% endif %}"
           style="--scene-focus: {{ focus }}; --scene-mobile-focus: {{ mobile_focus }}"
           {{ block.shopify_attributes }}
         >
@@ -78,7 +78,7 @@
   "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
     { "type": "text", "id": "label", "label": "Accessibility label", "default": "The science behind Moya" },
-    { "type": "range", "id": "shade", "label": "Gradient opacity", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 90 },
+    { "type": "range", "id": "shade", "label": "Gradient opacity", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 100 },
     { "type": "header", "content": "Desktop" },
     { "type": "checkbox", "id": "motion", "label": "Enable scroll animation", "default": true },
     { "type": "range", "id": "hold", "label": "Reading distance", "info": "Percentage of one scene height.", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
@@ -95,6 +95,7 @@
       { "type": "text", "id": "title", "label": "Heading" },
       { "type": "text", "id": "anchor", "label": "Custom link ID", "info": "Unique ID without #. Use the matching link in Moya Image Links." },
       { "type": "textarea", "id": "description", "label": "Description" },
+      { "type": "checkbox", "id": "narrow_overlay", "label": "Narrow warm gradient on desktop", "default": false },
       { "type": "select", "id": "side", "label": "Desktop text position", "options": [
         { "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }
       ], "default": "left" },
@@ -130,7 +131,7 @@
         "trend": "wave", "metric": "Winding down"
       } },
       { "type": "scene", "settings": {
-        "anchor": "science-conversation", "title": "Connection", "side": "left",
+        "anchor": "science-conversation", "title": "Connection", "narrow_overlay": true, "side": "left",
         "description": "Active listening can help people feel understood. Moya listens closely, asks follow-up questions, and builds on what you’ve shared.",
         "trend": "none"
       } }

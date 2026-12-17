@@ -1,5 +1,5 @@
 moya-science-scenes {
-  --scene-top: var(--sticky-area-height, 0px);
+  --scene-top: 0px;
   --scene-height: calc(100svh - var(--scene-top));
   display: block;
   position: relative;
@@ -70,7 +70,9 @@ moya-science-scenes.is-stacked {
 .moya-scenes__panel::before {
   content: "";
   z-index: -1;
-  background: linear-gradient(var(--scene-direction), #100e0c 0%, rgb(16 14 12 / .78) 26%, transparent 64%);
+  background: linear-gradient(var(--scene-direction),
+    rgb(17 16 15 / .94) 0%, rgb(17 16 15 / .85) 25%,
+    rgb(17 16 15 / .64) 37%, rgb(17 16 15 / 0) 62%);
   opacity: var(--scene-shade);
 }
 .moya-scenes__panel::after {
@@ -119,6 +121,11 @@ moya-science-scenes.is-stacked {
 .moya-scenes__chart span { opacity: .84; font-size: 13px; }
 .moya-scenes__chart svg { display: block; width: 100%; margin-top: 10px; }
 
+@media (min-width: 750px) {
+  .moya-scenes__panel--narrow::before {
+    background: linear-gradient(var(--scene-direction), #170f0ad9 0%, #170f0a87 19%, #170f0a00 34%);
+  }
+}
 @media (max-width: 749px) {
   .moya-scenes__panel {
     align-items: flex-end;
@@ -131,6 +138,7 @@ moya-science-scenes.is-stacked {
   }
   .moya-scenes__media :is(video, img) { object-position: var(--scene-mobile-focus) !important; }
   .moya-scenes__panel::before {
+    opacity: calc(var(--scene-shade) * .9);
     background: linear-gradient(to top, #100d0b 0%, rgb(16 13 11 / .85) 34%, transparent 82%);
   }
   .moya-scenes__copy { width: min(100%, 420px); }
@@ -143,6 +151,7 @@ moya-science-scenes.is-stacked {
 
 /* The panel already travels a full screen. Keep the copy's own movement small. */
 @media (prefers-reduced-motion: no-preference) {
+  .is-stacked .moya-scenes__panel:not(.is-reading)::before,
   .is-stacked .moya-scenes__panel:not(.is-reading) .moya-scenes__copy { opacity: 0; }
   .is-stacked .is-reading .moya-scenes__copy > h2 {
     animation: moya-scene-enter .58s cubic-bezier(.22,.68,.28,1) backwards;
@@ -151,8 +160,12 @@ moya-science-scenes.is-stacked {
     --scene-rise: 8px;
     animation: moya-scene-enter .56s cubic-bezier(.22,.68,.28,1) .09s backwards;
   }
+  .is-stacked .moya-scenes__panel.is-reading::before,
   .is-stacked .is-reading .moya-scenes__chart {
     animation: moya-scene-fade .46s ease-out .2s backwards;
+  }
+  .is-stacked .moya-scenes__panel.is-reading:not(:has(.moya-scenes__chart))::before {
+    animation-delay: 0s;
   }
   .is-stacked .moya-scenes__chart svg:not(.is-drawing) :is(.moya-scenes__line, .moya-scenes__area) {
     opacity: 0;
