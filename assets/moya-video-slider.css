@@ -92,10 +92,57 @@ moya-films button {
 .moya-films__arrows button { width: 40px; height: 40px; background: #ededf0; }
 .moya-films__arrows button:disabled { opacity: .36; cursor: default; }
 .moya-films__arrows button:enabled:hover { background: #dedee2; }
-@media (max-width: 699px) {
-  moya-films { --film-width: 88%; --film-gap: 12px; padding-block: 0; }
-  .moya-films__slide { border-radius: 12px; }
-  .moya-films__control { right: 10px; bottom: 10px; }
-  .moya-films__control, .moya-films__arrows button { width: 44px; height: 44px; }
-  .moya-films__arrows { margin-top: 10px; gap: 8px; }
+.moya-films__dots { display: none; }
+@media (min-width: 750px) and (max-width: 1024px) {
+  moya-films {
+    --film-width: 82%;
+    --film-gap: 16px;
+    padding-block: 24px;
+  }
+  .moya-films__slide { border-radius: 20px; }
+  .moya-films__arrows { margin-top: 20px; gap: 10px; }
+  .moya-films__arrows button { width: 44px; height: 44px; }
+}
+@media (max-width: 749px) {
+  moya-films { --film-width: 90%; --film-gap: 10px; padding-block: 0; }
+  .moya-films__rail {
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+  }
+  .moya-films__slide { border-radius: 14px; }
+  .moya-films__control { right: 12px; bottom: 12px; width: 44px; height: 44px; }
+  .moya-films__arrows { display: none; }
+  .moya-films__dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    margin-top: 16px;
+  }
+  .moya-films__dots button {
+    position: relative;
+    width: 4px;
+    height: 4px;
+    padding: 0;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 16%);
+  }
+  .moya-films__dots button::before {
+    content: "";
+    position: absolute;
+    inset: -12px -4px;
+  }
+  .moya-films__dots button[aria-current="true"] {
+    width: 12px;
+    background: rgb(0 0 0 / 48%);
+  }
+  .moya-films__dots button:focus-visible {
+    outline: 2px solid rgb(0 0 0 / 60%);
+    outline-offset: 4px;
+  }
+}
+@media (max-width: 749px) and (prefers-reduced-motion: no-preference) {
+  .moya-films__dots button {
+    transition: width .24s ease, background-color .24s ease;
+  }
 }

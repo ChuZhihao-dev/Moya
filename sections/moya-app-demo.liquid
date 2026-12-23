@@ -6,29 +6,31 @@
   <moya-app-demo role="region" aria-label="{{ section.settings.label | escape }}"
     style="--demo-count: {{ section.blocks.size }}; --demo-bg: {{ section.settings.background }}; --demo-inset: {{ section.settings.desktop_inset | default: 32 }}px">
     <div class="moya-demo__stage">
-      {% for block in section.blocks %}
-        {% assign item = block.settings %}
-        <article class="moya-demo__slide" data-preset="{{ item.preset }}" {{ block.shopify_attributes }}>
-          <div class="moya-demo__photo{% if item.mirror %} moya-demo__photo--mirror{% endif %}">
-            {% if item.image != blank %}
-              {{ item.image | image_url: width: 2560 | image_tag: loading: 'lazy', widths: '640,960,1440,1920,2560', sizes: '85vw', alt: '' }}
-            {% elsif request.design_mode %}
-              {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
-            {% endif %}
-          </div>
-          <div class="moya-demo__copy">
-            <h2>{{ item.heading | escape }}</h2>
-            <p>{{ item.description | escape | newline_to_br }}</p>
-          </div>
-          <div class="moya-demo__phone"{% if item.screen == blank and request.design_mode == false %} hidden{% endif %}>
-            {% if item.screen != blank %}
-              {{ item.screen | image_url: width: 960 | image_tag: loading: 'lazy', widths: '390,600,780,960', sizes: 'max(22vw, 260px)' }}
-            {% elsif request.design_mode %}
-              {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
-            {% endif %}
-          </div>
-        </article>
-      {% endfor %}
+      <div class="moya-demo__track">
+        {% for block in section.blocks %}
+          {% assign item = block.settings %}
+          <article class="moya-demo__slide" data-preset="{{ item.preset }}" {{ block.shopify_attributes }}>
+            <div class="moya-demo__photo{% if item.mirror %} moya-demo__photo--mirror{% endif %}">
+              {% if item.image != blank %}
+                {{ item.image | image_url: width: 2560 | image_tag: loading: 'lazy', widths: '640,960,1440,1920,2560', sizes: '85vw', alt: '' }}
+              {% elsif request.design_mode %}
+                {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+              {% endif %}
+            </div>
+            <div class="moya-demo__copy">
+              <h2>{{ item.heading | escape }}</h2>
+              <p>{{ item.description | escape | newline_to_br }}</p>
+            </div>
+            <div class="moya-demo__phone"{% if item.screen == blank and request.design_mode == false %} hidden{% endif %}>
+              {% if item.screen != blank %}
+                {{ item.screen | image_url: width: 960 | image_tag: loading: 'lazy', widths: '390,600,780,960', sizes: 'max(22vw, 260px)' }}
+              {% elsif request.design_mode %}
+                {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
       {% if section.blocks.size > 1 %}
         <div class="moya-demo__dots">
           {% for block in section.blocks %}

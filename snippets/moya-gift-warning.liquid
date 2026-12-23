@@ -1,0 +1,32 @@
+{%- liquid
+  assign excess = 0
+  assign mismatch = false
+  for line in cart.items
+    assign token = line.properties._moya_bundle
+    if token != blank
+      if line.properties._moya_role == 'device'
+        assign linked = 0
+        for child in cart.items
+          if child.properties._moya_bundle == token and child.parent_relationship
+            assign linked = linked | plus: child.quantity
+          endif
+        endfor
+        if linked > line.quantity or line.properties._moya_pro == '1' and linked != line.quantity
+          assign mismatch = true
+        endif
+      elsif line.parent_relationship == blank
+        assign mismatch = true
+      endif
+    endif
+    if line.product.tags contains 'moya-founding-gift'
+      assign excess = excess | plus: line.quantity
+    elsif line.product.tags contains 'moya-device'
+      assign excess = excess | minus: line.quantity
+    endif
+  endfor
+-%}
+{%- if mismatch -%}
+  <p class="text-sm" role="alert">The Moya device and Pro quantities don’t match. Remove the affected set and add it again before checkout.</p>
+{%- elsif excess > 0 -%}
+  <p class="text-sm" role="alert">Each Moya device includes up to one complimentary Pro card. Remove {{ excess }} extra {{ excess | pluralize: 'card', 'cards' }} to continue.</p>
+{%- endif -%}

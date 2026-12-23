@@ -46,7 +46,33 @@ the underlying logic of the menu.
     --header-link-list-spacing: {{ section.settings.desktop_menu_gap }}px;
   }
 
+  #shopify-section-{{ section.id }} .moya-shop-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 22px;
+    min-height: 40px;
+    border-radius: 999px;
+    background: #000;
+    color: #fff;
+    font: 500 15px/1.2 var(--text-font-family);
+    white-space: nowrap;
+  }
+
+  #shopify-section-{{ section.id }} [data-moya-cart-link][hidden],
+  #shopify-section-{{ section.id }} [data-moya-count][hidden] { display: none; }
+
   @media screen and (max-width: 1149px) {
+    #shopify-section-{{ section.id }} {
+      --header-grid-template: "logo secondary-nav main-nav" / auto minmax(0, 1fr) auto;
+    }
+    #shopify-section-{{ section.id }} .header__wrapper { gap: 16px; }
+    #shopify-section-{{ section.id }} .moya-shop-link {
+      min-height: 36px;
+      padding-inline: 16px;
+      font-size: 14px;
+    }
+
     #header-sidebar-menu {
       --header-menu-size: {{ section.settings.mobile_menu_size }}px;
       --header-menu-weight: {{ section.settings.mobile_menu_weight }};
@@ -54,6 +80,11 @@ the underlying logic of the menu.
       --header-menu-tracking: {{ section.settings.mobile_menu_letter_spacing }}px;
       --header-link-list-spacing: {{ section.settings.mobile_menu_gap }}px;
     }
+  }
+
+  [data-moya-nav][aria-current="location"] {
+    text-decoration: underline;
+    text-underline-offset: 5px;
   }
 
   #header-sidebar-menu .panel__scroller > ul {
@@ -109,6 +140,7 @@ the underlying logic of the menu.
   {%- endif -%}
 </style>
 
+<script type="module" src="{{ 'moya-navigation.js' | asset_url }}"></script>
 <height-observer variable="header">
   <store-header class="header" {% if section.settings.hide_on_scroll %}hide-on-scroll="100"{% endif %} {% if section.settings.enable_sticky %}sticky{% endif %}>
     <div class="header__wrapper">
@@ -124,11 +156,6 @@ the underlying logic of the menu.
             <span class="sr-only">{{ 'header.general.open_menu' | t }}</span>
             {%- render 'icon' with 'hamburger' -%}
           </button>
-
-          <a href="{{ routes.search_url }}" class="tap-area sm:hidden" aria-controls="search-drawer">
-            <span class="sr-only">{{ 'header.general.open_search' | t }}</span>
-            {%- render 'icon' with 'search' -%}
-          </a>
 
           {%- if section.settings.layout != 'drawer' and section.settings.menu.links.size > 0 -%}
             <nav class="header__link-list {% if section.settings.layout == 'logo_left_navigation_center' %}justify-center{% endif %} wrap" role="navigation">
@@ -151,7 +178,7 @@ the underlying logic of the menu.
 
                   <li>
                     {%- if link.levels == 0 and mega_menu_block == '' -%}
-                      <a href="{{ link.url }}" class="header__menu-label link-faded-reverse" {% if link.current %}aria-current="page"{% endif %}>{{- link.title -}}</a>
+                      <a data-moya-nav href="{{ link.url | escape }}" class="header__menu-label link-faded-reverse" {% if link.current %}aria-current="page"{% endif %}>{{- link.title -}}</a>
                     {%- else -%}
                       {%- if mega_menu_block != '' -%}
                         {%- comment -%}
@@ -287,11 +314,6 @@ the underlying logic of the menu.
             </div>
           {%- endif -%}
 
-          <a href="{{ routes.search_url }}" class="hidden tap-area sm:block" aria-controls="search-drawer">
-            <span class="sr-only">{{ 'header.general.open_search' | t }}</span>
-            {%- render 'icon' with 'search' -%}
-          </a>
-          
           {%- if shop.customer_accounts_enabled -%}
             <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="hidden tap-area sm:block">
               <span class="sr-only">{{ 'header.general.open_account' | t }}</span>
@@ -299,16 +321,21 @@ the underlying logic of the menu.
             </a>
           {%- endif -%}
 
-          <a href="{{ routes.cart_url }}" data-no-instant class="relative tap-area" {% if settings.cart_type != 'page' and request.page_type != 'cart' %}aria-controls="cart-drawer"{% endif %}>
+          {%- capture device_count -%}{%- render 'moya-device-count', cart: cart -%}{%- endcapture -%}
+          <a href="{{ routes.cart_url }}" data-moya-cart-link {% if cart.item_count == 0 %}hidden{% endif %} data-no-instant class="relative tap-area" {% if settings.cart_type != 'page' and request.page_type != 'cart' %}aria-controls="cart-drawer"{% endif %}>
             <span class="sr-only">{{ 'header.general.open_cart' | t }}</span>
             {%- render 'icon' with 'cart' -%}
 
-            <div class="header__cart-count">
-              <cart-count class="count-bubble {% if cart.item_count == 0 %}opacity-0{% endif %}" aria-hidden="true">
-                {{- cart.item_count -}}
-              </cart-count>
-            </div>
+            <span class="header__cart-count" data-moya-count {% if device_count == '0' %}hidden{% endif %}>
+              <span class="count-bubble">{{- device_count -}}</span>
+            </span>
           </a>
+          {%- assign shop_product = section.settings.shop_product -%}
+          {%- if section.settings.shop_label != blank and shop_product != blank -%}
+            <a class="moya-shop-link" href="{{ shop_product.url | escape }}">
+              {{- section.settings.shop_label | escape -}}
+            </a>
+          {%- endif -%}
         </div>
       </div>
     </div>
@@ -365,6 +392,17 @@ the underlying logic of the menu.
       "id": "hide_on_scroll",
       "label": "Hide on scroll",
       "default": false
+    },
+    {
+      "type": "text",
+      "id": "shop_label",
+      "label": "Shop button label",
+      "default": "Shop Moya"
+    },
+    {
+      "type": "product",
+      "id": "shop_product",
+      "label": "Shop button product"
     },
     {
       "type": "header",

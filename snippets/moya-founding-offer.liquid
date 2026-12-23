@@ -1,0 +1,20 @@
+{%- comment -%}
+  Expose only the number of additional gifts this cart can receive.
+  The gift SKU must have tracked inventory and must not permit overselling.
+{%- endcomment -%}
+{%- liquid
+  assign gift = plan.settings.gift_product
+  assign card = gift.variants.first
+  assign available = 0
+  if plan.settings.enable_gift and plan.settings.gift_device.id == product.id and gift.id != product.id and gift.id != plan.settings.bundle_product.id
+    if gift.variants.size == 1 and card.available and card.price == 0 and card.inventory_management != blank and card.inventory_policy == 'deny'
+      assign in_cart = cart | item_count_for_variant: card.id
+      assign available = card.inventory_quantity | minus: in_cart | at_least: 0
+    endif
+  endif
+-%}
+{% if plan.settings.enable_gift and plan.settings.gift_device.id == product.id %}
+  data-gift-offer
+  data-gift-id="{{ card.id }}"
+  data-gift-count="{{ available }}"
+{% endif %}

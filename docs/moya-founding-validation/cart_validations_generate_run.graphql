@@ -1,0 +1,15 @@
+query CartValidationsGenerateRunInput {
+  cart {
+    lines {
+      quantity
+      merchandise {
+        ... on ProductVariant {
+          product {
+            gift: hasAnyTag(tags: ["moya-founding-gift"])
+            device: hasAnyTag(tags: ["moya-device"])
+          }
+        }
+      }
+    }
+  }
+}

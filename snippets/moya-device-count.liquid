@@ -1,0 +1,9 @@
+{%- liquid
+  assign devices = 0
+  for item in cart.items
+    if item.properties._moya_role == 'device' or item.product.tags contains 'moya-device'
+      assign devices = devices | plus: item.quantity
+    endif
+  endfor
+  echo devices
+-%}

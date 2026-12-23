@@ -86,10 +86,10 @@
         "text_color": "#000000",
         "text_opacity": 100,
         "padding_vertical": 72,
-        "mobile_padding": 26,
+        "mobile_padding": 20,
         "font_size": 16,
         "mobile_font_size": 16,
-        "mobile_accordion": false,
+        "mobile_accordion": true,
         "layout": "columns"
       }
     }

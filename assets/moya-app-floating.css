@@ -26,7 +26,7 @@ moya-app-floating[data-ready] { height: calc(100svh * var(--app-count)); }
 .maf-content { width: min(92%, 465px); margin: auto; }
 .maf-content h2 {
   margin: 0 0 clamp(24px, 6svh, 68px);
-  font: 620 clamp(34px, 4vw, 64px)/1.04 var(--heading-font-family, sans-serif);
+  font: 620 56px/1.04 var(--heading-font-family, sans-serif);
   letter-spacing: -.055em;
   text-wrap: balance;
   color: inherit;
@@ -50,7 +50,7 @@ moya-app-floating[data-ready] { height: calc(100svh * var(--app-count)); }
   align-items: center;
   padding: clamp(12px, 2.5svh, 26px) 0;
   text-align: left;
-  font: 560 clamp(23px, 2.2vw, 36px)/1.1 var(--heading-font-family, sans-serif);
+  font: 560 32px/1.1 var(--heading-font-family, sans-serif);
   letter-spacing: -.035em;
   cursor: pointer;
   color: #807d75;
@@ -69,7 +69,7 @@ moya-app-floating[data-ready] { height: calc(100svh * var(--app-count)); }
   overflow: hidden;
   margin: 0 0 0 var(--indent);
   max-width: 35ch;
-  font: 400 clamp(16px, 1.3vw, 20px)/1.5 var(--text-font-family, sans-serif);
+  font: 400 18px/1.5 var(--text-font-family, sans-serif);
 }
 .maf-detail p::after { content: ""; display: block; height: 1.35em; }
 .maf-device {
@@ -109,16 +109,16 @@ moya-app-floating[data-ready] { height: calc(100svh * var(--app-count)); }
 @media (max-aspect-ratio: 1/1), (max-width: 700px) and (orientation: portrait) {
   .maf-stage { width: 90%; grid-template-columns: 1fr; align-content: center; gap: 3svh; }
   .maf-content { display: contents; }
-  .maf-content h2 { text-align: center; font-size: clamp(26px, 4svh, 44px); margin: 0; }
+  .maf-content h2 { text-align: center; font-size: 30px; margin: 0; }
   .maf-device { width: min(24svh, 55vw); grid-row: 2; }
   .maf-list { display: flex; max-height: none; overflow-x: auto; padding-bottom: 12svh; scrollbar-width: none; }
   .maf-feature { position: static; flex: 1 0 auto; }
   .maf-feature::after { display: none; }
-  .maf-feature button { position: relative; justify-content: center; padding: 1.6svh 6px; font-size: clamp(16px, 4.6vw, 24px); }
+  .maf-feature button { position: relative; justify-content: center; padding: 1.6svh 6px; font-size: 18px; }
   .maf-feature button::after { content: ""; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--ink); transform-origin: left; transform: scaleX(var(--progress, 0)); }
   .maf-feature button span { display: none; }
   .maf-detail { position: absolute; width: 100%; left: 0; padding-top: 1.6svh; text-align: center; }
-  .maf-detail p { margin: auto; font-size: clamp(14px, 2svh, 18px); }
+  .maf-detail p { margin: auto; font-size: 16px; }
 }
 @media (max-height: 520px) and (orientation: landscape) {
   .maf-content h2 { font-size: 25px; margin-bottom: 10px; }

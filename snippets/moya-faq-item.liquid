@@ -1,6 +1,6 @@
 {%- if block.settings.question != blank -%}
   <details
-    class='moya-faq__item'
+    class="moya-faq__item"
     data-faq-item
     {% if block.settings.open %}
       open
@@ -8,22 +8,15 @@
     {{ block.shopify_attributes }}
   >
     <summary
-      class='moya-faq__summary'
-      aria-controls='FaqAnswer-{{ section.id }}-{{ block.id }}'
+      class="moya-faq__summary"
+      aria-controls="FaqAnswer-{{ section.id }}-{{ block.id }}"
     >
-      <span class='moya-faq__question'>{{ block.settings.question | escape }}</span>
-      <img
-        class='moya-faq__chevron'
-        src='{{ 'moya-faq-chevron.svg' | asset_url }}'
-        alt=''
-        width='12'
-        height='7'
-        loading='lazy'
-      >
+      <span class="moya-faq__question">{{ block.settings.question | escape }}</span>
+      <span class="moya-faq__icon" aria-hidden="true"></span>
     </summary>
     <div
-      class='moya-faq__answer prose'
-      id='FaqAnswer-{{ section.id }}-{{ block.id }}'
+      class="moya-faq__answer prose"
+      id="FaqAnswer-{{ section.id }}-{{ block.id }}"
       data-faq-answer
     >
       {%- if block.settings.answer != blank -%}

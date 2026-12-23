@@ -7,7 +7,7 @@ if (!customElements.get('moya-footer')) {
         this.controller?.abort();
         this.controller = new AbortController();
         const { signal } = this.controller;
-        const mobile = window.matchMedia('(max-width: 650px)');
+        const mobile = window.matchMedia('(max-width: 749px)');
         const buttons = [...this.querySelectorAll('.moya-footer__toggle')];
         const setExpanded = (button, expanded) => {
           button.setAttribute('aria-expanded', String(expanded));
@@ -25,13 +25,11 @@ if (!customElements.get('moya-footer')) {
             { signal },
           );
         });
-        mobile.addEventListener(
-          'change',
-          () => {
-            if (!mobile.matches) buttons.forEach((button) => setExpanded(button, true));
-          },
-          { signal },
-        );
+        const syncLayout = () => {
+          buttons.forEach((button, index) => setExpanded(button, !mobile.matches || index === 0));
+        };
+        syncLayout();
+        mobile.addEventListener('change', syncLayout, { signal });
         this.addEventListener(
           'shopify:block:select',
           (event) => {

@@ -2,10 +2,11 @@
   {% if request.design_mode %}
     handle-section-events
   {% endif %}
-  class="cart-drawer drawer drawer--lg"
+  class="cart-drawer drawer drawer--lg moya-bag"
   id="cart-drawer"
 >
   {%- if cart.item_count == 0 -%}
+    <moya-cart-count hidden data-empty></moya-cart-count>
     <button is="close-button" aria-label="{{ 'general.accessibility.close' | t | escape }}">
       {%- render 'icon' with 'close' -%}
     </button>
@@ -29,7 +30,8 @@
         <div class="h-stack items-center justify-between">
           <div class="h-stack grow gap-2 sm:gap-2.5">
             <p class="h5">{{- 'cart.general.title' | t -}}</p>
-            <cart-count class="count-bubble count-bubble--md">{{ cart.item_count }}</cart-count>
+            {%- capture device_count -%}{%- render 'moya-device-count', cart: cart -%}{%- endcapture -%}
+            <moya-cart-count class="count-bubble count-bubble--md" {% if device_count == '0' %}hidden{% endif %}>{{- device_count -}}</moya-cart-count>
           </div>
 
           <button type="button" is="close-button" class="drawer__close-icon">
@@ -45,9 +47,7 @@
 
       <div class="v-stack gap-6 sm:gap-8">
         <div class="cart-drawer__line-items">
-          {%- for line_item in cart.items -%}
-            {%- render 'line-item', line_item: line_item, show_desktop_quantity: true -%}
-          {%- endfor -%}
+          {%- render 'moya-cart-lines', cart: cart -%}
         </div>
 
         {%- if section.settings.products.count > 0 -%}
@@ -196,6 +196,8 @@
         {%- endif -%}
       </div>
 
+      {%- capture gift_warning -%}{%- render 'moya-gift-warning', cart: cart -%}{%- endcapture -%}
+      {{- gift_warning -}}
       <form
         action="{{ routes.cart_url }}"
         method="POST"
@@ -203,7 +205,7 @@
       >
         {%- assign checkout_label = 'cart.general.checkout' | t -%}
 
-        {%- if section.settings.show_view_cart_button or section.settings.show_checkout_button == false -%}
+        {%- if section.settings.show_view_cart_button or section.settings.show_checkout_button == false or gift_warning != blank -%}
           <a
             href="{{ routes.cart_url }}"
             class="button button--xl {% if section.settings.show_checkout_button %}button--secondary{% endif %}"
@@ -213,7 +215,7 @@
           </a>
         {%- endif -%}
 
-        {%- if section.settings.show_checkout_button -%}
+        {%- if section.settings.show_checkout_button and gift_warning == blank -%}
           {%- render 'button',
             type: 'submit',
             content: checkout_label,
@@ -223,6 +225,7 @@
           -%}
         {%- endif -%}
       </form>
+      <button class="moya-bag__continue" type="button" is="close-button">{{ 'cart.general.continue_shopping' | t }}</button>
     </div>
   {%- endif -%}
 </cart-drawer>

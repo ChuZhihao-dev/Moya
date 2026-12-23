@@ -10,9 +10,11 @@ moya-talk.moya-talk {
   color: var(--talk-ink);
   font-family: var(--heading-font-family, sans-serif);
 }
+
 .moya-talk [hidden] {
   display: none !important;
 }
+
 .moya-talk__stage {
   position: relative;
   min-height: 750px;
@@ -20,21 +22,25 @@ moya-talk.moya-talk {
   overflow: hidden;
   background: var(--talk-bg);
 }
+
 .moya-talk.is-enhanced:not(.is-flow) {
   height: calc(var(--talk-height) * (1.6 + var(--talk-distance, 100) / 100));
 }
+
 .moya-talk.is-enhanced:not(.is-flow) .moya-talk__stage {
   position: sticky;
   top: var(--talk-top);
   height: var(--talk-height);
   min-height: 0;
 }
+
 .moya-talk__media {
   position: absolute;
   inset: 0;
   z-index: -1;
   overflow: hidden;
 }
+
 .moya-talk__poster,
 .moya-talk__video {
   position: absolute;
@@ -45,6 +51,7 @@ moya-talk.moya-talk {
   transform: scale(var(--talk-desktop-scale, 1));
   transform-origin: center;
 }
+
 .moya-talk__poster img,
 .moya-talk__video {
   width: 100%;
@@ -53,14 +60,17 @@ moya-talk.moya-talk {
   object-fit: cover;
   object-position: var(--talk-desktop-position, 50%) center;
 }
+
 .moya-talk__video {
   opacity: 0;
   transition: opacity 180ms linear;
   pointer-events: none;
 }
+
 .moya-talk__video.is-active {
   opacity: 1;
 }
+
 .moya-talk__title {
   position: absolute;
   z-index: 1;
@@ -70,7 +80,7 @@ moya-talk.moya-talk {
   margin: 0;
   padding: 0 16px;
   text-align: center;
-  font-size: clamp(48px, 6.667vw, 112px);
+  font-size: 96px;
   line-height: 1.1;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -78,11 +88,13 @@ moya-talk.moya-talk {
   opacity: var(--talk-title-opacity, 1);
   pointer-events: none;
 }
+
 .moya-talk__interface {
   position: absolute;
   inset: 0;
   z-index: 2;
 }
+
 .moya-talk__listening {
   position: absolute;
   display: flex;
@@ -93,6 +105,7 @@ moya-talk.moya-talk {
   font-size: 18px;
   white-space: nowrap;
 }
+
 .moya-talk__avatar {
   display: block;
   width: 42px;
@@ -100,55 +113,62 @@ moya-talk.moya-talk {
   overflow: hidden;
   border-radius: 50%;
 }
+
 .moya-talk__avatar img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
+
 .moya-talk__dots {
   position: absolute;
   left: 68.1%;
   top: 45.5%;
 }
+
 .moya-talk__answer {
   position: absolute;
   left: 7.22%;
   top: 16%;
   width: 27.57%;
 }
+
 .moya-talk__label {
   margin: 0 0 12px;
   font-size: 18px;
   font-weight: 500;
   line-height: 1.3;
 }
+
 .moya-talk__reply {
   position: relative;
   margin: 0;
-  font-size: clamp(25px, 2.778vw, 48px);
+  font-size: 40px;
   font-weight: 400;
   line-height: 1.08;
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
+
 .moya-talk__reply-base {
   color: var(--talk-ink);
   opacity: 0.28;
 }
+
 .moya-talk__reply-ink {
   position: absolute;
   inset: 0;
   color: var(--talk-ink);
-  mask-image: linear-gradient(
-    90deg,
-    #000 0%,
-    #000 var(--talk-reveal-solid, 0%),
-    transparent var(--talk-reveal-edge, 0%)
-  );
+  mask-image: linear-gradient(90deg,
+      #000 0%,
+      #000 var(--talk-reveal-solid, 0%),
+      transparent var(--talk-reveal-edge, 0%));
 }
+
 .moya-talk__reply-line {
   display: block;
 }
+
 .moya-talk__asked {
   position: absolute;
   right: 7.22%;
@@ -156,18 +176,21 @@ moya-talk.moya-talk {
   width: 27.57%;
   text-align: right;
 }
-.moya-talk__asked > .moya-talk__label {
+
+.moya-talk__asked>.moya-talk__label {
   color: #fff;
   text-shadow: 0 1px 5px #37584d55;
 }
-.moya-talk__asked > [data-question] {
+
+.moya-talk__asked>[data-question] {
   margin: 0;
-  font-size: clamp(22px, 2.223vw, 38px);
+  font-size: 32px;
   line-height: 1.08;
   letter-spacing: -0.02em;
   color: #003521;
   overflow-wrap: anywhere;
 }
+
 .moya-talk__options {
   position: absolute;
   width: min(398px, 38%);
@@ -177,6 +200,7 @@ moya-talk.moya-talk {
   display: grid;
   gap: 16px;
 }
+
 .moya-talk__option {
   box-sizing: border-box;
   display: flex;
@@ -201,24 +225,30 @@ moya-talk.moya-talk {
     background 180ms,
     transform 180ms;
 }
-.moya-talk__option > span {
+
+.moya-talk__option>span {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.moya-talk__option > img {
+
+.moya-talk__option>img {
   flex: none;
 }
+
 .moya-talk__option:focus-visible {
   outline: 3px solid var(--talk-ink);
   outline-offset: 4px;
 }
+
 .moya-talk__option:disabled {
   opacity: 0.55;
   cursor: wait;
 }
+
 .moya-talk__options:not(:empty) {
   animation: moya-talk-appear 240ms ease-out both;
 }
+
 .moya-talk__sr {
   position: absolute;
   width: 1px;
@@ -230,6 +260,7 @@ moya-talk.moya-talk {
   white-space: nowrap;
   border: 0;
 }
+
 .moya-talk__config {
   position: relative;
   z-index: 4;
@@ -238,14 +269,17 @@ moya-talk.moya-talk {
   color: #9c2020;
   font: 14px/1.5 var(--text-font-family);
 }
+
 .moya-talk__fallback {
   position: relative;
   padding: 180px 24px 40px;
   background: rgb(240 242 242 / 90%);
 }
+
 .moya-talk.is-flow .moya-talk__stage {
   min-height: 600px;
 }
+
 .moya-talk.is-flow .moya-talk__interface {
   position: relative;
   display: grid;
@@ -254,6 +288,7 @@ moya-talk.moya-talk {
   min-height: 600px;
   padding: 200px 24px 32px;
 }
+
 .moya-talk.is-flow .moya-talk__listening,
 .moya-talk.is-flow .moya-talk__answer,
 .moya-talk.is-flow .moya-talk__asked,
@@ -264,22 +299,28 @@ moya-talk.moya-talk {
   width: min(100%, 580px);
   justify-self: center;
 }
+
 .moya-talk.is-flow .moya-talk__listening {
   align-self: end;
 }
+
 .moya-talk.is-flow .moya-talk__reply {
-  font-size: clamp(23px, 3vw, 36px);
+  font-size: 32px;
 }
+
 .moya-talk.is-flow .moya-talk__dots {
   display: none;
 }
+
 .moya-talk.is-flow .moya-talk__media {
   opacity: 0.5;
 }
-.moya-talk.is-flow .moya-talk__asked > .moya-talk__label {
+
+.moya-talk.is-flow .moya-talk__asked>.moya-talk__label {
   color: var(--talk-ink);
   text-shadow: none;
 }
+
 @media (hover: hover) {
   .moya-talk__option:hover {
     transform: translateY(-2px);
@@ -287,54 +328,79 @@ moya-talk.moya-talk {
     border-color: transparent;
   }
 }
+
 @media (min-width: 750px) and (max-width: 1199px) {
+  .moya-talk__title {
+    font-size: 64px;
+  }
+
+  .moya-talk__reply {
+    font-size: 30px;
+  }
+
+  .moya-talk__asked>[data-question] {
+    font-size: 24px;
+  }
+
   .moya-talk__answer {
     left: 4%;
     width: 29%;
   }
+
   .moya-talk__asked {
     right: 4%;
     width: 29%;
   }
+
   .moya-talk__listening {
     left: 19%;
   }
+
   .moya-talk__options {
     width: 38%;
   }
+
   .moya-talk__option {
     font-size: 14px;
     padding-inline: 16px;
   }
 }
+
 @media (max-width: 749px) {
+
   /* Keep both the scroll track and its stage on the stable measured svh height.
      Browser toolbar animation must not resize the document or the video crop. */
   .moya-talk__stage {
     min-height: 545px;
   }
+
   .moya-talk__poster,
   .moya-talk__video {
     transform: scale(var(--talk-mobile-scale, 1));
   }
+
   .moya-talk__poster img,
   .moya-talk__video {
     object-position: var(--talk-mobile-position, 50%) center;
   }
+
   .moya-talk__title {
     top: 21.5%;
-    font-size: clamp(38px, 12.267vw, 58px);
+    font-size: 48px;
   }
+
   .moya-talk__listening {
     left: 8.53%;
     top: 46.42%;
     gap: 8px;
     font-size: 12px;
   }
+
   .moya-talk__avatar {
     width: 28px;
     height: 28px;
   }
+
   .moya-talk__dots {
     left: auto;
     right: 5.2%;
@@ -342,6 +408,7 @@ moya-talk.moya-talk {
     transform: scale(0.665);
     transform-origin: top right;
   }
+
   /* Figma 58:1265: 264.66px wide, first option at 397.42px in a 545px stage. */
   .moya-talk__options {
     top: 72.92%;
@@ -349,6 +416,7 @@ moya-talk.moya-talk {
     width: 70.575%;
     gap: 10.93px;
   }
+
   .moya-talk__option {
     position: relative;
     min-height: 35px;
@@ -360,6 +428,7 @@ moya-talk.moya-talk {
     backdrop-filter: blur(4.256px);
     -webkit-backdrop-filter: blur(4.256px);
   }
+
   /* Extend the touch target without filling the visible gap between bubbles. */
   .moya-talk__option::before {
     content: '';
@@ -368,40 +437,54 @@ moya-talk.moya-talk {
     inset-inline: 0;
     border-radius: inherit;
   }
-  .moya-talk__option > img {
+
+  .moya-talk__option>img {
     transform: scale(0.665);
   }
+
   .moya-talk__answer {
     left: 8.53%;
     top: 6%;
     width: 82.94%;
   }
+
   .moya-talk__label {
     font-size: 12px;
     margin-bottom: 8px;
   }
+
   .moya-talk__reply {
-    font-size: clamp(21px, 5.867vw, 28px);
+    font-size: 24px;
     line-height: 1.1;
   }
+
   .moya-talk__asked {
     top: auto;
     bottom: 32%;
     right: 8.53%;
     width: 65%;
   }
-  .moya-talk__asked > [data-question] {
-    font-size: clamp(17px, 4.8vw, 23px);
+
+  .moya-talk__asked>[data-question] {
+    font-size: 19px;
   }
+
+  .moya-talk.is-flow .moya-talk__reply {
+    font-size: 24px;
+  }
+
   .moya-talk.is-flow .moya-talk__interface {
     padding-top: 180px;
     padding-bottom: max(32px, env(safe-area-inset-bottom));
   }
+
   .moya-talk.is-flow .moya-talk__option {
     font-size: 14px;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
+
   .moya-talk *,
   .moya-talk *::before,
   .moya-talk *::after {
@@ -409,16 +492,19 @@ moya-talk.moya-talk {
     transition: none !important;
   }
 }
+
 @keyframes moya-talk-appear {
   from {
     opacity: 0;
     translate: 0 8px;
   }
+
   to {
     opacity: 1;
     translate: 0 0;
   }
 }
+
 .moya-talk__reply-word {
   position: relative;
   display: inline-block;
@@ -429,15 +515,18 @@ moya-talk.moya-talk {
 .moya-talk.has-answer .moya-talk__title {
   opacity: 0;
 }
+
 .moya-talk__answer .moya-talk__label {
   display: flex;
   align-items: center;
   gap: 12px;
 }
+
 @media (max-width: 749px) {
   .moya-talk__title {
     transform: scale(var(--talk-title-zoom, 1));
   }
+
   .moya-talk__answer .moya-talk__label {
     gap: 8px;
   }
@@ -455,7 +544,10 @@ moya-talk.moya-talk {
 }
 
 /* Invitation and native conversation dialog */
-moya-talk-entry { display: block; }
+moya-talk-entry {
+  display: block;
+}
+
 .moya-invite {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr);
@@ -465,19 +557,21 @@ moya-talk-entry { display: block; }
   background: #faf9f7;
   color: #090908;
 }
+
 .moya-invite h2 {
   margin: 0;
   color: inherit;
-  font: 650 clamp(30px, 3.25vw, 46px)/1.08 var(--heading-font-family, sans-serif);
+  font: 600 46px/1.1 var(--heading-font-family, sans-serif);
   letter-spacing: -.035em;
 }
+
 .moya-invite p {
   margin: 20px 0 0;
-  max-width: 24ch;
-  font: 400 clamp(17px, 1.46vw, 21px)/1.5 var(--text-font-family, sans-serif);
+  font: 400 21px/1.5 var(--text-font-family, sans-serif);
   text-wrap: pretty;
 }
-.moya-invite__card {
+
+.moya-invite__visual {
   position: relative;
   display: block;
   overflow: hidden;
@@ -486,22 +580,33 @@ moya-talk-entry { display: block; }
   border-radius: 24px;
   background: #5e4936;
   color: white;
-  cursor: pointer;
-  padding: 0;
 }
-.moya-invite__card :is(img,svg) {
+
+.moya-invite__visual > :is(img, svg) {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 50% 30%;
 }
-.moya-invite__card::after {
+
+.moya-invite__visual::after {
   content: "";
   position: absolute;
   inset: 40% 0 0;
   background: linear-gradient(transparent, rgb(24 19 14 / 62%));
 }
+
+.moya-invite__card {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: pointer;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+
 .moya-invite__card > span {
   position: absolute;
   inset: auto 5% 7%;
@@ -509,8 +614,11 @@ moya-talk-entry { display: block; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font: 600 clamp(16px, 1.46vw, 21px)/1.3 var(--text-font-family, sans-serif);
+  font: 600 20px/1.3 var(--text-font-family, sans-serif);
 }
+
+.moya-invite__mobile-arrow { display: none; }
+
 .moya-invite__card span span {
   display: grid;
   place-items: center;
@@ -519,6 +627,7 @@ moya-talk-entry { display: block; }
   width: 1.85em;
   height: 1.85em;
 }
+
 .moya-invite__dialog {
   position: fixed;
   inset: 0;
@@ -532,12 +641,17 @@ moya-talk-entry { display: block; }
   background: #f0f2f2;
   overflow: hidden;
 }
+
 .moya-invite__dialog::backdrop {
   background: rgb(16 27 23 / 48%);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
-html:has(.moya-invite__dialog[open]) { overflow: hidden; }
+
+html:has(.moya-invite__dialog[open]) {
+  overflow: hidden;
+}
+
 .moya-invite__close {
   display: grid;
   place-items: center;
@@ -554,33 +668,62 @@ html:has(.moya-invite__dialog[open]) { overflow: hidden; }
   background: rgb(255 255 255 / 90%);
   cursor: pointer;
 }
+
 .moya-invite__close svg {
   display: block;
   transform-origin: center;
 }
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .moya-invite__close svg { transition: transform .48s cubic-bezier(.3,.08,.16,1); }
-  .moya-invite__close:hover svg { transform: rotate(0deg); }
+  .moya-invite__close svg {
+    transition: transform .48s cubic-bezier(.3, .08, .16, 1);
+  }
+
+  .moya-invite__close:hover svg {
+    transform: rotate(0deg);
+  }
 }
+
 .moya-invite__close:focus-visible,
 .moya-invite__body .moya-talk__option:focus-visible {
   outline: 2px solid #396052;
   outline-offset: 3px;
 }
-.moya-invite__body { height: 100%; overflow: auto; overscroll-behavior: contain; }
-.moya-invite__body [hidden] { display: none !important; }
+
+.moya-invite__body {
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.moya-invite__body [hidden] {
+  display: none !important;
+}
+
 .moya-invite__body .moya-talk__stage {
   height: 100%;
   min-height: 0;
   color: #000;
   background: var(--talk-bg);
-  --talk-copy-size: clamp(16px, 1.458333vw, 28px);
-  --talk-copy-leading: clamp(24px, 2.34375vw, 45px);
+  --talk-copy-size: 21px;
+  --talk-copy-leading: 34px;
   font: 400 var(--talk-copy-size)/var(--talk-copy-leading) var(--text-font-family, sans-serif);
 }
-.moya-invite__body .moya-talk__video { transition: none; }
-.moya-invite__body .moya-talk__media { filter: brightness(1.015) saturate(.98); }
-.moya-invite__body .moya-talk__answer { top: 10%; left: 5%; width: min(38vw, 540px); }
+
+.moya-invite__body .moya-talk__video {
+  transition: none;
+}
+
+.moya-invite__body .moya-talk__media {
+  filter: brightness(1.015) saturate(.98);
+}
+
+.moya-invite__body .moya-talk__answer {
+  top: 10%;
+  left: 5%;
+  width: min(38vw, 540px);
+}
+
 .moya-invite__body .moya-talk__asked {
   top: 29%;
   right: 5%;
@@ -595,6 +738,7 @@ html:has(.moya-invite__dialog[open]) { overflow: hidden; }
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 }
+
 .moya-invite__body .moya-talk__interface article p {
   font: inherit;
   color: inherit;
@@ -602,6 +746,7 @@ html:has(.moya-invite__dialog[open]) { overflow: hidden; }
   letter-spacing: normal;
   text-wrap: pretty;
 }
+
 .moya-invite__body .moya-talk__interface article .moya-talk__label {
   font-weight: 700;
   letter-spacing: .14em;
@@ -609,6 +754,7 @@ html:has(.moya-invite__dialog[open]) { overflow: hidden; }
   line-height: 1;
   margin-bottom: 13px;
 }
+
 .moya-invite__body .is-typing::after {
   content: "";
   display: inline-block;
@@ -618,13 +764,20 @@ html:has(.moya-invite__dialog[open]) { overflow: hidden; }
   background: currentColor;
   animation: moya-talk-caret .7s steps(1) infinite;
 }
-@keyframes moya-talk-caret { 50% { opacity: 0; } }
+
+@keyframes moya-talk-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
 .moya-invite__body .moya-talk__options {
   top: auto;
   bottom: 24%;
   width: min(700px, 100% - 48px);
   gap: 13px;
 }
+
 .moya-invite__body .moya-talk__option {
   min-height: 72px;
   padding: 13px 22px 13px 27px;
@@ -635,38 +788,203 @@ html:has(.moya-invite__dialog[open]) { overflow: hidden; }
   color: inherit;
   font: 400 var(--talk-copy-size)/1.3 var(--text-font-family, sans-serif);
 }
+
 .moya-invite__body .moya-talk__option::after {
   content: "→";
   flex: none;
   opacity: .45;
   font: 400 21px/1 var(--text-font-family, sans-serif);
 }
+
 @media (hover: hover) {
-  .moya-invite__body .moya-talk__option:hover { background: rgb(193 229 217 / 86%); }
-  .moya-invite__close:hover { background: #fff; }
+  .moya-invite__body .moya-talk__option:hover {
+    background: rgb(193 229 217 / 86%);
+  }
+
+  .moya-invite__close:hover {
+    background: #fff;
+  }
 }
+
 @media (prefers-reduced-motion: no-preference) {
-  .moya-invite__dialog[open] { animation: moya-dialog-in .3s ease-out; }
-  .moya-invite__body .moya-talk__option:active { transform: scale(.985); }
-  .moya-invite__body .moya-talk__options:not(:empty) { animation: moya-talk-options .28s ease; }
+  .moya-invite__dialog[open] {
+    animation: moya-dialog-in .3s ease-out;
+  }
+
+  .moya-invite__body .moya-talk__option:active {
+    transform: scale(.985);
+  }
+
+  .moya-invite__body .moya-talk__options:not(:empty) {
+    animation: moya-talk-options .28s ease;
+  }
 }
+
 @keyframes moya-dialog-in {
-  from { opacity: 0; transform: translateY(10px) scale(.99); }
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(.99);
+  }
 }
-@keyframes moya-talk-options { from { opacity: 0; } }
+
+@keyframes moya-talk-options {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (min-width: 750px) and (max-width: 1024px) {
+  .moya-invite {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+    gap: 36px;
+    padding: 80px 40px;
+  }
+
+  .moya-invite h2 {
+    font-size: 38px;
+  }
+
+  .moya-invite p {
+    margin-top: 14px;
+    font-size: 18px;
+  }
+
+  .moya-invite__visual {
+    aspect-ratio: 1.55;
+    border-radius: 20px;
+  }
+
+  .moya-invite__card > span {
+    font-size: 18px;
+  }
+
+  .moya-invite__dialog {
+    width: 92vw;
+    height: min(760px, 86svh);
+    border-radius: 22px;
+  }
+
+  .moya-invite__body .moya-talk__stage {
+    --talk-copy-size: 18px;
+    --talk-copy-leading: 28px;
+  }
+}
+
 @media (max-width: 749px) {
-  .moya-invite { grid-template-columns: 1fr; gap: 22px; padding: 76px 5vw 0; text-align: center; }
-  .moya-invite p { max-width: 33ch; margin: 10px auto 0; }
-  .moya-invite__card { aspect-ratio: 1.32; border-radius: 12px; }
-  .moya-invite__card img { object-position: 50% 35%; }
-  .moya-invite__dialog { width: min(96vw, 520px); height: min(90svh, 780px); }
-  .moya-invite__close { top: 9px; right: 10px; }
-  .moya-invite__body .moya-talk__answer { top: 10%; left: 6%; width: 74%; }
-  .moya-invite__body .moya-talk__asked { top: 43%; right: 6%; max-width: 87%; padding: 12px 15px; }
-  .moya-invite__body .moya-talk__options { width: 88%; bottom: 8%; gap: 10px; }
-  .moya-invite__body .moya-talk__option { min-height: 46px; padding: 12px 17px; border-radius: 28px; }
+  .moya-invite {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    padding: 66px 20px;
+    text-align: center;
+    background: white;
+    color: black;
+  }
+
+  .moya-invite h2 {
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .moya-invite p {
+    margin: 10px auto 0;
+    font-size: 16px;
+    line-height: 24px;
+    color: #62625f;
+  }
+
+  .moya-invite__visual {
+    aspect-ratio: auto;
+    overflow: visible;
+    background: transparent;
+  }
+
+  .moya-invite__visual::after { display: none; }
+
+  .moya-invite__visual > :is(img, svg) {
+    height: auto;
+    aspect-ratio: 335 / 254;
+    border-radius: 12px;
+    object-position: 50% 35%;
+  }
+
+  .moya-invite__card {
+    position: static;
+    display: block;
+    margin: 26px auto 0;
+    padding: 8px 16px;
+    background: black;
+    border-radius: 999px;
+    max-width: 100%;
+  }
+
+  .moya-invite__card > span {
+    position: static;
+    justify-content: center;
+    gap: 8px;
+    font: 500 16px/20px var(--text-font-family, sans-serif);
+  }
+
+  .moya-invite__card span span { display: none; }
+  .moya-invite__mobile-arrow { display: block; flex: none; }
+
+  .moya-invite__dialog {
+    width: min(96vw, 520px);
+    height: min(90svh, 780px);
+  }
+
+  .moya-invite__close {
+    top: 9px;
+    right: 10px;
+  }
+
+  .moya-invite__body .moya-talk__stage {
+    --talk-copy-size: 16px;
+    --talk-copy-leading: 24px;
+  }
+
+  .moya-invite__body .moya-talk__answer {
+    top: 10%;
+    left: 6%;
+    width: 74%;
+  }
+
+  .moya-invite__body .moya-talk__asked {
+    top: 43%;
+    right: 6%;
+    max-width: 87%;
+    padding: 12px 15px;
+  }
+
+  .moya-invite__body .moya-talk__options {
+    width: 88%;
+    bottom: 8%;
+    gap: 10px;
+  }
+
+  .moya-invite__body .moya-talk__option {
+    min-height: 46px;
+    padding: 12px 17px;
+    border-radius: 28px;
+  }
 }
+
+@media (max-width: 749px) and (prefers-reduced-motion: no-preference) {
+  .moya-invite__card {
+    transition: transform 160ms ease-out, background-color 160ms ease-out;
+  }
+
+  .moya-invite__card:active {
+    background: #222;
+    transform: scale(0.97);
+  }
+}
+
 @media (max-height: 540px) {
-  .moya-invite__body .moya-talk__stage { min-height: 460px; }
-  .moya-invite__body .moya-talk__options { bottom: 5%; }
+  .moya-invite__body .moya-talk__stage {
+    min-height: 460px;
+  }
+
+  .moya-invite__body .moya-talk__options {
+    bottom: 5%;
+  }
 }

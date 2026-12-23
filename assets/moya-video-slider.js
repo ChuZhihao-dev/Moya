@@ -9,6 +9,7 @@ if (!customElements.get('moya-films')) {
       const control = this.querySelector('.moya-films__control');
       const ring = control.querySelector('.moya-films__progress');
       const [prev, next] = this.querySelectorAll('.moya-films__arrows button');
+      const dots = [...this.querySelectorAll('.moya-films__dots button')];
       const status = this.querySelector('[aria-live]');
       const reduced = matchMedia('(prefers-reduced-motion: reduce)');
       const autoplay = this.hasAttribute('autoplay') && !reduced.matches;
@@ -75,6 +76,13 @@ if (!customElements.get('moya-films')) {
           prev.disabled = index === 0;
           next.disabled = index === slides.length - 1;
         }
+        dots.forEach((dot, i) => {
+          if (i === index) {
+            dot.setAttribute('aria-current', 'true');
+          } else {
+            dot.removeAttribute('aria-current');
+          }
+        });
         status.textContent = video.getAttribute('aria-label');
         syncPlayback();
       }
@@ -97,6 +105,9 @@ if (!customElements.get('moya-films')) {
       });
       prev?.addEventListener('click', () => go(active - 1), { signal });
       next?.addEventListener('click', () => go(active + 1), { signal });
+      dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => go(index), { signal });
+      });
       this.addEventListener('keydown', event => {
         if (event.key === 'ArrowRight') go(active + 1);
         if (event.key === 'ArrowLeft') go(active - 1);

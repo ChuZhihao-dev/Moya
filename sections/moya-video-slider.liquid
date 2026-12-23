@@ -61,6 +61,20 @@
           <img src="{{ 'moya-film-next.svg' | asset_url }}" width="19" height="19" alt="">
         </button>
       </div>
+      <div class="moya-films__dots" role="group" aria-label="{{ section.settings.label | escape }}">
+        {% assign dot_index = 0 %}
+        {% for block in section.blocks %}
+          {% if block.settings.video == blank %}
+            {% continue %}
+          {% endif %}
+          {% assign dot_index = dot_index | plus: 1 %}
+          <button
+            type="button"
+            aria-label="{{ dot_index }} / {{ film_count }}{% if block.settings.title != blank %} · {{ block.settings.title | escape }}{% endif %}"
+            {% if dot_index == 1 %}aria-current="true"{% endif %}
+          ></button>
+        {% endfor %}
+      </div>
     {% endif %}
     <span class="sr-only" aria-live="polite"></span>
   </moya-films>

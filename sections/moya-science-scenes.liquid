@@ -15,6 +15,7 @@
     {% if section.settings.mobile_motion %}data-mobile-motion{% endif %}
     style="--scene-shade: {{ section.settings.shade | divided_by: 100.0 }}"
   >
+    <span id="science" data-nav-parent aria-hidden="true" style="position:absolute;top:0"></span>
     <div class="moya-scenes__stage">
       {% for block in section.blocks %}
         {% liquid
@@ -31,6 +32,9 @@
           endif
           assign focus = cover.presentation.focal_point | default: '50% 50%'
           assign mobile_focus = mobile_cover.presentation.focal_point | default: focus
+          if scene.mobile_image == blank and scene.mobile_video == blank and scene.mobile_focus_x != blank
+            assign mobile_focus = scene.mobile_focus_x | append: '% 50%'
+          endif
         %}
         <span class="moya-scenes__anchor" id="{{ target_id }}" aria-hidden="true"></span>
         <article
@@ -38,11 +42,11 @@
           style="--scene-focus: {{ focus }}; --scene-mobile-focus: {{ mobile_focus }}"
           {{ block.shopify_attributes }}
         >
-          <div class="moya-scenes__media" aria-hidden="true"{% if mobile_cover == blank and cover.aspect_ratio > 1 %} data-landscape{% endif %}>
+          <div class="moya-scenes__media" aria-hidden="true">
             {% if cover != blank %}
               <picture>
                 {% if mobile_cover != blank %}
-                  <source media="(max-width: 749px)" srcset="{{ mobile_cover | image_url: width: 900 }} 900w, {{ mobile_cover | image_url: width: 1500 }} 1500w" sizes="100vw">
+                  <source media="(max-width: 1024px)" srcset="{{ mobile_cover | image_url: width: 900 }} 900w, {{ mobile_cover | image_url: width: 1500 }} 1500w" sizes="100vw">
                 {% endif %}
                 {{ cover | image_url: width: 2880 | image_tag: widths: '750, 1200, 1600, 1920, 2400, 2880', sizes: '100vw', loading: 'lazy', alt: '' }}
               </picture>
@@ -50,17 +54,19 @@
             {% if scene.video != blank or scene.mobile_video != blank %}
               <video muted playsinline preload="none" tabindex="-1" {% if scene.loop %}loop{% endif %}>
                 {% for source in scene.mobile_video.sources %}
-                  <source media="(max-width: 749px)" data-width="{{ source.width }}" data-src="{{ source.url | escape }}" type="{{ source.mime_type | escape }}">
+                  <source media="(max-width: 1024px)" data-width="{{ source.width }}" data-src="{{ source.url | escape }}" type="{{ source.mime_type | escape }}">
                 {% endfor %}
                 {% for source in scene.video.sources %}
-                  <source {% if mobile_only_image or scene.mobile_video != blank %}media="(min-width: 750px)"{% endif %} data-width="{{ source.width }}" data-src="{{ source.url | escape }}" type="{{ source.mime_type | escape }}">
+                  <source {% if mobile_only_image or scene.mobile_video != blank %}media="(min-width: 1025px)"{% endif %} data-width="{{ source.width }}" data-src="{{ source.url | escape }}" type="{{ source.mime_type | escape }}">
                 {% endfor %}
               </video>
             {% endif %}
           </div>
           <div class="moya-scenes__copy">
-            {% if scene.title != blank %}<h2>{{ scene.title | escape }}</h2>{% endif %}
-            {% if scene.description != blank %}<p>{{ scene.description | escape | newline_to_br }}</p>{% endif %}
+            <div class="moya-scenes__text">
+              {% if scene.title != blank %}<h2>{{ scene.title | escape }}</h2>{% endif %}
+              {% if scene.description != blank %}<p>{{ scene.description | escape | newline_to_br }}</p>{% endif %}
+            </div>
             {% if scene.trend != 'none' %}
               {% assign chart_id = section.id | append: '-' | append: block.id %}
               {% render 'moya-scene-trend', scene: scene, chart_id: chart_id %}
@@ -68,6 +74,17 @@
           </div>
         </article>
       {% endfor %}
+      {% if section.blocks.size > 1 %}
+        <div class="moya-scenes__dots" role="group" aria-label="{{ section.settings.label | escape }}">
+          {% for block in section.blocks %}
+            <button
+              type="button"
+              aria-label="{{ forloop.index }} / {{ forloop.length }}{% if block.settings.title != blank %} · {{ block.settings.title | escape }}{% endif %}"
+              {% if forloop.first %}aria-current="true"{% endif %}
+            ></button>
+          {% endfor %}
+        </div>
+      {% endif %}
     </div>
   </moya-science-scenes>
 {% endif %}
@@ -83,7 +100,7 @@
     { "type": "checkbox", "id": "motion", "label": "Enable scroll animation", "default": true },
     { "type": "range", "id": "hold", "label": "Reading distance", "info": "Percentage of one scene height.", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
     { "type": "range", "id": "depth", "label": "Parallax", "min": 0, "max": 35, "step": 1, "unit": "%", "default": 20 },
-    { "type": "header", "content": "Mobile" },
+    { "type": "header", "content": "Tablet & mobile full screen" },
     { "type": "checkbox", "id": "mobile_motion", "label": "Enable scroll animation", "default": true },
     { "type": "range", "id": "mobile_hold", "label": "Reading distance", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 30 },
     { "type": "range", "id": "mobile_depth", "label": "Parallax", "min": 0, "max": 35, "step": 1, "unit": "%", "default": 10 }
@@ -101,6 +118,7 @@
       ], "default": "left" },
       { "type": "video", "id": "video", "label": "Desktop video" },
       { "type": "image_picker", "id": "image", "label": "Desktop image or video poster" },
+      { "type": "range", "id": "mobile_focus_x", "label": "Mobile horizontal focus", "info": "For desktop media cropped to fit tablets and phones. A mobile image or video uses its own focal point.", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
       { "type": "video", "id": "mobile_video", "label": "Mobile video" },
       { "type": "image_picker", "id": "mobile_image", "label": "Mobile image or video poster", "info": "Select only an image to show a still on mobile." },
       { "type": "checkbox", "id": "loop", "label": "Loop video", "default": false },

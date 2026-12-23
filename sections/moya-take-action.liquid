@@ -177,7 +177,7 @@
     margin: 0;
     color: inherit;
     font:
-      600 clamp(40px, 4.445vw, 64px)/1 var(--heading-font-family, sans-serif);
+      600 64px/1 var(--heading-font-family, sans-serif);
     letter-spacing: -0.02em;
     text-transform: none;
     overflow-wrap: anywhere;
@@ -326,50 +326,51 @@
       line-height: 1.1;
     }
     .moya-take-action__description {
-      max-width: 347.29px;
-      margin-top: 13.36px;
-      color: color-mix(in srgb, var(--mta-text, #fff) 80%, transparent);
-      font-size: 10px;
+      max-width: 347px;
+      margin-top: 14px;
+      color: color-mix(in srgb, var(--mta-text, #fff) 84%, transparent);
+      font-size: 14px;
+      line-height: 1.5;
       letter-spacing: 0;
     }
     .moya-take-action__form {
-      max-width: 274px;
-      margin-top: 22.26px;
+      max-width: 320px;
+      margin-top: 24px;
     }
     .moya-take-action__field {
-      min-height: 35.12px;
-      border-width: 0.56px;
-      -webkit-backdrop-filter: blur(3.34px);
-      backdrop-filter: blur(3.34px);
+      min-height: 44px;
+      border-width: 1px;
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
     }
     .moya-take-action__field:focus-within {
       outline: 2px solid var(--mta-text, #fff);
       outline-offset: 3px;
     }
     .moya-take-action__input {
-      padding: 8px 12px;
-      font-size: 12px;
+      padding: 10px 16px;
+      font-size: 14px;
     }
     .moya-take-action__submit {
-      margin: -0.56px;
+      margin: -1px;
     }
     .moya-take-action__submit .button {
-      min-height: 35.12px;
-      padding: 8px 24px;
-      font-size: 12px;
+      min-height: 44px;
+      padding: 10px 24px;
+      font-size: 14px;
       white-space: nowrap;
     }
     .moya-take-action--signup .moya-take-action__contacts {
-      gap: 3.34px;
-      margin-top: 11.13px;
-      font-size: 8px;
+      gap: 6px;
+      margin-top: 18px;
+      font-size: 13px;
     }
     .moya-take-action--signup .moya-take-action__contacts a {
-      text-underline-offset: 1px;
+      text-underline-offset: 2px;
     }
     .moya-take-action__message {
-      padding: 10px 12px;
-      font-size: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
     }
   }
   .moya-take-action__anchor {
@@ -408,7 +409,7 @@
     letter-spacing: .17em;
   }
   .moya-take-action--shop .moya-take-action__heading {
-    font: 650 clamp(28px, 3.25vw, 46px)/1 var(--heading-font-family);
+    font: 650 46px/1 var(--heading-font-family);
     letter-spacing: -.06em;
   }
   .moya-take-action__shop {
@@ -447,17 +448,68 @@
   .moya-take-action--shop .moya-take-action__contacts a:hover {
     color: #b7ead6;
   }
-  @media (max-width: 650px) {
+  @media (min-width: 750px) and (max-width: 1024px) {
     .moya-take-action--shop {
+      min-height: 520px;
+      padding: 72px 40px;
+    }
+    .moya-take-action__kicker {
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+    .moya-take-action--shop .moya-take-action__heading {
+      font-size: 38px;
+      letter-spacing: -.04em;
+    }
+    .moya-take-action__shop {
+      min-height: 48px;
+      margin-top: 24px;
+      padding: 12px 34px;
+      font-size: 15px;
+    }
+    .moya-take-action--shop .moya-take-action__contacts {
+      margin-top: 24px;
+      font-size: 15px;
+    }
+  }
+  @media (max-width: 749px) {
+    .moya-take-action--shop {
+      aspect-ratio: 390/447;
       min-height: 370px;
-      padding-block: var(--mta-mobile-padding);
+      padding: var(--mta-mobile-padding) 24px;
     }
     .moya-take-action--shop .moya-take-action__media img {
       object-position: 39% center;
     }
+    .moya-take-action--shop .moya-take-action__content {
+      max-width: 340px;
+    }
+    .moya-take-action__kicker {
+      margin-bottom: 14px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.7px;
+    }
     .moya-take-action--shop .moya-take-action__heading {
-      font-size: clamp(24px, 6.2vw, 30px);
-      font-weight: 700;
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -.03em;
+    }
+    .moya-take-action__shop {
+      min-width: 158px;
+      min-height: 48px;
+      margin-top: 28px;
+      padding: 12px 32px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .moya-take-action--shop .moya-take-action__contacts {
+      margin-top: 30px;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.2;
+      color: #ffffff;
     }
   }
   @media (prefers-reduced-motion: reduce) {

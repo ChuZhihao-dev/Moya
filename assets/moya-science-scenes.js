@@ -24,19 +24,26 @@ class MoyaScienceScenes extends HTMLElement {
     this.stage = this.querySelector('.moya-scenes__stage');
     this.panels = [...this.querySelectorAll('.moya-scenes__panel')];
     this.anchors = [...this.querySelectorAll('.moya-scenes__anchor')];
+    this.dots = [...this.querySelectorAll('.moya-scenes__dots button')];
     this.anchors.forEach(anchor => {
       if (document.getElementById(anchor.id) !== anchor) anchor.removeAttribute('id');
     });
-    this.mobile = matchMedia('(max-width: 749px)');
+    this.mobileQuery = matchMedia('(max-width: 1024px)');
     this.reduced = matchMedia('(prefers-reduced-motion: reduce)');
     this.active = -1;
     this.visible = false;
     if (!document.getElementById('moya-science')) this.id = 'moya-science';
 
+    this.dots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        if (this.trigger) this.anchors[index].scrollIntoView({ block: 'start', behavior: 'smooth' });
+      }, { signal });
+    });
     document.addEventListener('visibilitychange', () => this.playCurrent(), { signal });
     this.addEventListener('shopify:block:select', event => {
       const index = this.panels.indexOf(event.target.closest('.moya-scenes__panel'));
-      if (index < 0 || !this.trigger) return;
+      if (index < 0) return;
+      if (!this.trigger) return;
       const top = this.trigger.start + (index * (1 + this.hold) + this.hold / 2) * this.stage.offsetHeight;
       window.scrollTo({ top, behavior: 'instant' });
     }, { signal });
@@ -54,22 +61,25 @@ class MoyaScienceScenes extends HTMLElement {
     try {
       if (!window.gsap) await loadScript(this.dataset.gsap);
       if (!window.ScrollTrigger) await loadScript(this.dataset.trigger);
+      if (!signal.aborted) {
+        window.gsap.registerPlugin(window.ScrollTrigger);
+        document.dispatchEvent(new Event('moya:scrolltrigger-ready'));
+      }
     } catch (error) {
       console.warn('Moya scenes: showing still images.', error);
-      return;
     }
     if (signal.aborted) return;
-    window.gsap.registerPlugin(window.ScrollTrigger);
-    document.dispatchEvent(new Event('moya:scrolltrigger-ready'));
 
     const layout = () => {
       cancelAnimationFrame(this.frame);
       this.frame = requestAnimationFrame(() => this.layout());
     };
-    this.mobile.addEventListener('change', () => {
+    const changeLayout = () => {
+      this.classList.remove('is-stacked');
       this.reset();
       layout();
-    }, { signal });
+    };
+    this.mobileQuery.addEventListener('change', changeLayout, { signal });
     this.reduced.addEventListener('change', layout, { signal });
     this.resize = new ResizeObserver(layout);
     this.panels.forEach(panel => this.resize.observe(panel.querySelector('.moya-scenes__copy')));
@@ -103,12 +113,22 @@ class MoyaScienceScenes extends HTMLElement {
       armed: false
     }));
     this.layout();
+    this.dispatchEvent(new Event('moya:scenes-ready', { bubbles: true }));
     const target = this.anchors.find(anchor => anchor.id && '#' + anchor.id === location.hash);
     if (target && this.trigger) target.scrollIntoView({ behavior: 'instant' });
   }
 
+  updateDots(index) {
+    this.dots.forEach((dot, i) => {
+      if (i === index) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
+  }
+
   layout() {
-    const mobile = this.mobile.matches;
+    const mobile = this.mobileQuery.matches;
+    if (!window.gsap || !window.ScrollTrigger) return;
+
     const enabled = this.hasAttribute(mobile ? 'data-mobile-motion' : 'data-motion');
     const allowed = enabled && !this.reduced.matches;
     const hold = Number(mobile ? this.dataset.mobileHold : this.dataset.hold) / 100;
@@ -128,7 +148,7 @@ class MoyaScienceScenes extends HTMLElement {
       this.reset();
       return;
     }
-    const dimensions = [mobile, height, this.stage.clientWidth, getComputedStyle(this.stage).top].join('/');
+    const dimensions = [height, this.stage.clientWidth, getComputedStyle(this.stage).top].join('/');
     if (dimensions === this.dimensions) return;
     this.dimensions = dimensions;
     this.hold = hold;
@@ -186,6 +206,7 @@ class MoyaScienceScenes extends HTMLElement {
     if (index !== this.active) {
       this.video?.pause();
       this.active = index;
+      this.updateDots(index);
       this.video = this.panels[index].querySelector('video');
     }
     this.playCurrent();

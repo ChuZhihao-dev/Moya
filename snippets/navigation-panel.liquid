@@ -65,7 +65,7 @@ Supported variables
                   <span class="circle-chevron group-hover:colors group-expanded:colors">{%- render 'icon' with 'chevron-right-small', direction_aware: true -%}</span>
                 </button>
               {%- else -%}
-                <a href="{{ link.url }}" class="group block w-full">
+                <a data-moya-nav href="{{ link.url | escape }}" class="group block w-full">
                   <span><span class="reversed-link">{{ link.title }}</span></span>
                 </a>
               {%- endif -%}

@@ -27,13 +27,14 @@
         "text_color": "#ffffff",
         "overlay": 100,
         "bottom": 12,
-        "mobile_bottom": 10
+        "mobile_bottom": 8
       }
     },
     "moya_text_intro_N7zi89": {
       "type": "moya-text-intro",
       "name": "Moya Text Intro",
       "settings": {
+        "anchor": "film-intro",
         "heading": "A hug says a lot.",
         "description": "Love in a hug / Ease in a hug / Comfort in a hug",
         "background": "#faf9f7",
@@ -275,7 +276,6 @@
       ],
       "settings": {
         "presentation": "dialog",
-        "shared_dialog_clips": true,
         "invite_title": "Go ahead. Say hi.",
         "invite_text": "Pick a line and see where it goes.",
         "invite_button": "Try a chat",
@@ -288,6 +288,7 @@
         "start_node": "opening",
         "background": "#f0f2f2",
         "text_color": "#37584d",
+        "shared_dialog_clips": true,
         "enable_motion": true,
         "enable_reveal": true,
         "scroll_distance": 100,
@@ -323,6 +324,7 @@
             "narrow_overlay": false,
             "side": "left",
             "video": "shopify://files/videos/science-hug-pat.mp4",
+            "mobile_focus_x": 67,
             "loop": false,
             "trend": "down",
             "metric": "Heart rate",
@@ -338,6 +340,7 @@
             "narrow_overlay": false,
             "side": "right",
             "video": "shopify://files/videos/science-warmth.mp4",
+            "mobile_focus_x": 50,
             "loop": true,
             "trend": "up",
             "metric": "Sense of security",
@@ -353,6 +356,7 @@
             "narrow_overlay": false,
             "side": "right",
             "video": "shopify://files/videos/science-bedtime-breath.mp4",
+            "mobile_focus_x": 50,
             "loop": false,
             "trend": "wave",
             "metric": "Winding down",
@@ -368,6 +372,7 @@
             "narrow_overlay": true,
             "side": "left",
             "video": "shopify://files/videos/moya-app-pop.mp4",
+            "mobile_focus_x": 50,
             "loop": false,
             "trend": "none",
             "metric": "",
@@ -536,31 +541,41 @@
         "award_1": {
           "type": "award",
           "settings": {
-            "alt": "Red Dot"
+            "logo": "shopify://shop_images/Frame_2090050963_2.svg",
+            "alt": "Red Dot",
+            "mobile_scale": 125
           }
         },
         "award_2": {
           "type": "award",
           "settings": {
-            "alt": "DIA"
+            "logo": "shopify://shop_images/Frame_2090050964.svg",
+            "alt": "DIA",
+            "mobile_scale": 145
           }
         },
         "award_3": {
           "type": "award",
           "settings": {
-            "alt": "BEYOND Expo"
+            "logo": "shopify://shop_images/Frame_2090050965.svg",
+            "alt": "BEYOND Expo",
+            "mobile_scale": 135
           }
         },
         "award_4": {
           "type": "award",
           "settings": {
-            "alt": "Milano Design Week"
+            "logo": "shopify://shop_images/Frame_2090050966.svg",
+            "alt": "Milano Design Week",
+            "mobile_scale": 205
           }
         },
         "award_5": {
           "type": "award",
           "settings": {
-            "alt": "Tom’s Guide"
+            "logo": "shopify://shop_images/Frame_2090050967.svg",
+            "alt": "Tom’s Guide",
+            "mobile_scale": 185
           }
         }
       },
@@ -581,8 +596,8 @@
         "mobile_card_height": 110,
         "padding_top": 100,
         "padding_bottom": 54,
-        "mobile_top": 72,
-        "mobile_bottom": 44
+        "mobile_top": 20,
+        "mobile_bottom": 16
       }
     },
     "moya_feature_bar_gmr8aA": {

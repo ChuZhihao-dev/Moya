@@ -1,0 +1,273 @@
+{{ 'moya-product-how.css' | asset_url | stylesheet_tag }}
+<script type="module" src="{{ 'moya-product-how.js' | asset_url }}"></script>
+
+<moya-product-how
+  class="moya-pdp-how"
+  data-motion="{{ section.settings.enable_motion }}"
+  data-duration="{{ section.settings.motion_duration }}"
+  style="
+    --moya-how-bg: {{ section.settings.background }};
+    --moya-how-surface: {{ section.settings.surface_color }};
+    --moya-how-ink: {{ section.settings.text_color }};
+    --moya-how-muted: {{ section.settings.muted_color }};
+    --moya-how-pad: {{ section.settings.padding_block }}px;
+    --moya-how-duration: {{ section.settings.motion_duration }}ms;
+  "
+>
+  <div class="moya-pdp-how__header">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="moya-pdp-how__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+  </div>
+
+  <div class="moya-pdp-how__viewport" data-how-viewport>
+    <div class="moya-pdp-how__track" data-how-track>
+      {%- for block in section.blocks -%}
+        {%- assign alt_text = block.settings.alt | default: block.settings.title | default: section.settings.heading -%}
+        <article
+          class="moya-pdp-how__card{% if forloop.first %} is-current{% endif %}"
+          data-how-card="{{ forloop.index0 }}"
+          {{ block.shopify_attributes }}
+        >
+          <div class="moya-pdp-how__media">
+            {%- if block.settings.video != blank -%}
+              {%- assign poster = block.settings.image | default: block.settings.video.preview_image -%}
+              <video
+                muted
+                playsinline
+                loop
+                preload="none"
+                {% if poster != blank %}poster="{{ poster | image_url: width: 1400 }}"{% endif %}
+                aria-label="{{ alt_text | escape }}"
+              >
+                {%- render 'moya-video-sources', video: block.settings.video -%}
+              </video>
+            {%- elsif block.settings.image != blank -%}
+              {{
+                block.settings.image
+                | image_url: width: 1600
+                | image_tag:
+                  widths: '480, 760, 1080, 1400, 1600',
+                  sizes: '(max-width: 749px) calc(100vw - 40px), 320px',
+                  loading: 'lazy',
+                  alt: alt_text
+              }}
+            {%- elsif block.settings.fallback_image != blank and block.settings.fallback_image != 'none' -%}
+              {%- assign feature_asset = 'moya-product-how-' | append: block.settings.fallback_image | append: '.jpg' -%}
+              <img src="{{ feature_asset | asset_url }}" width="1080" height="{% if block.settings.fallback_image == 'embrace' %}760{% else %}810{% endif %}" loading="lazy" alt="{{ alt_text | escape }}">
+            {%- else -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'moya-pdp-how__placeholder' }}
+            {%- endif -%}
+          </div>
+
+          <div class="moya-pdp-how__copy">
+            {%- if block.settings.title != blank -%}
+              <h3 class="moya-pdp-how__title">{{ block.settings.title | escape }}</h3>
+            {%- endif -%}
+            {%- if block.settings.desktop_description != blank or block.settings.description != blank -%}
+              <p class="moya-pdp-how__desc">
+                {%- if block.settings.desktop_description != blank and block.settings.description != blank -%}
+                  <span class="moya-pdp-how__desktop-text">{{ block.settings.desktop_description | escape }}</span>
+                  <span class="moya-pdp-how__mobile-text">{{ block.settings.description | escape }}</span>
+                {%- else -%}
+                  {{ block.settings.description | default: block.settings.desktop_description | escape }}
+                {%- endif -%}
+              </p>
+            {%- endif -%}
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  {%- if section.blocks.size > 1 -%}
+    <div class="moya-pdp-how__footer">
+      <div class="moya-pdp-how__dots">
+        {% for block in section.blocks %}
+          <button type="button" data-how-dot="{{ forloop.index0 }}"
+            aria-label="{{ forloop.index }} / {{ forloop.length }} · {{ block.settings.title | escape }}"
+            aria-current="{{ forloop.first }}"></button>
+        {% endfor %}
+      </div>
+      <div class="moya-pdp-how__controls">
+        <button
+          type="button"
+          class="moya-pdp-how__nav"
+          data-how-step="-1"
+          aria-label="Previous feature"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="moya-pdp-how__nav"
+          data-how-step="1"
+          aria-label="Next feature"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  {%- endif -%}
+</moya-product-how>
+
+{% schema %}
+{
+  "name": "Moya Product How It Works",
+  "tag": "section",
+  "class": "shopify-section--moya-product-how",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "How it works"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "surface_color",
+      "label": "Card surface",
+      "default": "#f3f3f2"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Primary text",
+      "default": "#141414"
+    },
+    {
+      "type": "color",
+      "id": "muted_color",
+      "label": "Muted text",
+      "default": "#6e6e6e"
+    },
+    {
+      "type": "range",
+      "id": "padding_block",
+      "label": "Vertical spacing",
+      "min": 40,
+      "max": 144,
+      "step": 8,
+      "unit": "px",
+      "default": 88
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_motion",
+      "label": "Enable transitions",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "motion_duration",
+      "label": "Transition duration",
+      "min": 200,
+      "max": 680,
+      "step": 40,
+      "unit": "ms",
+      "default": 440
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Materials"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "A removable cover in soft, textured plush. A slow-recovery core for gentle support."
+        },
+        {
+          "type": "textarea",
+          "id": "desktop_description",
+          "label": "Desktop description (optional)"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image (or video poster)"
+        },
+        {
+          "type": "select",
+          "id": "fallback_image",
+          "label": "Default artwork",
+          "info": "Used when no image or video is selected.",
+          "options": [
+            { "value": "none", "label": "Placeholder" },
+            { "value": "materials", "label": "Materials" },
+            { "value": "embrace", "label": "Air-powered embrace" },
+            { "value": "friend", "label": "Friend" }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video (optional)"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Alt text (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Moya Product How It Works",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Materials",
+            "description": "A removable cover in soft, textured plush. A slow-recovery core for gentle support."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Air-powered embrace",
+            "description": "Air chambers we designed in-house let Moya’s soft arms gently wrap around you."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "An embrace that adjusts",
+            "description": "When Moya senses you’re lying on your side, it automatically releases some air from its arms for a gentler hold."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Friend",
+            "description": "An AI friend that listens closely, asks follow-up questions, and offers practical self-care suggestions. As Moya builds on what you’ve shared, your connection can deepen."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

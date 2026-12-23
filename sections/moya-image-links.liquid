@@ -33,7 +33,7 @@
             <div class="moya-image-links__item">
           {% endif %}
             {% if item.image != blank %}
-              {{ item.image | image_url: width: 600 | image_tag: widths: '120, 240, 360, 480, 600', sizes: '(max-width: 650px) 44vw, 240px', loading: 'lazy', alt: alt }}
+              {{ item.image | image_url: width: 600 | image_tag: widths: '120, 240, 360, 480, 600', sizes: '(max-width: 749px) 44vw, 240px', loading: 'lazy', alt: alt }}
             {% endif %}
             {% if item.title != blank %}<span>{{ item.title | escape }}</span>{% endif %}
           {% if item.link != blank %}</a>{% else %}</div>{% endif %}
@@ -79,13 +79,34 @@
     text-decoration: underline;
     text-underline-offset: .2em;
   }
-  @media (max-width: 650px) {
-    .moya-image-links { font-size: 15px; }
+  @media (min-width: 750px) and (max-width: 1024px) {
+    .moya-image-links {
+      padding: var(--links-top) 32px var(--links-bottom);
+      font-size: 14px;
+    }
+    .moya-image-links > ul {
+      gap: 24px 16px;
+    }
+    .moya-image-links__item {
+      gap: 12px;
+    }
+    .moya-image-links__item img {
+      height: calc(var(--links-height) * 0.85);
+    }
+  }
+  @media (max-width: 749px) {
+    .moya-image-links {
+      padding: var(--links-top) 24px calc(var(--links-bottom) + 12px);
+      font-size: 14px;
+    }
     .moya-image-links > ul {
       grid-template-columns: repeat(var(--links-mobile-columns), minmax(0, 1fr));
-      column-gap: 12px;
+      gap: 24px 16px;
     }
-    .moya-image-links__item { gap: 10px; }
+    .moya-image-links__item {
+      gap: 8px;
+      padding: 4px;
+    }
     .moya-image-links__item img { height: var(--links-mobile-height); }
   }
 {% endstylesheet %}

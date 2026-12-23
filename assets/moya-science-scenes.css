@@ -10,6 +10,10 @@ moya-science-scenes {
   scroll-margin-top: var(--scene-top);
 }
 
+.moya-scenes__dots {
+  display: none;
+}
+
 .moya-scenes__anchor {
   display: block;
   height: 0;
@@ -88,7 +92,7 @@ moya-science-scenes.is-stacked {
 }
 .moya-scenes__copy h2 {
   margin: 0;
-  font: 650 clamp(32px, 3.25vw, 46px)/1.08 var(--heading-font-family);
+  font: 650 46px/1.08 var(--heading-font-family);
   letter-spacing: -.035em;
   color: inherit;
   text-wrap: balance;
@@ -96,7 +100,7 @@ moya-science-scenes.is-stacked {
 }
 .moya-scenes__copy p {
   margin: 0;
-  font: 400 clamp(17px, 1.35vw, 21px)/1.45 var(--text-font-family);
+  font: 400 20px/1.45 var(--text-font-family);
   text-wrap: pretty;
 }
 .moya-scenes__copy h2 + p { margin-top: 16px; }
@@ -104,6 +108,7 @@ moya-science-scenes.is-stacked {
   width: min(100%, 310px);
   margin: 24px 0 0;
   padding: 16px 18px 12px;
+  overflow: hidden;
   background: rgb(255 255 255 / .065);
   border: 1px solid rgb(255 255 255 / .2);
   border-radius: 16px;
@@ -121,42 +126,94 @@ moya-science-scenes.is-stacked {
 .moya-scenes__chart span { opacity: .84; font-size: 13px; }
 .moya-scenes__chart svg { display: block; width: 100%; margin-top: 10px; }
 
-@media (min-width: 750px) {
+@media (min-width: 1025px) {
   .moya-scenes__panel--narrow::before {
     background: linear-gradient(var(--scene-direction), #170f0ad9 0%, #170f0a87 19%, #170f0a00 34%);
   }
 }
-@media (max-width: 749px) {
+
+@media (max-width: 1024px) {
   .moya-scenes__panel {
     align-items: flex-end;
-    justify-content: flex-start;
-    padding: 72px 6vw 80px;
+    justify-content: center;
+    padding: 20px 20px max(min(66px, 8svh), env(safe-area-inset-bottom));
   }
-  .moya-scenes__media[data-landscape] {
-    height: 81%;
-    mask-image: linear-gradient(black 62%, transparent);
+  .moya-scenes__media :is(img, video) {
+    object-position: var(--scene-mobile-focus) !important;
   }
-  .moya-scenes__media :is(video, img) { object-position: var(--scene-mobile-focus) !important; }
   .moya-scenes__panel::before {
-    opacity: calc(var(--scene-shade) * .9);
-    background: linear-gradient(to top, #100d0b 0%, rgb(16 13 11 / .85) 34%, transparent 82%);
+    background: linear-gradient(transparent 50%, rgb(0 0 0 / .8));
   }
   .moya-scenes__copy { width: min(100%, 420px); }
-  .moya-scenes__copy h2 { font-size: clamp(28px, 7.6vw, 34px); }
-  .moya-scenes__copy h2 + p { margin-top: 12px; }
-  .moya-scenes__copy p { font-size: 16px; }
-  .moya-scenes__chart { margin-top: 18px; padding: 12px 16px; }
-  .moya-scenes__chart svg { margin-top: 6px; }
+  .moya-scenes__text { text-align: center; }
+  .moya-scenes__copy h2 { font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -.502px; }
+  .moya-scenes__copy h2 + p { margin-top: 10px; }
+  .moya-scenes__copy p { font-size: 16px; line-height: 24px; text-wrap: balance; }
+  .moya-scenes__chart {
+    width: 100%;
+    margin: 26px 0 0;
+    padding: 10px 13px;
+    background: rgb(25 23 21 / .43);
+    backdrop-filter: blur(6px);
+    border-color: rgb(255 255 255 / .24);
+    border-radius: 12px;
+  }
+  .moya-scenes__chart figcaption { font-size: 14px; line-height: 16px; }
+  .moya-scenes__chart strong { font-weight: 700; }
+  .moya-scenes__chart span { font-size: 12px; opacity: .8; }
+  .moya-scenes__chart svg { height: min(105px, 14svh); margin-top: 7px; }
+  .is-stacked .moya-scenes__dots {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    z-index: 2;
+  }
+  .moya-scenes__dots button {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 8px;
+    padding: 0;
+    color: white;
+  }
+  .moya-scenes__dots button::before {
+    content: "";
+    width: 4px;
+    height: 4px;
+    background: currentColor;
+    opacity: .7;
+    border-radius: 2px;
+  }
+  .moya-scenes__dots button[aria-current="true"] { height: 16px; }
+  .moya-scenes__dots button[aria-current="true"]::before { height: 12px; opacity: 1; }
+}
+
+@media (min-width: 750px) and (max-width: 1024px) {
+  .moya-scenes__copy { width: min(100%, 480px); }
+  .moya-scenes__copy h2 { font-size: 32px; line-height: 38px; }
+  .moya-scenes__copy p { font-size: 18px; line-height: 26px; }
+  .moya-scenes__chart { max-width: 380px; margin-inline: auto; }
+  .is-stacked .moya-scenes__dots { right: 10px; }
+}
+
+@media (max-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .moya-scenes__dots button,
+  .moya-scenes__dots button::before {
+    transition: height .32s cubic-bezier(.4, 0, .2, 1), opacity .24s ease;
+  }
 }
 
 /* The panel already travels a full screen. Keep the copy's own movement small. */
 @media (prefers-reduced-motion: no-preference) {
   .is-stacked .moya-scenes__panel:not(.is-reading)::before,
   .is-stacked .moya-scenes__panel:not(.is-reading) .moya-scenes__copy { opacity: 0; }
-  .is-stacked .is-reading .moya-scenes__copy > h2 {
+  .is-stacked .is-reading .moya-scenes__copy h2 {
     animation: moya-scene-enter .58s cubic-bezier(.22,.68,.28,1) backwards;
   }
-  .is-stacked .is-reading .moya-scenes__copy > p {
+  .is-stacked .is-reading .moya-scenes__copy p {
     --scene-rise: 8px;
     animation: moya-scene-enter .56s cubic-bezier(.22,.68,.28,1) .09s backwards;
   }

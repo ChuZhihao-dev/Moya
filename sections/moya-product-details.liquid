@@ -1,582 +1,1093 @@
 {{ 'moya-product-details.css' | asset_url | stylesheet_tag }}
-<script type="module" src='{{ 'moya-product-details.js' | asset_url }}'></script>
+<script type="module" src="{{ 'moya-product-details.js' | asset_url }}"></script>
+
 {%- liquid
   assign variant = product.selected_or_first_available_variant
   assign product_form_id = 'product-form-' | append: product.id | append: '-' | append: section.id
-  assign picker = section.blocks | where: 'type', 'variant_picker' | first
+  assign plan_blocks = section.blocks | where: 'type', 'ai_plan'
+  # A bundled product can share this template, but must never include itself.
+  for plan in plan_blocks
+    if plan.settings.bundle_product.id == product.id or plan.settings.gift_product.id == product.id
+      assign plan_blocks = nil
+      break
+    endif
+  endfor
+  assign batch_blocks = section.blocks | where: 'type', 'first_batch'
+  assign addendum_blocks = section.blocks | where: 'type', 'addendum_topic'
+  assign has_addendum = false
+  if section.settings.addendum_label != blank
+    if addendum_blocks.size > 0 or section.settings.addendum_content != blank
+      assign has_addendum = true
+    endif
+  endif
+
+  assign has_plan_media = false
+  assign initial_plan_index = 0
+  for block in plan_blocks
+    if block.settings.is_default
+      assign initial_plan_index = forloop.index0
+      break
+    endif
+  endfor
+  assign initial_plan = plan_blocks[initial_plan_index]
+  assign initial_plan_value = initial_plan.settings.title
+  assign init_bundle = initial_plan.settings.bundle_product
+  assign init_b_var = init_bundle.selected_or_first_available_variant | default: init_bundle.variants.first
+  assign initial_bundle_id = init_b_var.id
+  assign bundle_price = init_b_var.price | default: 0
+  assign initial_price = variant.price | plus: bundle_price
+  assign device_compare = variant.compare_at_price | default: variant.price | at_least: variant.price
+  assign bundle_compare = init_b_var.compare_at_price | default: bundle_price | at_least: bundle_price
+  assign initial_compare = device_compare | plus: bundle_compare
+  assign initial_qty = variant.quantity_rule.min | default: 1
+  assign initial_price_html = initial_price | times: initial_qty | money
+  assign initial_compare_html = ''
+  if initial_compare > initial_price
+    assign initial_compare_html = initial_compare | times: initial_qty | money
+  endif
 -%}
+
+{%- capture gift_warning -%}{%- render 'moya-gift-warning', cart: cart -%}{%- endcapture -%}
 <moya-product-details
-  class='moya-pdp'
-  style='--moya-pdp-ink: {{ section.settings.text_color }}; --moya-pdp-mint: {{ section.settings.accent_color }}; --moya-pdp-bg: {{ section.settings.background }};'
+  class="moya-pdp"
+  {% if gift_warning != blank %}data-extra-gifts{% endif %}
+  data-offer-section="{{ section.id }}"
+  data-device-price="{{ variant.price }}"
+  data-device-compare="{{ device_compare }}"
+  data-device-available="{{ variant.available }}"
+  data-motion="{{ section.settings.enable_motion }}"
+  data-duration="{{ section.settings.motion_duration }}"
+  style="
+    --moya-pdp-bg: {{ section.settings.background }};
+    --moya-pdp-surface: {{ section.settings.surface_color }};
+    --moya-pdp-ink: {{ section.settings.text_color }};
+    --moya-pdp-muted: {{ section.settings.muted_color }};
+    --moya-pdp-accent: {{ section.settings.accent_color }};
+    --moya-pdp-accent-soft: {{ section.settings.accent_soft_color }};
+    --moya-pdp-duration: {{ section.settings.motion_duration }}ms;
+  "
 >
-  <nav class='moya-pdp__breadcrumb' aria-label='Breadcrumb'>
-    <a href='{{ routes.root_url }}'>Home</a><span aria-hidden='true'>/</span
-    ><span>{{ product.title | escape }}</span>
-  </nav>
-  <div class='moya-pdp__layout'>
-    {%- if section.settings.media_layout == 'slider' -%}
-      {%- render 'moya-product-slider', product: product, section: section -%}
-    {%- else -%}
-      {%- render 'moya-product-mosaic', product: product, section: section -%}
-    {%- endif -%}
-    <div class='moya-pdp__info'>
-      {%- if section.settings.eyebrow != blank -%}
-        <p class='moya-pdp__eyebrow'>{{ section.settings.eyebrow | escape }}</p>
-      {%- endif -%}
-      <h1 class='moya-pdp__title'>{{ product.title | escape }}</h1>
-      {%- if section.settings.subtitle != blank -%}
-        <p class='moya-pdp__subtitle'>{{ section.settings.subtitle | escape }}</p>
-      {%- endif -%}
-      {%- if product.metafields.reviews.rating.value != blank -%}
-        <div class='moya-pdp__rating'>
-          {%- render 'product-rating', product: product, show_empty: false -%}
-          <span>{{ product.metafields.reviews.rating_count.value }} Reviews</span>
+  <div class="moya-pdp__container">
+    <div class="moya-pdp__layout">
+      {%- comment -%} Left Column: Product Media + Bundled Product Media {%- endcomment -%}
+      <div class="moya-pdp__media-col" aria-label="Explore {{ product.title | escape }}">
+        <div class="moya-pdp__gallery" data-pdp-gallery data-mode="product">
+          <div class="moya-pdp__stage" data-pdp-stage>
+            <button
+              type="button"
+              class="moya-pdp__zoom-hit"
+              data-pdp-enlarge
+              aria-label="Enlarge current view"
+            ></button>
+
+            <button
+              type="button"
+              class="moya-pdp__nav moya-pdp__nav--prev"
+              data-pdp-step="-1"
+              aria-label="Previous view"
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              class="moya-pdp__nav moya-pdp__nav--next"
+              data-pdp-step="1"
+              aria-label="Next view"
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+            {%- comment -%} Main Product Media Track {%- endcomment -%}
+            <div class="moya-pdp__slides" data-pdp-slides="product">
+              {%- if product.media.size > 0 -%}
+                {%- for media in product.media -%}
+                  {%- assign slide_alt = media.alt | default: product.title -%}
+                  <div
+                    class="moya-pdp__slide{% if forloop.first %} is-active{% endif %}"
+                    data-pdp-slide
+                    data-slide-index="{{ forloop.index0 }}"
+                    data-media-id="{{ media.id }}"
+                    data-caption-title=""
+                    data-caption=""
+                  >
+                    {%- if media.media_type == 'video' -%}
+                      <video
+                        class="moya-pdp__media"
+                        muted
+                        playsinline
+                        loop
+                        preload="none"
+                        {% if media.preview_image != blank %}poster="{{ media.preview_image | image_url: width: 1400 }}"{% endif %}
+                        aria-label="{{ slide_alt | escape }}"
+                      >
+                        {%- render 'moya-video-sources', video: media -%}
+                      </video>
+                    {%- elsif media.media_type == 'image' -%}
+                      {%- if forloop.first -%}
+                        {{
+                          media
+                          | image_url: width: 1600
+                          | image_tag:
+                            class: 'moya-pdp__media',
+                            widths: '480, 760, 1080, 1400, 1600',
+                            sizes: '(max-width: 1024px) 100vw, 62vw',
+                            loading: 'eager',
+                            fetchpriority: 'high',
+                            alt: slide_alt
+                        }}
+                      {%- else -%}
+                        {{
+                          media
+                          | image_url: width: 1600
+                          | image_tag:
+                            class: 'moya-pdp__media',
+                            widths: '480, 760, 1080, 1400, 1600',
+                            sizes: '(max-width: 1024px) 100vw, 62vw',
+                            loading: 'lazy',
+                            alt: slide_alt
+                        }}
+                      {%- endif -%}
+                    {%- else -%}
+                      {{
+                        media.preview_image
+                        | image_url: width: 1600
+                        | image_tag:
+                          class: 'moya-pdp__media',
+                          widths: '480, 760, 1080, 1400, 1600',
+                          sizes: '(max-width: 1024px) 100vw, 62vw',
+                          loading: 'lazy',
+                          alt: slide_alt
+                      }}
+                    {%- endif -%}
+                  </div>
+                {%- endfor -%}
+              {%- else -%}
+                <div class="moya-pdp__slide is-active" data-pdp-slide data-slide-index="0" data-caption-title="" data-caption="">
+                  {{ 'product-1' | placeholder_svg_tag: 'moya-pdp__media moya-pdp__placeholder' }}
+                </div>
+              {%- endif -%}
+            </div>
+
+            {%- comment -%} Plan Media Tracks (bundled product.media OR product file-list metafield) {%- endcomment -%}
+            {%- for block in plan_blocks -%}
+              {%- liquid
+                assign bundle_prod = block.settings.bundle_product
+                assign plan_media_list = nil
+                assign plan_fallback_title = block.settings.title | default: product.title
+                assign plan_mf = block.settings.media_metafield | strip
+                assign plan_title_down = block.settings.title | downcase
+                if plan_mf == blank and bundle_prod == blank and plan_title_down contains 'lite'
+                  assign plan_mf = 'custom.lite_media'
+                endif
+                if bundle_prod != blank and bundle_prod.media.size > 0
+                  assign plan_media_list = bundle_prod.media
+                  assign plan_fallback_title = bundle_prod.title
+                elsif plan_mf != blank
+                  assign mf_parts = plan_mf | split: '.'
+                  if mf_parts.size == 2
+                    assign mf_ns = mf_parts[0]
+                    assign mf_key = mf_parts[1]
+                    assign mf_files = product.metafields[mf_ns][mf_key].value
+                    if mf_files != blank
+                      assign mf_has_items = false
+                      for mf_item in mf_files
+                        assign mf_has_items = true
+                        break
+                      endfor
+                      if mf_has_items
+                        assign plan_media_list = mf_files
+                      endif
+                    endif
+                  endif
+                endif
+              -%}
+              {%- if plan_media_list != blank -%}
+                {%- assign has_plan_media = true -%}
+                <div class="moya-pdp__slides" data-pdp-slides="plan-{{ block.id }}" hidden>
+                  {%- for media in plan_media_list -%}
+                    {%- liquid
+                      assign raw_caption = media.alt | default: media.image.alt | strip
+                      assign cap_title = ''
+                      assign cap_body = ''
+                      if raw_caption != blank and raw_caption != plan_fallback_title and raw_caption != product.title
+                        assign cap_parts = raw_caption | split: '|'
+                        if cap_parts.size > 1
+                          assign cap_title = cap_parts[0] | strip
+                          assign cap_body = raw_caption | remove_first: cap_parts[0] | remove_first: '|' | strip
+                        else
+                          assign cap_body = raw_caption
+                        endif
+                      endif
+                      assign slide_alt = raw_caption | default: plan_fallback_title
+                      assign is_video_media = false
+                      if media.media_type == 'video' or media.sources != blank
+                        assign is_video_media = true
+                      endif
+                      assign img_obj = media.image | default: media.preview_image
+                    -%}
+                    <div
+                      class="moya-pdp__slide{% if forloop.first %} is-active{% endif %}"
+                      data-pdp-slide
+                      data-slide-index="{{ forloop.index0 }}"
+                      data-caption-title="{{ cap_title | escape }}"
+                      data-caption="{{ cap_body | escape }}"
+                    >
+                      {%- if is_video_media -%}
+                        <video
+                          class="moya-pdp__media"
+                          muted
+                          playsinline
+                          loop
+                          preload="none"
+                          {% if media.preview_image != blank %}poster="{{ media.preview_image | image_url: width: 1400 }}"{% endif %}
+                          aria-label="{{ slide_alt | escape }}"
+                        >
+                          {%- render 'moya-video-sources', video: media -%}
+                        </video>
+                      {%- elsif img_obj != blank -%}
+                        {{
+                          img_obj
+                          | image_url: width: 1600
+                          | image_tag:
+                            class: 'moya-pdp__media',
+                            widths: '480, 760, 1080, 1400, 1600',
+                            sizes: '(max-width: 1024px) 100vw, 62vw',
+                            loading: 'lazy',
+                            alt: slide_alt
+                        }}
+                      {%- elsif media.media_type == 'image' -%}
+                        {{
+                          media
+                          | image_url: width: 1600
+                          | image_tag:
+                            class: 'moya-pdp__media',
+                            widths: '480, 760, 1080, 1400, 1600',
+                            sizes: '(max-width: 1024px) 100vw, 62vw',
+                            loading: 'lazy',
+                            alt: slide_alt
+                        }}
+                      {%- endif -%}
+                    </div>
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+
+            <div class="moya-pdp__caption" data-pdp-caption hidden>
+              <strong class="moya-pdp__caption-title" data-pdp-caption-title hidden></strong>
+              <span class="moya-pdp__caption-body" data-pdp-caption-body></span>
+            </div>
+          </div>
+
+          {%- comment -%} Desktop/Tablet Thumbnails: Main Product {%- endcomment -%}
+          <div class="moya-pdp__thumbs" data-pdp-thumbs="product" role="tablist" aria-label="Product views">
+            {%- if product.media.size > 1 -%}
+              {%- for media in product.media -%}
+                <button
+                  type="button"
+                  class="moya-pdp__thumb{% if forloop.first %} is-active{% endif %}"
+                  data-pdp-thumb="{{ forloop.index0 }}"
+                  role="tab"
+                  aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                  aria-label="View {{ forloop.index }}"
+                >
+                  {%- if media.preview_image != blank -%}
+                    {{
+                      media.preview_image
+                      | image_url: width: 200
+                      | image_tag: loading: 'lazy', widths: '100, 200', sizes: '84px', alt: ''
+                    }}
+                  {%- else -%}
+                    <span class="moya-pdp__thumb-fallback">{{ forloop.index }}</span>
+                  {%- endif -%}
+                </button>
+              {%- endfor -%}
+            {%- endif -%}
+          </div>
+
+          {%- comment -%} Desktop/Tablet Thumbnails: Plan Media Tracks {%- endcomment -%}
+          {%- for block in plan_blocks -%}
+            {%- liquid
+              assign bundle_prod = block.settings.bundle_product
+              assign plan_media_list = nil
+              assign plan_thumb_label = block.settings.title | default: product.title
+              assign plan_media_count = 0
+              assign plan_mf = block.settings.media_metafield | strip
+              assign plan_title_down = block.settings.title | downcase
+              if plan_mf == blank and bundle_prod == blank and plan_title_down contains 'lite'
+                assign plan_mf = 'custom.lite_media'
+              endif
+              if bundle_prod != blank and bundle_prod.media.size > 0
+                assign plan_media_list = bundle_prod.media
+                assign plan_media_count = bundle_prod.media.size
+                assign plan_thumb_label = bundle_prod.title
+              elsif plan_mf != blank
+                assign mf_parts = plan_mf | split: '.'
+                if mf_parts.size == 2
+                  assign mf_ns = mf_parts[0]
+                  assign mf_key = mf_parts[1]
+                  assign mf_files = product.metafields[mf_ns][mf_key].value
+                  if mf_files != blank
+                    for mf_item in mf_files
+                      assign plan_media_count = plan_media_count | plus: 1
+                    endfor
+                    if plan_media_count > 0
+                      assign plan_media_list = mf_files
+                    endif
+                  endif
+                endif
+              endif
+            -%}
+            {%- if plan_media_list != blank and plan_media_count > 1 -%}
+              <div
+                class="moya-pdp__thumbs"
+                data-pdp-thumbs="plan-{{ block.id }}"
+                role="tablist"
+                aria-label="{{ plan_thumb_label | escape }} views"
+                hidden
+              >
+                {%- for media in plan_media_list -%}
+                  {%- assign thumb_img = media.preview_image | default: media.image | default: media -%}
+                  <button
+                    type="button"
+                    class="moya-pdp__thumb{% if forloop.first %} is-active{% endif %}"
+                    data-pdp-thumb="{{ forloop.index0 }}"
+                    role="tab"
+                    aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                    aria-label="View {{ forloop.index }}"
+                  >
+                    {%- if thumb_img != blank -%}
+                      {{
+                        thumb_img
+                        | image_url: width: 200
+                        | image_tag: loading: 'lazy', widths: '100, 200', sizes: '84px', alt: ''
+                      }}
+                    {%- else -%}
+                      <span class="moya-pdp__thumb-fallback">{{ forloop.index }}</span>
+                    {%- endif -%}
+                  </button>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+
+          {%- comment -%} Mobile Pagination Dots (synced dynamically to active track) {%- endcomment -%}
+          <div class="moya-pdp__dots" data-pdp-dots role="group" aria-label="Gallery slides"></div>
         </div>
-      {%- endif -%}
-      <product-rerender
-        id='moya-pdp-{{ section.id }}'
-        observe-form='{{ product_form_id }}'
-        allow-partial-rerender
-      >
-        <div class='moya-pdp__price' data-block-type='price' data-block-id='price'>
-          {%- render 'price-list', variant: variant, size: 'lg' -%}
-          {%- if variant.compare_at_price > variant.price -%}
-            <span class='moya-pdp__saving'
-              >Save
-              {{ variant.compare_at_price | minus: variant.price | money_without_trailing_zeros -}}
-            </span>
+      </div>
+
+      {%- comment -%} Right Column: Purchase Configurator {%- endcomment -%}
+      <div class="moya-pdp__info-col">
+        <div class="moya-pdp__header">
+          <div class="moya-pdp__title-row">
+            <h1 class="moya-pdp__title">{{ product.title | escape }}</h1>
+            {%- if has_plan_media -%}
+              <button
+                type="button"
+                class="moya-pdp__back-photos moya-pdp__back-photos--mobile"
+                data-exit-pro-gallery
+                hidden
+              >
+                <span aria-hidden="true">&larr;</span>
+                <span>{{ section.settings.back_to_photos_label | default: 'Back to photos' | escape }}</span>
+              </button>
+            {%- endif -%}
+          </div>
+          {%- if product.description != blank -%}
+            <div class="moya-pdp__subtitle prose">{{ product.description }}</div>
+          {%- elsif section.settings.subtitle != blank -%}
+            <p class="moya-pdp__subtitle">{{ section.settings.subtitle | escape }}</p>
           {%- endif -%}
         </div>
-        {%- if section.settings.coupon_code != blank -%}
-          <div class='moya-pdp__coupon'>
-            {%- if section.settings.coupon_background_image != blank -%}
-              <div class='moya-pdp__coupon-background' aria-hidden='true'>
-                {{
-                  section.settings.coupon_background_image
-                  | image_url: width: 1200
-                  | image_tag:
-                    loading: 'lazy',
-                    widths: '400,800,1200',
-                    sizes: '(max-width: 749px) calc(100vw - 40px), 420px',
-                    alt: ''
-                }}
+
+        {%- form 'product',
+          product,
+          is: 'product-form',
+          id: product_form_id,
+          class: 'moya-pdp__form'
+        -%}
+          <input type="hidden" name="id" value="{{ variant.id }}" data-pdp-variant-id>
+          <input type="hidden" value="{{ initial_bundle_id }}" data-pdp-bundle-id>
+
+          {%- if plan_blocks.size > 0 -%}
+            <input
+              type="hidden"
+              name="properties[AI Plan]"
+              value="{{ initial_plan_value | escape }}"
+              data-pdp-plan-property
+            >
+          {%- endif -%}
+
+          {%- comment -%} 1. AI Plan / Bundle Selector Cards {%- endcomment -%}
+          {%- if plan_blocks.size > 0 -%}
+            <fieldset class="moya-pdp__plans">
+              <div class="moya-pdp__plans-head">
+                <legend class="moya-pdp__plans-legend">
+                  {{ section.settings.plan_heading | default: 'Choose Your AI Plan' | escape }}
+                </legend>
+                {%- if has_plan_media -%}
+                  <button
+                    type="button"
+                    class="moya-pdp__back-photos moya-pdp__back-photos--desktop"
+                    data-exit-pro-gallery
+                    hidden
+                  >
+                    <span aria-hidden="true">&larr;</span>
+                    <span>{{ section.settings.back_to_photos_label | default: 'Back to photos' | escape }}</span>
+                  </button>
+                {%- endif -%}
               </div>
-            {%- endif -%}
-            {%- if section.settings.coupon_end != blank -%}
-              <div
-                class='moya-pdp__countdown'
-                data-countdown='{{ section.settings.coupon_end | escape }}'
-                hidden
-                aria-label='Offer ends in'
+
+              <div class="moya-pdp__plan-list">
+                {%- for block in plan_blocks -%}
+                  {%- liquid
+                    assign is_selected = false
+                    if forloop.index0 == initial_plan_index
+                      assign is_selected = true
+                    endif
+
+                    assign bundle_prod = block.settings.bundle_product
+                    assign bundle_variant = nil
+                    assign bundle_variant_id = ''
+                    assign gallery_target = 'product'
+                    assign plan_total_price = variant.price
+                    assign plan_total_compare = device_compare
+
+                    assign plan_mf = block.settings.media_metafield | strip
+                    assign plan_title_down = block.settings.title | downcase
+                    if plan_mf == blank and bundle_prod == blank and plan_title_down contains 'lite'
+                      assign plan_mf = 'custom.lite_media'
+                    endif
+
+                    if bundle_prod != blank
+                      if bundle_prod.media.size > 0
+                        assign gallery_target = 'plan-' | append: block.id
+                      endif
+                      assign bundle_variant = bundle_prod.selected_or_first_available_variant | default: bundle_prod.variants.first
+                      if bundle_variant != blank
+                        assign bundle_variant_id = bundle_variant.id
+                        assign plan_total_price = variant.price | plus: bundle_variant.price
+                        assign bundle_compare = bundle_variant.compare_at_price | default: bundle_variant.price | at_least: bundle_variant.price
+                        assign plan_total_compare = device_compare | plus: bundle_compare
+                      endif
+                    elsif plan_mf != blank
+                      assign mf_parts = plan_mf | split: '.'
+                      if mf_parts.size == 2
+                        assign mf_ns = mf_parts[0]
+                        assign mf_key = mf_parts[1]
+                        assign mf_files = product.metafields[mf_ns][mf_key].value
+                        if mf_files != blank
+                          for mf_item in mf_files
+                            assign gallery_target = 'plan-' | append: block.id
+                            break
+                          endfor
+                        endif
+                      endif
+                    endif
+
+                    assign raw_price_label = block.settings.price_label | strip
+                    if raw_price_label == blank and bundle_variant != nil
+                      assign formatted_bundle_price = bundle_variant.price | money | strip_html
+                      assign raw_price_label = '+ ' | append: formatted_bundle_price
+                    endif
+                    assign price_parts = raw_price_label | split: '/'
+                  -%}
+                  <button
+                    type="button"
+                    class="moya-pdp__plan-card{% if is_selected %} is-selected{% endif %}"
+                    data-pdp-plan
+                    {% render 'moya-founding-offer', plan: block, product: product, cart: cart %}
+                    data-plan-value="{{ block.settings.title | escape }}"
+                    data-gallery-mode="{{ gallery_target }}"
+                    {% if bundle_prod != blank and bundle_variant.available != true %}
+                      data-unavailable="{{ bundle_prod.title | escape }} is currently unavailable."
+                    {% endif %}
+                    data-bundle-variant-id="{{ bundle_variant_id }}"
+                    data-total-price="{{ plan_total_price }}"
+                    data-total-compare="{{ plan_total_compare }}"
+                    aria-pressed="{% if is_selected %}true{% else %}false{% endif %}"
+                    {{ block.shopify_attributes }}
+                  >
+                    <span class="moya-pdp__plan-top">
+                      <span class="moya-pdp__plan-name-wrap">
+                        <span class="moya-pdp__plan-name">{{ block.settings.title | escape }}</span>
+                        {%- if block.settings.badge != blank -%}
+                          <span class="moya-pdp__plan-badge">{{ block.settings.badge | escape }}</span>
+                        {%- endif -%}
+                      </span>
+                      {%- if raw_price_label != blank -%}
+                        <span class="moya-pdp__plan-price" data-regular-price>
+                          {%- if price_parts.size > 1 -%}
+                            <strong>{% if bundle_variant != blank %}{{ bundle_variant.price | money }}{% else %}{{ price_parts[0] | strip | escape }}{% endif %}</strong>
+                            <span class="moya-pdp__plan-period">/ {{ price_parts[1] | strip | escape }}</span>
+                          {%- else -%}
+                            <strong>{{ raw_price_label | escape }}</strong>
+                          {%- endif -%}
+                        </span>
+                      {%- endif -%}
+                      <span class="moya-pdp__plan-price" data-gift-label hidden>Free for 12 months</span>
+                    </span>
+                    {%- if block.settings.description != blank -%}
+                      <span class="moya-pdp__plan-desc">{{ block.settings.description | escape | newline_to_br }}</span>
+                    {%- endif -%}
+                  </button>
+                {%- endfor -%}
+              </div>
+            </fieldset>
+          {%- endif -%}
+
+          {%- comment -%} 2. The First Batch Card {%- endcomment -%}
+          {%- for block in batch_blocks -%}
+            <aside class="moya-pdp__batch" data-gift-benefits hidden {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank or block.settings.edition != blank -%}
+                <div class="moya-pdp__batch-header">
+                  {%- if block.settings.heading != blank -%}
+                    <h2 class="moya-pdp__batch-title">{{ block.settings.heading | escape }}</h2>
+                  {%- endif -%}
+                  {%- if block.settings.edition != blank -%}
+                    <span class="moya-pdp__batch-edition">{{ block.settings.edition | escape }}</span>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+              <div class="moya-pdp__batch-body">
+                <div class="moya-pdp__batch-media">
+                  {%- assign batch_img = block.settings.image | default: product.featured_image -%}
+                  {%- assign batch_alt = block.settings.heading | default: product.title -%}
+                  {%- if batch_img != blank -%}
+                    {{
+                      batch_img
+                      | image_url: width: 480
+                      | image_tag:
+                        widths: '180, 320, 480',
+                        sizes: '150px',
+                        loading: 'lazy',
+                        alt: batch_alt
+                    }}
+                  {%- else -%}
+                    {{ 'product-1' | placeholder_svg_tag: 'moya-pdp__placeholder' }}
+                  {%- endif -%}
+                </div>
+                <ul class="moya-pdp__batch-list" role="list">
+                  {%- for position in (1..5) -%}
+                    {%- liquid
+                      assign perk_key = 'perk_' | append: position
+                      assign icon_key = perk_key | append: '_icon'
+                      assign benefit = block.settings[perk_key]
+                      assign benefit_icon = block.settings[icon_key]
+                      if benefit == blank
+                        continue
+                      endif
+                    -%}
+                    <li>
+                      {%- if benefit_icon != blank -%}
+                        {{ benefit_icon | image_url: width: 54 | image_tag: width: 18, height: 18, alt: '', loading: 'lazy' }}
+                      {%- else -%}
+                        {%- render 'moya-benefit-icon', position: position -%}
+                      {%- endif -%}
+                      <span>{{ benefit | escape }}</span>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            </aside>
+          {%- endfor -%}
+
+          <p class="moya-pdp__gift-summary" data-gift-summary aria-live="polite" hidden></p>
+          {%- comment -%} 3. Device Note + Quantity Stepper Row {%- endcomment -%}
+          <div class="moya-pdp__device-row">
+            <label class="moya-pdp__device-label" for="{{ product_form_id }}-quantity">
+              {{ section.settings.price_note | default: 'One-time purchase · Moya device' | escape }}
+            </label>
+            <div class="moya-pdp__qty" data-pdp-qty>
+              <button
+                type="button"
+                class="moya-pdp__qty-btn"
+                data-qty-step="-1"
+                aria-label="Decrease quantity"
+                disabled
               >
-                <span><b data-days>00</b><small>Days</small></span
-                ><i aria-hidden='true'>：</i><span><b data-hours>00</b><small>hours</small></span
-                ><i aria-hidden='true'>：</i
-                ><span><b data-minutes>00</b><small>Minutes</small></span
-                ><i aria-hidden='true'>：</i
-                ><span><b data-seconds>00</b><small>Seconds</small></span>
-              </div>
-            {%- endif -%}
-            <div class='moya-pdp__coupon-body'>
-              <div class='moya-pdp__coupon-offer'>
-                <strong>{{ section.settings.coupon_title | escape }}</strong
-                ><small>{{ section.settings.coupon_description | escape }}</small>
-              </div>
-              <img
-                class='moya-pdp__coupon-divider'
-                src='{{ 'moya-pdp-coupon-divider.svg' | asset_url }}'
-                alt=''
-                width='0.690476'
-                height='25.2024'
+                <span aria-hidden="true">&minus;</span>
+              </button>
+              <input
+                id="{{ product_form_id }}-quantity"
+                type="number"
+                class="moya-pdp__qty-input"
+                name="quantity"
+                min="{{ variant.quantity_rule.min | default: 1 }}"
+                step="{{ variant.quantity_rule.increment | default: 1 }}"
+                {% if variant.quantity_rule.max %}max="{{ variant.quantity_rule.max }}"{% endif %}
+                value="{{ variant.quantity_rule.min | default: 1 }}"
+                aria-label="{{ section.settings.quantity_label | default: 'Quantity' | escape }}"
+                data-qty-input
               >
-              <div class='moya-pdp__coupon-code'>
-                <small>Code</small><strong>{{ section.settings.coupon_code | escape }}</strong>
-              </div>
-              <button type='button' data-copy-code='{{ section.settings.coupon_code | escape }}'>
-                COPY CODE
+              <button
+                type="button"
+                class="moya-pdp__qty-btn"
+                data-qty-step="1"
+                aria-label="Increase quantity"
+              >
+                <span aria-hidden="true">+</span>
               </button>
             </div>
-            <p class='sr-only' data-copy-status role='status'></p>
           </div>
-        {%- endif -%}
-        {%- if picker != blank -%}
-          <div
-            class='moya-pdp__variants'
-            data-block-type='variant-picker'
-            data-block-id='{{ picker.id }}'
-            {{ picker.shopify_attributes }}
-          >
-            {%- render 'variant-picker',
-              product: product,
-              form_id: product_form_id,
-              block: picker,
-              update_url: true,
-              hide_sold_out_variants: false
-            -%}
-          </div>
-        {%- endif -%}
-        {%- assign accessories = section.settings.accessories -%}
-        {%- render 'moya-product-accessories',
-          accessories: accessories,
-          product: product,
-          section: section
-        -%}
-        <div class='moya-pdp__purchase'>
-          <quantity-selector class='quantity-selector moya-pdp__quantity'>
-            <button type='button' class='quantity-selector__button' aria-label='Decrease quantity'>
-              <img src='{{ 'moya-pdp-minus.svg' | asset_url }}' alt='' width='16' height='16'>
-            </button>
-            <input
-              id='{{ product_form_id }}-quantity'
-              type='number'
-              is='quantity-input'
-              class='quantity-selector__input'
-              name='quantity'
-              form='{{ product_form_id }}'
-              min='{{ variant.quantity_rule.min | default: 1 }}'
-              step='{{ variant.quantity_rule.increment | default: 1 }}'
-              {% if variant.quantity_rule.max %}
-                max='{{ variant.quantity_rule.max }}'
-              {% endif %}
-              value='{{ variant.quantity_rule.min | default: 1 }}'
-              aria-label='Quantity'
-            >
-            <button type='button' class='quantity-selector__button' aria-label='Increase quantity'>
-              <img src='{{ 'moya-pdp-plus.svg' | asset_url }}' alt='' width='16' height='16'>
-            </button>
-          </quantity-selector>
-          {%- form 'product',
-            product,
-            is: 'product-form',
-            id: product_form_id,
-            class: 'moya-pdp__form'
-          -%}
-            <input type='hidden' name='id' value='{{ variant.id }}'>
-            <div data-block-type='buy-buttons' data-block-id='purchase'>
-              <buy-buttons class='moya-pdp__buttons' form='{{ product_form_id }}'>
+
+          {%- comment -%} 4. Floating / Mobile-Sticky Purchase Dock {%- endcomment -%}
+          <div class="moya-pdp__dock">
+            <p class="moya-pdp__purchase-status" data-pdp-purchase-status role="status" hidden></p>
+            <div class="moya-pdp__dock-pricing" data-pdp-price-wrap>
+              <div class="moya-pdp__price-row" aria-live="polite" aria-atomic="true"
+                data-total-price="{{ initial_price }}" data-total-compare="{{ initial_compare }}"
+                data-money-sample="{{ 123456789 | money | strip_html | escape }}">
+                <span class="moya-pdp__price" data-pdp-price>{{ initial_price_html }}</span>
+                <del class="moya-pdp__compare-price" data-pdp-compare-price{% if initial_compare_html == blank %} hidden{% endif %}>
+                  {{- initial_compare_html -}}
+                </del>
+              </div>
+              {%- if has_addendum -%}
+                <button type="button" class="moya-pdp__addendum-link" data-pdp-open-addendum>
+                  {{ section.settings.addendum_label | escape }}
+                </button>
+              {%- elsif section.settings.offer_badge != blank -%}
+                <span class="moya-pdp__offer-badge">{{ section.settings.offer_badge | escape }}</span>
+              {%- elsif section.settings.shipping_note != blank -%}
+                <span class="moya-pdp__dock-note">{{ section.settings.shipping_note | escape }}</span>
+              {%- endif -%}
+            </div>
+
+            {%- if product.tags contains 'moya-founding-gift' -%}
+              <p class="text-sm">This complimentary Pro card is only available with a Moya device.</p>
+            {%- else -%}
+              <buy-buttons class="moya-pdp__actions" form="{{ product_form_id }}">
                 <button
-                  class='button moya-pdp__add'
-                  type='submit'
-                  {% unless variant.available %}
-                    disabled
-                  {% endunless %}
+                  type="submit"
+                  class="moya-pdp__btn moya-pdp__btn--secondary"
+                  data-pdp-add-btn
+                  {% unless variant.available %}disabled{% endunless %}
                 >
-                  <img src='{{ 'moya-pdp-cart.svg' | asset_url }}' alt='' width='20' height='20'>
                   {%- if variant == blank -%}
                     Unavailable
                   {%- elsif variant.available -%}
-                    {{ 'product.general.add_to_cart_button' | t }}
+                    {{ section.settings.add_to_cart_label | default: 'Add to Cart' | escape }}
                   {%- else -%}
                     {{ 'product.general.sold_out_button' | t }}
                   {%- endif -%}
                 </button>
-                {%- if section.settings.show_payment_button and variant.available -%}
+
+                {%- if section.settings.show_buy_now -%}
                   <button
-                    class='button moya-pdp__checkout'
-                    type='submit'
-                    name='checkout'
-                    value='true'
+                    type="submit"
+                    name="checkout"
+                    value="true"
+                    class="moya-pdp__btn moya-pdp__btn--primary"
+                    data-pdp-buy-btn
+                    {% unless variant.available %}disabled{% endunless %}
                   >
-                    Buy it now
+                    {{ section.settings.buy_now_label | default: 'Buy it now' | escape }}
                   </button>
                 {%- endif -%}
               </buy-buttons>
-            </div>
-          {%- endform -%}
-        </div>
-      </product-rerender>
-      <div class='moya-pdp__accordions'>
-        <details class='moya-pdp__accordion moya-pdp__general' open>
-          <summary>
-            General Information<img
-              class='moya-pdp__accordion-chevron'
-              src='{{ 'moya-pdp-chevron.svg' | asset_url }}'
-              alt=''
-              width='20'
-              height='20'
-            >
-          </summary>
-          <div class='moya-pdp__accordion-content'>
-            {%- assign general_information_content = product.description
-              | default: section.settings.general_information
-            -%}
-            <div class='prose moya-pdp__general-description'>
-              {{ general_information_content }}
-            </div>
-            {%- assign parameters = section.blocks | where: 'type', 'parameter' -%}
-            {%- assign general_information_markup = general_information_content | downcase -%}
-            {%- if parameters.size > 0 -%}
-              {%- unless general_information_markup contains '<table' -%}
-                <dl class='moya-pdp__parameters'>
-                  {%- for block in parameters -%}
-                    {%- if block.settings.label == blank and block.settings.value == blank -%}
-                      {%- continue -%}
-                    {%- endif -%}
-                    <div {{ block.shopify_attributes }}>
-                      <dt>{{ block.settings.label | escape }}</dt>
-                      <dd>{{ block.settings.value | escape }}</dd>
-                    </div>
-                  {%- endfor -%}
-                </dl>
-              {%- endunless -%}
             {%- endif -%}
           </div>
-        </details>
-        {%- for block in section.blocks -%}
-          {%- if block.type == 'accordion' -%}
-            <details
-              class='moya-pdp__accordion'
-              {{ block.shopify_attributes }}
-              {% if block.settings.open %}
-                open
-              {% endif %}
-            >
-              <summary>
-                {{ block.settings.title | escape -}}
-                <img
-                  class='moya-pdp__accordion-chevron'
-                  src='{{ 'moya-pdp-chevron.svg' | asset_url }}'
-                  alt=''
-                  width='20'
-                  height='20'
-                >
-              </summary>
-              <div class='moya-pdp__accordion-content'>
-                <div class='prose'>
-                  {{ block.settings.page.content | default: block.settings.content }}
-                </div>
-              </div>
-            </details>
-          {%- endif -%}
-        {%- endfor -%}
+        {%- endform -%}
       </div>
-      {%- for block in section.blocks -%}
-        {%- if block.type == 'service' -%}
-          <details class='moya-pdp__service' {{ block.shopify_attributes }}>
-            <summary>
-              {%- if block.settings.icon_image != blank -%}
-                <span class='moya-pdp__service-icon'>
-                  {{ block.settings.icon_image | image_url: width: 72 | image_tag: widths: '24,48,72', sizes: '24px', loading: 'lazy', alt: '' }}
-                </span>
-              {%- endif -%}
-              <span>{{ block.settings.title | escape }}</span>
-              <img src='{{ 'moya-pdp-info.svg' | asset_url }}' alt='' width='16' height='16'>
-            </summary>
-            <div class='moya-pdp__accordion-content'>
-              <div class='prose'>
-                {{ block.settings.page.content | default: block.settings.content }}
-              </div>
-            </div>
-          </details>
-        {%- elsif block.type == '@app' -%}
-          {% render block %}
-        {%- endif -%}
-      {%- endfor -%}
-      {%- if section.settings.show_payment_security -%}
-        <div class='moya-pdp__security'>
-          <h2>Payment &amp; Security</h2>
-          {%- if shop.enabled_payment_types.size > 0 -%}
-            <ul class='moya-pdp__payment-icons' role='list'>
-              {%- for type in shop.enabled_payment_types -%}
-                <li>{{ type | payment_type_svg_tag }}</li>
-              {%- endfor -%}
-            </ul>
-          {%- endif -%}
-          <p>
-            Your payment information is processed securely. We do not store credit card details nor
-            have access to your credit card information.
-          </p>
-        </div>
-      {%- endif -%}
-      {%- if section.settings.show_share -%}
-        {%- assign share_url = canonical_url | url_encode -%}
-        <div class='moya-pdp__share'>
-          <span>Share:</span>
-          <a
-            href='https://www.facebook.com/sharer/sharer.php?u={{ share_url }}'
-            target='_blank'
-            rel='noopener'
-            aria-label='Share on Facebook'
-            ><img
-              src='{{ 'moya-pdp-share-facebook.svg' | asset_url }}'
-              alt=''
-              width='32.0001'
-              height='32'
-          ></a>
-          <a
-            href='https://twitter.com/intent/tweet?url={{ share_url }}&text={{ product.title | url_encode }}'
-            target='_blank'
-            rel='noopener'
-            aria-label='Share on X'
-            ><img src='{{ 'moya-pdp-share-x.svg' | asset_url }}' alt='' width='32' height='32'
-          ></a>
-          <a
-            href='https://pinterest.com/pin/create/button/?url={{ share_url }}&media={{ product.featured_image | image_url: width: 1200 | prepend: 'https:' | url_encode }}&description={{ product.title | url_encode }}'
-            target='_blank'
-            rel='noopener'
-            aria-label='Share on Pinterest'
-            ><img
-              src='{{ 'moya-pdp-share-pinterest.svg' | asset_url }}'
-              alt=''
-              width='32'
-              height='32'
-          ></a>
-        </div>
-      {%- endif -%}
     </div>
   </div>
+
+  {%- comment -%} Lightbox Dialog {%- endcomment -%}
+  <dialog class="moya-pdp__lightbox" data-pdp-lightbox aria-label="Enlarged product view">
+    <div class="moya-pdp__lightbox-inner">
+      <button type="button" class="moya-pdp__lightbox-close" data-pdp-lightbox-close aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="moya-pdp__lightbox-media" data-pdp-lightbox-media></div>
+      <p class="moya-pdp__lightbox-caption" data-pdp-lightbox-caption hidden></p>
+    </div>
+  </dialog>
+
+  {%- comment -%} Sale Addendum Dialog {%- endcomment -%}
+  {%- if has_addendum -%}
+    <dialog
+      class="moya-pdp__addendum-dialog"
+      data-pdp-addendum
+      aria-labelledby="MoyaSaleTitle-{{ section.id }}"
+      {% if section.settings.addendum_notice != blank %}aria-describedby="MoyaSaleNotice-{{ section.id }}"{% endif %}
+    >
+      <div class="moya-pdp__addendum-head">
+        <div>
+          <h2 id="MoyaSaleTitle-{{ section.id }}">{{ section.settings.addendum_label | escape }}</h2>
+          {%- if section.settings.addendum_notice != blank -%}
+            <p id="MoyaSaleNotice-{{ section.id }}" class="moya-pdp__addendum-notice">
+              {{ section.settings.addendum_notice | escape }}
+            </p>
+          {%- endif -%}
+        </div>
+        <button type="button" class="moya-pdp__addendum-close" data-pdp-addendum-close aria-label="Close {{ section.settings.addendum_label | escape }}">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      {%- if addendum_blocks.size > 0 -%}
+        <div class="moya-pdp__addendum-layout">
+          <div class="moya-pdp__addendum-index" role="navigation" aria-label="{{ section.settings.addendum_label | escape }} sections">
+            {%- for block in addendum_blocks -%}
+              <button
+                type="button"
+                data-addendum-nav="MoyaSaleTopic-{{ section.id }}-{{ forloop.index0 }}"
+                aria-controls="MoyaSaleTopic-{{ section.id }}-{{ forloop.index0 }}"
+                {% if forloop.first %}aria-current="location"{% endif %}
+              >
+                {{ block.settings.title | escape }}
+              </button>
+            {%- endfor -%}
+          </div>
+          <div class="moya-pdp__addendum-copy" data-addendum-copy role="region" aria-label="Sale terms" tabindex="0">
+            {%- for block in addendum_blocks -%}
+              <section id="MoyaSaleTopic-{{ section.id }}-{{ forloop.index0 }}" data-addendum-topic tabindex="-1" {{ block.shopify_attributes }}>
+                <h3>{{ forloop.index }}. {{ block.settings.title | escape }}</h3>
+                <div class="prose">{{ block.settings.content }}</div>
+              </section>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- else -%}
+        <div class="moya-pdp__addendum-copy moya-pdp__addendum-copy--single prose">
+          {{ section.settings.addendum_content }}
+        </div>
+      {%- endif -%}
+    </dialog>
+  {%- endif -%}
 </moya-product-details>
 
 {% schema %}
 {
-  "name": "Moya product details",
+  "name": "Moya Product Details",
   "tag": "section",
   "class": "shopify-section--moya-product-details",
   "settings": [
     {
-      "type": "select",
-      "id": "media_layout",
-      "label": "Image display mode",
-      "default": "mosaic",
-      "options": [
-        { "value": "mosaic", "label": "Mosaic" },
-        { "value": "slider", "label": "Slider" }
-      ]
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "A soft companion that hugs you back."
+    },
+    {
+      "type": "text",
+      "id": "offer_badge",
+      "label": "Offer badge (shown under price when Addendum is blank)",
+      "default": "Launch Offer"
+    },
+    {
+      "type": "text",
+      "id": "addendum_label",
+      "label": "Sale Addendum link label",
+      "default": "Sale Addendum",
+      "info": "Leave blank to hide."
+    },
+    {
+      "type": "text",
+      "id": "addendum_notice",
+      "label": "Sale Addendum subtitle",
+      "default": "Moya launch offer · Full terms have not yet been published."
+    },
+    {
+      "type": "richtext",
+      "id": "addendum_content",
+      "label": "Fallback Sale Addendum text (used if no topic blocks are added)"
+    },
+    {
+      "type": "text",
+      "id": "price_note",
+      "label": "Device row label",
+      "default": "One-time purchase · Moya device"
+    },
+    {
+      "type": "text",
+      "id": "quantity_label",
+      "label": "Quantity accessibility label",
+      "default": "Quantity"
+    },
+    {
+      "type": "text",
+      "id": "plan_heading",
+      "label": "AI Plan heading",
+      "default": "Choose Your AI Plan"
+    },
+    {
+      "type": "text",
+      "id": "back_to_photos_label",
+      "label": "Back to photos label",
+      "default": "Back to photos"
+    },
+    {
+      "type": "text",
+      "id": "add_to_cart_label",
+      "label": "Add to cart label",
+      "default": "Add to Cart"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_buy_now",
+      "label": "Show Buy it now button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "buy_now_label",
+      "label": "Buy it now label",
+      "default": "Buy it now"
+    },
+    {
+      "type": "text",
+      "id": "shipping_note",
+      "label": "Shipping note",
+      "default": "Shipping calculated at checkout."
     },
     {
       "type": "header",
-      "content": "Appearance"
+      "content": "Colors"
     },
     {
       "type": "color",
       "id": "background",
       "label": "Background",
-      "default": "#ffffff"
+      "default": "#fafafa"
+    },
+    {
+      "type": "color",
+      "id": "surface_color",
+      "label": "Media surface",
+      "default": "#eeeae5"
     },
     {
       "type": "color",
       "id": "text_color",
-      "label": "Text",
-      "default": "#003521"
+      "label": "Primary text",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "muted_color",
+      "label": "Muted text",
+      "default": "#6e6e70"
     },
     {
       "type": "color",
       "id": "accent_color",
-      "label": "Accent",
-      "default": "#addbce"
+      "label": "Brand accent",
+      "default": "#748475"
     },
     {
-      "type": "text",
-      "id": "eyebrow",
-      "label": "Eyebrow",
-      "default": "New Arrival"
-    },
-    {
-      "type": "text",
-      "id": "subtitle",
-      "label": "Subtitle",
-      "default": "Be the first to experience a new kind of companion."
-    },
-    {
-      "type": "richtext",
-      "id": "general_information",
-      "label": "General information fallback",
-      "default": "<p>Today's families don't lack love — but in busy, fragmented daily life, care often stops at a greeting. MoYa was born to change that.</p>"
+      "type": "color",
+      "id": "accent_soft_color",
+      "label": "Selected plan background",
+      "default": "#eff4ef"
     },
     {
       "type": "header",
-      "content": "Offer"
-    },
-    {
-      "type": "image_picker",
-      "id": "coupon_background_image",
-      "label": "Offer background image",
-      "info": "Leave empty for a solid background."
-    },
-    {
-      "type": "text",
-      "id": "coupon_code",
-      "label": "Discount code",
-      "info": "Only add an active Shopify discount code. This section does not create discounts."
-    },
-    {
-      "type": "text",
-      "id": "coupon_title",
-      "label": "Offer heading"
-    },
-    {
-      "type": "text",
-      "id": "coupon_description",
-      "label": "Offer description"
-    },
-    {
-      "type": "text",
-      "id": "coupon_end",
-      "label": "Offer ends at",
-      "info": "ISO date with timezone, e.g. 2026-12-01T23:59:00+08:00. Invalid or expired dates hide the offer."
-    },
-    {
-      "type": "product_list",
-      "id": "accessories",
-      "label": "Accessories",
-      "limit": 3,
-      "info": "Optional accessories. Customers can select accessories to add together with the main product."
-    },
-    {
-      "type": "collection",
-      "id": "accessories_collection",
-      "label": "More accessories collection"
+      "content": "Motion"
     },
     {
       "type": "checkbox",
-      "id": "show_payment_button",
-      "label": "Show Buy it now",
+      "id": "enable_motion",
+      "label": "Enable transitions",
       "default": true
     },
     {
-      "type": "checkbox",
-      "id": "show_payment_security",
-      "label": "Show payment security",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "show_share",
-      "label": "Show sharing links",
-      "default": true
+      "type": "range",
+      "id": "motion_duration",
+      "label": "Transition duration",
+      "min": 150,
+      "max": 600,
+      "step": 50,
+      "unit": "ms",
+      "default": 300
     }
   ],
   "blocks": [
     {
-      "type": "@app"
-    },
-    {
-      "type": "variant_picker",
-      "name": "Variant picker",
-      "limit": 1,
-      "settings": [
-        {
-          "type": "select",
-          "id": "selector_style",
-          "label": "Selector style",
-          "default": "block",
-          "options": [
-            {
-              "value": "block",
-              "label": "Blocks"
-            },
-            {
-              "value": "dropdown",
-              "label": "Dropdown"
-            }
-          ]
-        },
-        {
-          "type": "select",
-          "id": "swatch_selector_style",
-          "label": "Color selector",
-          "default": "swatch",
-          "options": [
-            {
-              "value": "swatch",
-              "label": "Swatches"
-            },
-            {
-              "value": "block_swatch",
-              "label": "Blocks"
-            },
-            {
-              "value": "none",
-              "label": "No swatches"
-            }
-          ]
-        },
-        {
-          "type": "checkbox",
-          "id": "stack_blocks",
-          "label": "Wrap options",
-          "default": true
-        },
-        {
-          "type": "text",
-          "id": "variant_image_options",
-          "label": "Image option names"
-        },
-        {
-          "type": "page",
-          "id": "size_chart_page",
-          "label": "Size chart"
-        }
-      ]
-    },
-    {
-      "type": "parameter",
-      "name": "Parameter",
-      "settings": [
-        {
-          "type": "text",
-          "id": "label",
-          "label": "Label"
-        },
-        {
-          "type": "text",
-          "id": "value",
-          "label": "Value"
-        }
-      ]
-    },
-    {
-      "type": "accordion",
-      "name": "Information accordion",
+      "type": "ai_plan",
+      "name": "AI Plan / Bundle option",
       "settings": [
         {
           "type": "text",
           "id": "title",
-          "label": "Heading"
+          "label": "Plan name",
+          "default": "Lite"
         },
         {
-          "type": "richtext",
-          "id": "content",
-          "label": "Content"
+          "type": "text",
+          "id": "badge",
+          "label": "Badge (optional)"
         },
         {
-          "type": "page",
-          "id": "page",
-          "label": "Page content"
+          "type": "text",
+          "id": "price_label",
+          "label": "Price label",
+          "default": "Included",
+          "info": "Leave blank when a bundled product is selected to auto-show its price."
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Essential AI companionship"
+        },
+        {
+          "type": "product",
+          "id": "bundle_product",
+          "label": "Bundled product (e.g. Moya Pro)",
+          "info": "Selecting this plan displays this product's media in the gallery and bundles it at checkout."
+        },
+        {
+          "type": "header",
+          "content": "Founding Edition"
+        },
+        {
+          "type": "product",
+          "id": "gift_device",
+          "label": "Eligible device"
+        },
+        {
+          "type": "product",
+          "id": "gift_product",
+          "label": "12-month Pro gift",
+          "info": "Select a free, single-variant product. Track inventory and disable selling when out of stock."
         },
         {
           "type": "checkbox",
-          "id": "open",
-          "label": "Open by default",
+          "id": "enable_gift",
+          "label": "Enable founding offer",
+          "info": "Enable on the Pro plan only after checkout validation is active. All device plans qualify.",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "media_metafield",
+          "label": "Or product file-list metafield (e.g. custom.lite_media)",
+          "info": "Used for gallery media when no bundled product is selected. Create a Product metafield of type File (List of files: images & videos)."
+        },
+        {
+          "type": "checkbox",
+          "id": "is_default",
+          "label": "Selected by default",
           "default": false
         }
       ]
     },
     {
-      "type": "service",
-      "name": "Service information",
+      "type": "first_batch",
+      "name": "The First Batch card",
+      "limit": 1,
       "settings": [
         {
-          "type": "image_picker",
-          "id": "icon_image",
-          "label": "Service icon"
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "The First 50 Hugs"
         },
         {
           "type": "text",
+          "id": "edition",
+          "label": "Edition label",
+          "default": "Founding Edition"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card image (falls back to product featured image)"
+        },
+        {
+          "type": "paragraph",
+          "content": "Leave a benefit blank to hide it. Each icon is optional and replaces the built-in artwork."
+        },
+        {
+          "type": "text",
+          "id": "perk_1",
+          "label": "Benefit 1",
+          "default": "6 gifts & exclusive packaging"
+        },
+        {
+          "type": "image_picker",
+          "id": "perk_1_icon",
+          "label": "Benefit 1 icon"
+        },
+        {
+          "type": "text",
+          "id": "perk_2",
+          "label": "Benefit 2",
+          "default": "12 months of Moya Pro"
+        },
+        {
+          "type": "image_picker",
+          "id": "perk_2_icon",
+          "label": "Benefit 2 icon"
+        },
+        {
+          "type": "text",
+          "id": "perk_3",
+          "label": "Benefit 3",
+          "default": "A unique edition number"
+        },
+        {
+          "type": "image_picker",
+          "id": "perk_3_icon",
+          "label": "Benefit 3 icon"
+        },
+        {
+          "type": "text",
+          "id": "perk_4",
+          "label": "Benefit 4",
+          "default": "Golden Star Eyes"
+        },
+        {
+          "type": "image_picker",
+          "id": "perk_4_icon",
+          "label": "Benefit 4 icon"
+        },
+        {
+          "type": "text",
+          "id": "perk_5",
+          "label": "Benefit 5",
+          "default": "Member badge & early access"
+        },
+        {
+          "type": "image_picker",
+          "id": "perk_5_icon",
+          "label": "Benefit 5 icon"
+        }
+      ]
+    },
+    {
+      "type": "addendum_topic",
+      "name": "Sale Addendum topic",
+      "settings": [
+        {
+          "type": "text",
           "id": "title",
-          "label": "Heading"
+          "label": "Section title",
+          "default": "Availability and purchase limits"
         },
         {
           "type": "richtext",
           "id": "content",
-          "label": "Content"
-        },
-        {
-          "type": "page",
-          "id": "page",
-          "label": "Page content"
+          "label": "Section content",
+          "default": "<p>Product availability and any limits on the number of devices per order.</p>"
         }
       ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Moya Product Details"
     }
   ]
 }

@@ -1,0 +1,74 @@
+<div class="moya-bag__lines">
+  {%- for item in cart.items -%}
+    {%- assign bundle = item.properties._moya_bundle -%}
+    {%- if bundle == blank or item.properties._moya_role != 'device' -%}
+      {%- if bundle != blank and item.parent_relationship -%}
+        {%- continue -%}
+      {%- endif -%}
+      {%- render 'line-item', line_item: item, show_desktop_quantity: true -%}
+      {%- continue -%}
+    {%- endif -%}
+    <article class="moya-bag__set" aria-label="{{ item.product.title | escape }}">
+      <div class="moya-bag__device">
+        {%- if item.image -%}
+          <a href="{{ item.url }}" class="moya-bag__photo" aria-label="{{ item.product.title | escape }}">
+            {{ item.image | image_url: width: 320 | image_tag: widths: '100, 160, 240, 320', sizes: '110px', alt: '' }}
+          </a>
+        {%- endif -%}
+        <div class="moya-bag__details">
+          <div class="moya-bag__heading">
+            <a href="{{ item.url }}">{{ item.product.title | escape }}</a>
+            <span data-ymq-item-key="{{ item.key }}" class="ymq_item_final_line_price">{{ item.final_line_price | money }}</span>
+          </div>
+          {%- unless item.product.has_only_default_variant -%}
+            <p>{{ item.variant.title | escape }}</p>
+          {%- endunless -%}
+          {%- for property in item.properties -%}
+            {%- assign first_char = property.first | slice: 0 -%}
+            {%- if first_char != '_' and property.last != blank -%}
+              <p>{{ property.first | escape }}: {{ property.last | escape }}</p>
+            {%- endif -%}
+          {%- endfor -%}
+          {%- for discount in item.line_level_discount_allocations -%}
+            <p>{{ discount.discount_application.title | escape }} (−{{ discount.amount | money }})</p>
+          {%- endfor -%}
+          <line-item-quantity data-moya-device class="moya-bag__controls">
+            <div class="moya-bag__stepper">
+              <button type="button" data-step="-1" aria-label="{{ 'cart.order.decrease_quantity' | t }}" {% if item.quantity == 1 %}disabled{% endif %}>−</button>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" data-line-key="{{ item.key }}" aria-label="{{ 'cart.order.change_quantity' | t }}" value="{{ item.quantity }}">
+              <button type="button" data-step="1" aria-label="{{ 'cart.order.increase_quantity' | t }}">+</button>
+            </div>
+            <a class="moya-bag__remove" href="{{ item.url_to_remove }}">{{ 'cart.order.remove' | t }}</a>
+          </line-item-quantity>
+        </div>
+      </div>
+      {%- for child in cart.items -%}
+        {%- if child.properties._moya_bundle != bundle or child.parent_relationship == blank -%}
+          {%- continue -%}
+        {%- endif -%}
+        {%- assign gift = false -%}
+        {%- if child.properties._moya_role == 'gift' and child.final_line_price == 0 -%}
+          {%- assign gift = true -%}
+        {%- endif -%}
+        <div class="moya-bag__extra{% if gift %} moya-bag__extra--gift{% endif %}">
+          <span class="moya-bag__icon" aria-hidden="true">
+            {%- if gift -%}
+              {%- render 'moya-benefit-icon', position: 1 -%}
+            {%- else -%}
+              {%- render 'moya-benefit-icon', position: 4 -%}
+            {%- endif -%}
+          </span>
+          <div>
+            <strong>{% if gift %}Moya Pro · 12 Months{% else %}{{ child.product.title | escape }}{% endif %}</strong>
+            <p>{% if gift %}Founding Edition{% else %}Pro activation card{% endif %} × {{ child.quantity }}</p>
+          </div>
+          {%- if gift -%}
+            <span class="moya-bag__free">Free</span>
+          {%- else -%}
+            <strong>{{ child.final_line_price | money }}</strong>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </article>
+  {%- endfor -%}
+</div>

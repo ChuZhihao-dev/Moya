@@ -69,13 +69,17 @@ Supported variables
 
     <div class="text-sm text-subdued sm:hidden">
       {%- if line_item.url_to_remove -%}
-        <line-item-quantity class="h-stack justify-center gap-3">
-          <input class="quantity-input" type="text" is="quantity-input" inputmode="numeric" {% if line_max_quantity %}max="{{ line_max_quantity }}"{% endif %} data-line-key="{{ line_item.key }}" aria-label="{{ 'cart.order.change_quantity' | t | escape }}" value="{{ line_item.quantity }}">
+        {%- if line_item.parent_relationship and line_item.properties._moya_bundle != blank -%}
+          <span class="text-sm">{{ 'customer.order.quantity' | t }}: {{ line_item.quantity }}</span>
+        {%- else -%}
+          <line-item-quantity {% if line_item.properties._moya_role == 'device' %}data-moya-device{% endif %} class="h-stack justify-center gap-3">
+            <input class="quantity-input" type="text" is="quantity-input" inputmode="numeric" {% if line_max_quantity %}max="{{ line_max_quantity }}"{% endif %} data-line-key="{{ line_item.key }}" aria-label="{{ 'cart.order.change_quantity' | t | escape }}" value="{{ line_item.quantity }}">
 
-          <span class="text-xs">
-            <a href="{{ line_item.url_to_remove }}" class="link">{{ 'cart.order.remove' | t }}</a>
-          </span>
-        </line-item-quantity>
+            <span class="text-xs">
+              <a href="{{ line_item.url_to_remove }}" class="link">{{ 'cart.order.remove' | t }}</a>
+            </span>
+          </line-item-quantity>
+        {%- endif -%}
       {%- else -%}
         {{- 'customer.order.quantity' | t }}: {{ line_item.quantity -}}
       {%- endif -%}
@@ -94,13 +98,17 @@ Supported variables
 
   {%- if show_desktop_quantity -%}
     <div class="line-item__actions text-subdued hidden sm:block">
-      <line-item-quantity class="v-stack gap-2">
-        <input class="quantity-input" type="text" is="quantity-input" inputmode="numeric" {% if line_max_quantity %}max="{{ line_max_quantity }}"{% endif %} data-line-key="{{ line_item.key }}" aria-label="{{ 'cart.order.change_quantity' | t | escape }}" value="{{ line_item.quantity }}">
+      {%- if line_item.parent_relationship and line_item.properties._moya_bundle != blank -%}
+        <span class="text-sm">{{ 'customer.order.quantity' | t }}: {{ line_item.quantity }}</span>
+      {%- else -%}
+        <line-item-quantity {% if line_item.properties._moya_role == 'device' %}data-moya-device{% endif %} class="v-stack gap-2">
+          <input class="quantity-input" type="text" is="quantity-input" inputmode="numeric" {% if line_max_quantity %}max="{{ line_max_quantity }}"{% endif %} data-line-key="{{ line_item.key }}" aria-label="{{ 'cart.order.change_quantity' | t | escape }}" value="{{ line_item.quantity }}">
 
-        <span class="text-xs text-center">
-          <a href="{{ line_item.url_to_remove }}" class="link">{{ 'cart.order.remove' | t }}</a>
-        </span>
-      </line-item-quantity>
+          <span class="text-xs text-center">
+            <a href="{{ line_item.url_to_remove }}" class="link">{{ 'cart.order.remove' | t }}</a>
+          </span>
+        </line-item-quantity>
+      {%- endif -%}
     </div>
   {%- endif -%}
 </line-item>{% comment %}<!-- ymq option done -->{% endcomment %}

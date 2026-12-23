@@ -7,14 +7,23 @@
         <h2>{{ section.settings.invite_title | escape }}</h2>
         <p>{{ section.settings.invite_text | escape }}</p>
       </div>
-      <button class="moya-invite__card" type="button" aria-haspopup="dialog" aria-controls="TalkDialog-{{ section.id }}">
+      <div class="moya-invite__visual">
         {% if section.settings.cover != blank %}
           {{ section.settings.cover | image_url: width: 2000 | image_tag: widths: '480,750,960,1280,1600,2000', sizes: '(max-width: 749px) 90vw, 54vw', loading: 'lazy', alt: '' }}
         {% else %}
           {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
         {% endif %}
-        <span>{{ section.settings.invite_button | escape }}<span aria-hidden="true">↗</span></span>
-      </button>
+        <button class="moya-invite__card" type="button" aria-haspopup="dialog" aria-controls="TalkDialog-{{ section.id }}">
+          <span>
+            {{ section.settings.invite_button | escape }}
+            <span aria-hidden="true">↗</span>
+            <svg class="moya-invite__mobile-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+              <path d="M7 7H17V17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+              <path d="M7 17L17 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            </svg>
+          </span>
+        </button>
+      </div>
     </div>
     <dialog class="moya-invite__dialog" id="TalkDialog-{{ section.id }}" aria-label="{{ section.settings.heading | escape }}">
       <button type="button" class="moya-invite__close" aria-label="Close conversation" autofocus>

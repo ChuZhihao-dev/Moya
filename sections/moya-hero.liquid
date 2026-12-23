@@ -26,7 +26,7 @@
     --banner-overlay: {{ hero.overlay | divided_by: 100.0 }};
     color: {{ hero.text_color }};
   }
-  @media (max-width: 699px) {
+  @media (max-width: 749px) {
     #MoyaBanner-{{ section.id }} {
       --banner-height: {{ hero.mobile_height }}px;
       --banner-ratio: {{ mobile.aspect_ratio | default: '1080 / 1440' }};
@@ -36,18 +36,33 @@
   }
 </style>
 
-<div id="MoyaBanner-{{ section.id }}" class="moya-banner moya-banner--{{ hero.mode }}"
+<div
+  id="MoyaBanner-{{ section.id }}"
+  class="moya-banner moya-banner--{{ hero.mode }}"
   {% if settings.moya_header_overlay and hero.allow_transparent_header %}
     allow-transparent-header
     {% if section.index == 1 %}data-moya-initial-overlay{% endif %}
-  {% endif %}>
+  {% endif %}
+>
   {% if photo != blank %}
     <picture>
       {% if hero.mobile_image != blank %}
-        <source media="(max-width: 699px)" sizes="100vw"
-          srcset="{{ mobile | image_url: width: 480 }} 480w, {{ mobile | image_url: width: 800 }} 800w, {{ mobile | image_url: width: 1400 }} 1400w">
+        <source
+          media="(max-width: 749px)"
+          sizes="100vw"
+          srcset="{{ mobile | image_url: width: 480 }} 480w, {{ mobile | image_url: width: 800 }} 800w, {{ mobile | image_url: width: 1400 }} 1400w"
+        >
       {% endif %}
-      {{ photo | image_url: width: 3200 | image_tag: widths: '480, 800, 1200, 1600, 2000, 2520, 3200', sizes: '100vw', loading: loading, fetchpriority: priority, alt: '' }}
+      {{
+        photo
+        | image_url: width: 3200
+        | image_tag:
+          widths: '480, 800, 1200, 1600, 2000, 2520, 3200',
+          sizes: '100vw',
+          loading: loading,
+          fetchpriority: priority,
+          alt: ''
+      }}
     </picture>
   {% endif %}
   <div class="moya-banner__copy">
@@ -74,16 +89,22 @@
     background: #6b5441;
     font-family: var(--text-font-family);
   }
-  .moya-banner--custom { min-height: var(--banner-height); }
-  .moya-banner--adapt { min-height: 0; grid-template-columns: minmax(0, 1fr); }
+  .moya-banner--custom {
+    min-height: var(--banner-height);
+  }
+  .moya-banner--adapt {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
   .moya-banner--adapt::before {
-    content: "";
+    content: '';
     grid-area: 1 / 1 / 3;
     width: 100%;
     aspect-ratio: var(--banner-ratio);
     align-self: start;
   }
-  .moya-banner picture, .moya-banner::after {
+  .moya-banner picture,
+  .moya-banner::after {
     position: absolute;
     inset: 0;
     z-index: -1;
@@ -95,9 +116,9 @@
     object-position: var(--banner-focus) !important;
   }
   .moya-banner::after {
-    content: "";
-    background: linear-gradient(180deg, rgba(28,18,11,.51), transparent 22%),
-      linear-gradient(0deg, rgba(28,17,10,.72), rgba(28,17,10,.35) 24%, transparent 54%);
+    content: '';
+    background: linear-gradient(180deg, rgba(28, 18, 11, 0.51), transparent 22%),
+      linear-gradient(0deg, rgba(28, 17, 10, 0.72), rgba(28, 17, 10, 0.35) 24%, transparent 54%);
     opacity: var(--banner-overlay);
   }
   .moya-banner__copy {
@@ -116,12 +137,18 @@
   .moya-banner__title {
     margin: 0;
     color: inherit;
-    font: 600 clamp(36px, 3.34vw, 48px)/1.08 var(--heading-font-family);
-    letter-spacing: -.035em;
+    font: 500 48px/1.1 var(--heading-font-family);
+    letter-spacing: -0.035em;
     text-transform: none;
   }
-  .moya-banner__copy p { margin: 0; font-size: 20px; line-height: 1.4; }
-  .moya-banner__title + p { margin-top: 16px; }
+  .moya-banner__copy p {
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.4;
+  }
+  .moya-banner__title + p {
+    margin-top: 16px;
+  }
   .moya-banner__copy a {
     display: grid;
     place-items: center;
@@ -134,10 +161,13 @@
     text-decoration: none;
     font: 500 16px/1.4 var(--text-font-family);
   }
-  .moya-banner__copy a:not(:first-child) { margin-top: 24px; }
+  .moya-banner__copy a:not(:first-child) {
+    margin-top: 24px;
+  }
   @media (prefers-reduced-motion: no-preference) {
     .moya-banner__copy a {
-      transition: background-color 280ms ease-out, color 280ms ease-out, border-color 280ms ease-out;
+      transition: background-color 280ms ease-out, color 280ms ease-out, border-color 280ms ease-out,
+        transform 180ms ease-out;
     }
   }
   @media (hover: hover) {
@@ -147,41 +177,181 @@
       color: #000;
     }
   }
-  .moya-banner__copy a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-  @media (max-width: 699px) {
-    .moya-banner--screen { min-height: 92vh; min-height: 92svh; }
-    .moya-banner__copy { padding-inline: 20px; max-width: 100%; }
-    .moya-banner__title { font-size: 32px; }
-    .moya-banner__copy p { font-size: 16px; }
-    .moya-banner__title + p { margin-top: 12px; }
-    .moya-banner__copy a { min-height: 48px; padding-inline: 32px; }
-    .moya-banner__copy a:not(:first-child) { margin-top: 20px; }
+  .moya-banner__copy a:focus-visible {
+    outline: 2px solid var(--banner-border);
+    outline-offset: 4px;
+  }
+  @media (min-width: 750px) and (max-width: 1024px) {
+    .moya-banner__copy {
+      max-width: 680px;
+      padding-inline: 32px;
+    }
+    .moya-banner__title {
+      font-size: 46px;
+    }
+    .moya-banner__copy p {
+      font-size: 18px;
+    }
+    .moya-banner__copy a {
+      min-height: 52px;
+      padding: 10px 36px;
+    }
+  }
+  @media (max-width: 749px) {
+    .moya-banner--screen {
+      min-height: 100vh;
+      min-height: 100svh;
+    }
+    .moya-banner::after {
+      background: linear-gradient(180deg, rgba(28, 18, 11, 0.42), transparent 20%),
+        linear-gradient(0deg, rgba(28, 17, 10, 0.76) 0%, rgba(28, 17, 10, 0.4) 26%, transparent 52%);
+    }
+    .moya-banner__copy {
+      padding-inline: 24px;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      max-width: 100%;
+    }
+    .moya-banner__title {
+      font-size: 46px;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+    .moya-banner__copy p {
+      max-width: 28ch;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+    .moya-banner__title + p {
+      margin-top: 12px;
+    }
+    .moya-banner__copy a {
+      min-width: 158px;
+      min-height: 48px;
+      padding: 12px 36px;
+      background-color: #fff;
+      border-color: #fff;
+      color: #101010;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .moya-banner__copy a:active {
+      background-color: rgba(255, 255, 255, 0.88);
+      border-color: rgba(255, 255, 255, 0.88);
+    }
+    .moya-banner__copy a:not(:first-child) {
+      margin-top: 32px;
+    }
+  }
+  @media (max-width: 749px) and (prefers-reduced-motion: no-preference) {
+    .moya-banner__copy a:active {
+      transform: scale(0.98);
+    }
   }
 {% endstylesheet %}
 
 {% schema %}
 {
   "name": "Moya Hero",
-  "disabled_on": {"groups": ["header", "footer"]},
+  "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
-    {"type":"image_picker","id":"image","label":"Desktop image","info":"Set the focal point in the image editor."},
-    {"type":"image_picker","id":"mobile_image","label":"Mobile image"},
-    {"type":"select","id":"mode","label":"Height","default":"screen","options":[
-      {"value":"screen","label":"Full screen"},{"value":"adapt","label":"Adapt to image"},{"value":"custom","label":"Custom"}
-    ]},
-    {"type":"range","id":"height","label":"Custom desktop height","min":320,"max":1200,"step":10,"unit":"px","default":900},
-    {"type":"range","id":"mobile_height","label":"Custom mobile height","min":300,"max":1000,"step":10,"unit":"px","default":680},
-    {"type":"checkbox","id":"allow_transparent_header","label":"Allow transparent header","default":false,"visible_if":"{{ settings.moya_header_overlay }}"},
-    {"type":"text","id":"title","label":"Heading","default":"Moya"},
-    {"type":"select","id":"tag","label":"Heading tag","default":"h2","options":[{"value":"h1","label":"H1"},{"value":"h2","label":"H2"}]},
-    {"type":"textarea","id":"description","label":"Description","default":"A friend that can hold a conversation and hold you close."},
-    {"type":"text","id":"label","label":"Button text","default":"Shop Moya"},
-    {"type":"url","id":"link","label":"Button link"},
-    {"type":"color","id":"text_color","label":"Text and button color","default":"#ffffff"},
-    {"type":"range","id":"overlay","label":"Gradient strength","min":0,"max":100,"step":5,"unit":"%","default":100},
-    {"type":"range","id":"bottom","label":"Desktop bottom spacing","info":"Percentage of hero height.","min":5,"max":20,"step":1,"unit":"%","default":12},
-    {"type":"range","id":"mobile_bottom","label":"Mobile bottom spacing","info":"Percentage of hero height.","min":4,"max":16,"step":1,"unit":"%","default":10}
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Desktop image",
+      "info": "Set the focal point in the image editor."
+    },
+    { "type": "image_picker", "id": "mobile_image", "label": "Mobile image" },
+    {
+      "type": "select",
+      "id": "mode",
+      "label": "Height",
+      "default": "screen",
+      "options": [
+        { "value": "screen", "label": "Full screen" },
+        { "value": "adapt", "label": "Adapt to image" },
+        { "value": "custom", "label": "Custom" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "Custom desktop height",
+      "min": 320,
+      "max": 1200,
+      "step": 10,
+      "unit": "px",
+      "default": 900
+    },
+    {
+      "type": "range",
+      "id": "mobile_height",
+      "label": "Custom mobile height",
+      "min": 300,
+      "max": 1000,
+      "step": 10,
+      "unit": "px",
+      "default": 680
+    },
+    {
+      "type": "checkbox",
+      "id": "allow_transparent_header",
+      "label": "Allow transparent header",
+      "default": false,
+      "visible_if": "{{ settings.moya_header_overlay }}"
+    },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Moya" },
+    {
+      "type": "select",
+      "id": "tag",
+      "label": "Heading tag",
+      "default": "h2",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" }
+      ]
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "A friend that can hold a conversation and hold you close."
+    },
+    { "type": "text", "id": "label", "label": "Button text", "default": "Shop Moya" },
+    { "type": "url", "id": "link", "label": "Button link" },
+    { "type": "color", "id": "text_color", "label": "Text and button color", "default": "#ffffff" },
+    {
+      "type": "range",
+      "id": "overlay",
+      "label": "Gradient strength",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "bottom",
+      "label": "Desktop bottom spacing",
+      "info": "Percentage of hero height.",
+      "min": 5,
+      "max": 20,
+      "step": 1,
+      "unit": "%",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "mobile_bottom",
+      "label": "Mobile bottom spacing",
+      "info": "Percentage of hero height.",
+      "min": 4,
+      "max": 16,
+      "step": 1,
+      "unit": "%",
+      "default": 8
+    }
   ],
-  "presets": [{"name":"Moya Hero","settings":{"link":"/products/moya"}}]
+  "presets": [{ "name": "Moya Hero", "settings": { "link": "/products/moya" } }]
 }
 {% endschema %}

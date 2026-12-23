@@ -1,23 +1,23 @@
 {%- capture social_items -%}
   {%- assign social_url = settings.social_facebook | default: shop.brand.metafields.social_links.facebook -%}
   {%- if social_url != blank -%}
-    <li><a href="{{ social_url | escape }}" target="_blank" rel="noopener" aria-label="Facebook">FB</a></li>
+    <li><a href="{{ social_url | escape }}" target="_blank" rel="noopener" aria-label="Facebook"><img src="{{ 'moya-footer-facebook-mobile.svg' | asset_url }}" width="16" height="16" alt="" loading="lazy"></a></li>
   {%- endif -%}
   {%- assign social_url = settings.social_twitter | default: shop.brand.metafields.social_links.twitter -%}
   {%- if social_url != blank -%}
-    <li><a href="{{ social_url | escape }}" target="_blank" rel="noopener" aria-label="X">X</a></li>
+    <li><a href="{{ social_url | escape }}" target="_blank" rel="noopener" aria-label="X"><img src="{{ 'moya-footer-twitter-mobile.svg' | asset_url }}" width="16" height="16" alt="" loading="lazy"></a></li>
   {%- endif -%}
   {%- assign social_url = settings.social_youtube | default: shop.brand.metafields.social_links.youtube -%}
   {%- if social_url != blank -%}
-    <li><a href="{{ social_url | escape }}" target="_blank" rel="noopener" aria-label="YouTube">YT</a></li>
+    <li><a href="{{ social_url | escape }}" target="_blank" rel="noopener" aria-label="YouTube"><img src="{{ 'moya-footer-youtube-compact.svg' | asset_url }}" width="16" height="12" alt="" loading="lazy"></a></li>
   {%- endif -%}
   {%- assign social_url = settings.social_instagram | default: shop.brand.metafields.social_links.instagram -%}
   {%- if social_url != blank -%}
-    <li><a href="{{ social_url | escape }}" target="_blank" rel="noopener" aria-label="Instagram">IG</a></li>
+    <li><a href="{{ social_url | escape }}" target="_blank" rel="noopener" aria-label="Instagram"><img src="{{ 'moya-footer-instagram-compact.svg' | asset_url }}" width="13" height="13" alt="" loading="lazy"></a></li>
   {%- endif -%}
   {%- assign social_url = settings.social_tiktok | default: shop.brand.metafields.social_links.tiktok -%}
   {%- if social_url != blank -%}
-    <li><a href="{{ social_url | escape }}" target="_blank" rel="noopener" aria-label="TikTok">TT</a></li>
+    <li><a href="{{ social_url | escape }}" target="_blank" rel="noopener" aria-label="TikTok"><img src="{{ 'moya-footer-tiktok-compact.svg' | asset_url }}" width="28" height="28" alt="" loading="lazy"></a></li>
   {%- endif -%}
 {%- endcapture -%}
 {%- if social_items != blank -%}

@@ -1,3 +1,4 @@
+{%- capture gift_warning -%}{%- render 'moya-gift-warning', cart: cart -%}{%- endcapture -%}
 <div class="container">
   {%- if cart.item_count == 0 -%}
     <div class="empty-state">
@@ -15,7 +16,7 @@
     </div>
   {%- else -%}
     <div class="page-spacer">
-      <div class="cart">
+      <div class="cart moya-bag">
         <div class="cart-header">
           <h1 class="h2">{{ 'cart.general.title' | t }}</h1>
 
@@ -31,41 +32,8 @@
             ORDER SUMMARY
             ----------------------------------------------------------------------------------------------------------------
             {%- endcomment -%}
-            <table class="order-summary">
-              <thead class="order-summary__header">
-                <tr>
-                  <th>{{ 'customer.order.product' | t }}</th>
-                  <th class="w-0">{{ 'customer.order.quantity' | t }}</th>
-                  <th class="text-end">{{ 'customer.order.total' | t }}</th>
-                </tr>
-              </thead>
-
-              <tbody class="order-summary__body">
-                {%- for line_item in cart.items -%}
-                  {%- assign line_max_quantity = '' -%}
-
-                  {%- if line_item.variant.inventory_management != blank and line_item.variant.inventory_policy == 'deny' -%}
-                    {%- assign line_max_quantity = line_item.variant.inventory_quantity -%}
-                  {%- endif -%}
-
-                  <tr>
-                    <td>{%- render 'line-item', line_item: line_item -%}</td>
-
-                    <td class="hidden align-center text-center text-subdued sm:table-cell">
-                      <line-item-quantity class="v-stack justify-center gap-2">
-                        <input class="quantity-input" type="text" is="quantity-input" inputmode="numeric" {% if line_max_quantity != blank %}max="{{ line_max_quantity }}"{% endif %} data-line-key="{{ line_item.key }}" aria-label="{{ 'cart.order.change_quantity' | t | escape }}" value="{{ line_item.quantity }}">
-
-                        <span class="text-xs">
-                          <a href="{{ line_item.url_to_remove }}" class="link">{{ 'cart.order.remove' | t }}</a>
-                        </span>
-                      </line-item-quantity>
-                    </td>
-
-                    <td class="hidden align-center text-subdued text-end sm:table-cell"><span data-ymq-item-key="{{ line_item.key }}" class='ymq_item_final_line_price'>{{ line_item.final_line_price | money }}</span></td>
-                  </tr>
-                {%- endfor -%}
-              </tbody>
-            </table>
+            {%- render 'moya-cart-lines', cart: cart -%}
+            <a class="moya-bag__continue" href="{{ routes.root_url }}">{{ 'cart.general.continue_shopping' | t }}</a>
 
             {%- comment -%}
             ----------------------------------------------------------------------------------------------------------------
@@ -158,13 +126,17 @@
                     {%- endif -%}
 
                   {%- when 'accelerated_buttons' -%}
-                    {% if additional_checkout_buttons %}
+                    {% if additional_checkout_buttons and gift_warning == blank %}
                       <div class="additional-checkout-buttons additional-checkout-buttons--vertical" {{ block.shopify_attributes }}>
                         {{- content_for_additional_checkout_buttons -}}
                       </div>
                     {% endif %}
 
                   {%- when 'checkout_button' -%}
+                    {%- if gift_warning != blank -%}
+                      {{- gift_warning -}}
+                      {%- continue -%}
+                    {%- endif -%}
                     {%- assign checkout_button = 'cart.general.checkout' | t -%}
                     {%- render 'button', type: 'submit', icon: 'picto-lock', content: checkout_button, size: 'xl', name: 'checkout', stretch: true, block: block -%}
                 {%- endcase -%}

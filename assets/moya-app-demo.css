@@ -20,6 +20,7 @@ moya-app-demo[data-ready] .moya-demo__stage {
   height: 100svh;
   gap: 0;
 }
+.moya-demo__track { display: contents; }
 .moya-demo__slide {
   position: relative;
   height: var(--demo-height);
@@ -56,13 +57,13 @@ moya-app-demo[data-ready] .moya-demo__slide { grid-area: 1 / 1; }
 .moya-demo__copy h2 {
   margin: 0;
   color: inherit;
-  font: 650 clamp(30px, 3.25vw, 46px)/1.08 var(--heading-font-family, sans-serif);
+  font: 650 46px/1.08 var(--heading-font-family, sans-serif);
   letter-spacing: -.035em;
 }
 .moya-demo__copy p {
   margin: 10px 0 0;
   max-width: 30ch;
-  font: 400 clamp(16px, 1.46vw, 21px)/1.45 var(--text-font-family, sans-serif);
+  font: 400 21px/1.45 var(--text-font-family, sans-serif);
 }
 .moya-demo__phone {
   z-index: 2;
@@ -130,14 +131,6 @@ moya-app-demo[data-ready] .moya-demo__dots {
     width: min(22%, calc(var(--demo-height) * .407));
   }
 }
-@media (max-width: 749px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
-  moya-app-demo { --demo-height: 90svh; --demo-radius: 18px; }
-  .moya-demo__photo::after { background: linear-gradient(#0c0c0cd9, #0c0c0c60 40%, transparent 80%); }
-  .moya-demo__copy { align-self: flex-start; margin: 6% 7% 0; width: 86%; }
-  .moya-demo__copy h2 { font-size: clamp(24px, 4svh, 38px); }
-  .moya-demo__copy p { font-size: clamp(14px, 2svh, 19px); line-height: 1.35; margin-top: 6px; }
-  .moya-demo__phone { width: min(80%, 25.37svh); max-width: none; right: 50%; bottom: 7%; transform: translateX(50%); }
-}
 @media (max-height: 480px) and (orientation: landscape) {
   .moya-demo__copy { width: 45%; margin-left: 5%; }
   .moya-demo__copy h2 { font-size: 24px; }
@@ -147,4 +140,81 @@ moya-app-demo[data-ready] .moya-demo__dots {
 @media (prefers-reduced-motion: no-preference) {
   .moya-demo__preview { transition: opacity .4s ease; }
   .moya-demo__dots button::after { transition: background-color .25s ease; }
+}
+
+@media (max-width: 749px), (max-aspect-ratio: 4/5) {
+  moya-app-demo {
+    --demo-radius: 12px;
+    --stack-width: min(100vw - 40px, 421px);
+    --demo-height: min(calc((100vw - 60px) * 566 / 315), 720px);
+    padding-bottom: 66px;
+  }
+  moya-app-demo[data-ready] { height: auto; }
+  moya-app-demo .moya-demo__stage,
+  moya-app-demo[data-ready] .moya-demo__stage {
+    position: relative;
+    width: min(calc(100% - 40px), 421px);
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  moya-app-demo[data-ready] .moya-demo__track {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: clip;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .moya-demo__slide,
+  .moya-demo__slide[aria-hidden="true"] {
+    visibility: visible;
+    z-index: var(--stack-order);
+    min-width: 0;
+    height: auto;
+    padding-top: calc(var(--demo-height) + 42px);
+    align-items: flex-start;
+  }
+  .moya-demo__photo {
+    inset: 0 20px auto 0;
+    height: var(--demo-height);
+  }
+  .moya-demo__photo::after { display: none; }
+  .moya-demo__slide .moya-demo__photo,
+  .moya-demo__slide .moya-demo__phone {
+    transform: translate3d(calc(var(--stack-exit, 0) * var(--stack-width) + 31px * var(--stack-depth, 0)), 0, 0)
+      scale(calc(1 - .07 * var(--stack-depth, 0)));
+    opacity: var(--stack-opacity, 1);
+  }
+  .moya-demo__phone {
+    width: calc((100% - 20px) * 200 / 315);
+    max-width: none;
+    aspect-ratio: 200 / 434;
+    right: auto;
+    left: calc((100% - 20px) * 57.5 / 315);
+    top: calc(var(--demo-height) * 66 / 566);
+    border-radius: 8.54% / 3.94%;
+    box-shadow: none;
+  }
+  .moya-demo__copy {
+    margin: 0;
+    width: 100%;
+    text-align: center;
+    color: #030202;
+    overflow-wrap: anywhere;
+    opacity: var(--caption-opacity, 1);
+  }
+  .moya-demo__copy h2 { font-size: 20px; font-weight: 600; line-height: 24px; letter-spacing: -.5021px; }
+  .moya-demo__copy p {
+    margin: 10px auto 0;
+    max-width: none;
+    font-size: 16px;
+    line-height: 24px;
+    color: #62625f;
+    text-wrap: balance;
+  }
+  moya-app-demo[data-ready] .moya-demo__dots { top: var(--demo-height); bottom: auto; }
+  .moya-demo__dots button { width: 8px; height: 28px; }
+  .moya-demo__dots button::after { width: 4px; height: 4px; background: #e5e5e5; box-shadow: none; }
+  .moya-demo__dots button[aria-current="true"] { width: 16px; }
+  .moya-demo__dots button[aria-current="true"]::after { width: 12px; border-radius: 2px; background: black; }
 }

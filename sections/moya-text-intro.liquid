@@ -1,6 +1,7 @@
 {% if section.settings.heading != blank or section.settings.description != blank %}
   <div
     class="moya-text-intro"
+    {% if section.settings.anchor != blank %}id="{{ section.settings.anchor | handleize }}"{% endif %}
     style="
       background-color: {{ section.settings.background }};
       color: {{ section.settings.text_color }};
@@ -33,7 +34,7 @@
   .moya-text-intro > h2 {
     margin: 0;
     color: inherit;
-    font: 650 clamp(28px, 3.25vw, 46px)/1.08 var(--heading-font-family);
+    font: 600 46px/1 var(--heading-font-family);
     letter-spacing: -.045em;
     text-transform: none;
   }
@@ -41,22 +42,40 @@
   .moya-text-intro > p {
     margin: 0;
     max-width: 80ch;
-    font: 400 clamp(16px, 1.45833vw, 28px)/1.6 var(--text-font-family);
+    font: 400 21px/1.6 var(--text-font-family);
     letter-spacing: normal;
   }
 
-  @media (max-width: 699px) {
+  @media (min-width: 750px) and (max-width: 1024px) {
     .moya-text-intro {
-      gap: 18px;
+      gap: 20px;
+      padding: calc(var(--intro-top) * 0.7) 40px calc(var(--intro-bottom) * 0.7);
+    }
+
+    .moya-text-intro > h2 {
+      font-size: 38px;
+    }
+
+    .moya-text-intro > p {
+      font-size: 18px;
+    }
+  }
+
+  @media (max-width: 749px) {
+    .moya-text-intro {
+      gap: 12px;
       padding-block: var(--intro-mobile-top) var(--intro-mobile-bottom);
     }
 
     .moya-text-intro > h2 {
-      font-size: clamp(24px, 6.2vw, 28px);
+      font-size: 26px;
     }
 
     .moya-text-intro > p {
-      line-height: 1.55;
+      font-size: 15px;
+      line-height: 1.2;
+      color: #62625F;
+      font-weight: 300;
     }
   }
 {% endstylesheet %}
@@ -66,6 +85,7 @@
   "name": "Moya Text Intro",
   "disabled_on": { "groups": ["header", "footer"] },
   "settings": [
+    { "type": "text", "id": "anchor", "label": "Section anchor ID" },
     {
       "type": "text",
       "id": "heading",

@@ -95,7 +95,9 @@ class MoyaFaq extends HTMLElement {
     const closedHeight =
       summary.getBoundingClientRect().height +
       parseFloat(style.paddingTop) +
-      parseFloat(style.paddingBottom);
+      parseFloat(style.paddingBottom) +
+      parseFloat(style.borderTopWidth) +
+      parseFloat(style.borderBottomWidth);
     const endHeight = expanded ? item.getBoundingClientRect().height : closedHeight;
     item.classList.add('is-animating');
     item.classList.toggle('is-closing', !expanded);
@@ -103,6 +105,7 @@ class MoyaFaq extends HTMLElement {
     const height = item.animate([{ height: `${startHeight}px` }, { height: `${endHeight}px` }], {
       duration,
       easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      fill: 'forwards',
     });
     const fade = answer.animate([{ opacity: startOpacity }, { opacity: expanded ? 1 : 0 }], {
       duration: duration * 0.8,
@@ -113,6 +116,7 @@ class MoyaFaq extends HTMLElement {
     height.onfinish = () => {
       if (this.animations.get(item)?.height !== height) return;
       finish();
+      height.cancel();
       fade.cancel();
     };
   }
