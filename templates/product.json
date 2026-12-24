@@ -110,6 +110,7 @@
         "addendum_6"
       ],
       "settings": {
+        "mobile_gallery_dots": true,
         "subtitle": "A soft companion that hugs you back.",
         "offer_badge": "Launch Offer",
         "addendum_label": "Sale Addendum",
@@ -119,6 +120,8 @@
         "quantity_label": "Quantity",
         "plan_heading": "Choose Your AI Plan",
         "back_to_photos_label": "Back to photos",
+        "coming_soon": true,
+        "coming_soon_label": "Coming Soon",
         "add_to_cart_label": "Add to Cart",
         "show_buy_now": true,
         "buy_now_label": "Buy it now",

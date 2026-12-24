@@ -71,7 +71,7 @@
     <div class="moya-pdp__layout">
       {%- comment -%} Left Column: Product Media + Bundled Product Media {%- endcomment -%}
       <div class="moya-pdp__media-col" aria-label="Explore {{ product.title | escape }}">
-        <div class="moya-pdp__gallery" data-pdp-gallery data-mode="product">
+        <div class="moya-pdp__gallery" data-pdp-gallery data-mode="product" {% if section.settings.mobile_gallery_dots %}data-mobile-dots{% endif %}>
           <div class="moya-pdp__stage" data-pdp-stage>
             <button
               type="button"
@@ -405,12 +405,7 @@
           {%- endif -%}
         </div>
 
-        {%- form 'product',
-          product,
-          is: 'product-form',
-          id: product_form_id,
-          class: 'moya-pdp__form'
-        -%}
+        {%- capture configurator -%}
           <input type="hidden" name="id" value="{{ variant.id }}" data-pdp-variant-id>
           <input type="hidden" value="{{ initial_bundle_id }}" data-pdp-bundle-id>
 
@@ -599,44 +594,48 @@
 
           <p class="moya-pdp__gift-summary" data-gift-summary aria-live="polite" hidden></p>
           {%- comment -%} 3. Device Note + Quantity Stepper Row {%- endcomment -%}
-          <div class="moya-pdp__device-row">
-            <label class="moya-pdp__device-label" for="{{ product_form_id }}-quantity">
-              {{ section.settings.price_note | default: 'One-time purchase · Moya device' | escape }}
-            </label>
-            <div class="moya-pdp__qty" data-pdp-qty>
-              <button
-                type="button"
-                class="moya-pdp__qty-btn"
-                data-qty-step="-1"
-                aria-label="Decrease quantity"
-                disabled
-              >
-                <span aria-hidden="true">&minus;</span>
-              </button>
-              <input
-                id="{{ product_form_id }}-quantity"
-                type="number"
-                class="moya-pdp__qty-input"
-                name="quantity"
-                min="{{ variant.quantity_rule.min | default: 1 }}"
-                step="{{ variant.quantity_rule.increment | default: 1 }}"
-                {% if variant.quantity_rule.max %}max="{{ variant.quantity_rule.max }}"{% endif %}
-                value="{{ variant.quantity_rule.min | default: 1 }}"
-                aria-label="{{ section.settings.quantity_label | default: 'Quantity' | escape }}"
-                data-qty-input
-              >
-              <button
-                type="button"
-                class="moya-pdp__qty-btn"
-                data-qty-step="1"
-                aria-label="Increase quantity"
-              >
-                <span aria-hidden="true">+</span>
-              </button>
+          {%- if section.settings.coming_soon -%}
+            <input type="hidden" data-qty-input value="{{ initial_qty }}">
+          {%- else -%}
+            <div class="moya-pdp__device-row">
+              <label class="moya-pdp__device-label" for="{{ product_form_id }}-quantity">
+                {{ section.settings.price_note | default: 'One-time purchase · Moya device' | escape }}
+              </label>
+              <div class="moya-pdp__qty" data-pdp-qty>
+                <button
+                  type="button"
+                  class="moya-pdp__qty-btn"
+                  data-qty-step="-1"
+                  aria-label="Decrease quantity"
+                  disabled
+                >
+                  <span aria-hidden="true">&minus;</span>
+                </button>
+                <input
+                  id="{{ product_form_id }}-quantity"
+                  type="number"
+                  class="moya-pdp__qty-input"
+                  name="quantity"
+                  min="{{ variant.quantity_rule.min | default: 1 }}"
+                  step="{{ variant.quantity_rule.increment | default: 1 }}"
+                  {% if variant.quantity_rule.max %}max="{{ variant.quantity_rule.max }}"{% endif %}
+                  value="{{ variant.quantity_rule.min | default: 1 }}"
+                  aria-label="{{ section.settings.quantity_label | default: 'Quantity' | escape }}"
+                  data-qty-input
+                >
+                <button
+                  type="button"
+                  class="moya-pdp__qty-btn"
+                  data-qty-step="1"
+                  aria-label="Increase quantity"
+                >
+                  <span aria-hidden="true">+</span>
+                </button>
+              </div>
             </div>
-          </div>
+          {%- endif -%}
 
-          {%- comment -%} 4. Floating / Mobile-Sticky Purchase Dock {%- endcomment -%}
+          {%- comment -%} 4. Purchase Dock {%- endcomment -%}
           <div class="moya-pdp__dock">
             <p class="moya-pdp__purchase-status" data-pdp-purchase-status role="status" hidden></p>
             <div class="moya-pdp__dock-pricing" data-pdp-price-wrap>
@@ -661,6 +660,12 @@
 
             {%- if product.tags contains 'moya-founding-gift' -%}
               <p class="text-sm">This complimentary Pro card is only available with a Moya device.</p>
+            {%- elsif section.settings.coming_soon -%}
+              <div class="moya-pdp__actions">
+                <button type="button" class="moya-pdp__btn moya-pdp__btn--primary" disabled>
+                  {{ section.settings.coming_soon_label | default: 'Coming Soon' | escape }}
+                </button>
+              </div>
             {%- else -%}
               <buy-buttons class="moya-pdp__actions" form="{{ product_form_id }}">
                 <button
@@ -693,7 +698,19 @@
               </buy-buttons>
             {%- endif -%}
           </div>
-        {%- endform -%}
+        {%- endcapture -%}
+        {%- if section.settings.coming_soon -%}
+          <div class="moya-pdp__form">{{ configurator }}</div>
+        {%- else -%}
+          {%- form 'product',
+            product,
+            is: 'product-form',
+            id: product_form_id,
+            class: 'moya-pdp__form'
+          -%}
+            {{ configurator }}
+          {%- endform -%}
+        {%- endif -%}
       </div>
     </div>
   </div>
@@ -774,6 +791,13 @@
   "class": "shopify-section--moya-product-details",
   "settings": [
     {
+      "type": "checkbox",
+      "id": "mobile_gallery_dots",
+      "label": "Use navigation dots on mobile",
+      "info": "On mobile, show full images in a 3:2 frame with dots. Turn off for square images with thumbnails.",
+      "default": true
+    },
+    {
       "type": "text",
       "id": "subtitle",
       "label": "Subtitle",
@@ -826,6 +850,20 @@
       "id": "back_to_photos_label",
       "label": "Back to photos label",
       "default": "Back to photos"
+    },
+    {
+      "type": "checkbox",
+      "id": "coming_soon",
+      "label": "Enable Coming Soon mode",
+      "info": "Replaces quantity and purchase controls on this template only. Other purchase channels remain available.",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "coming_soon_label",
+      "label": "Coming Soon button label",
+      "visible_if": "{{ section.settings.coming_soon }}",
+      "default": "Coming Soon"
     },
     {
       "type": "text",

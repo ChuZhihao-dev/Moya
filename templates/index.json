@@ -656,7 +656,7 @@
     "moya_take_action_bVbgKf": {
       "type": "moya-take-action",
       "settings": {
-        "mode": "shop",
+        "mode": "compact_signup",
         "anchor": "support",
         "shop_image": "shopify://shop_images/moya-take-action.webp",
         "background_image": "shopify://shop_images/624af086ccb2e8a5136f6fce5225ebff5d0a9cf2.webp",

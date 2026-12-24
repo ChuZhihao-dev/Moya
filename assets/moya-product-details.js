@@ -18,7 +18,7 @@ if (!customElements.get('moya-product-details')) {
         this.lightboxCaption = this.querySelector('[data-pdp-lightbox-caption]');
         this.addendumDialog = this.querySelector('[data-pdp-addendum]');
         this.addendumCopy = this.querySelector('[data-addendum-copy]');
-        this.form = this.querySelector('.moya-pdp__form');
+        this.form = this.querySelector('form.moya-pdp__form');
         this.mobileQuery = window.matchMedia('(max-width: 749px)');
 
         this.mode = 'product';
@@ -269,6 +269,7 @@ if (!customElements.get('moya-product-details')) {
       }
 
       syncPurchase(error = '') {
+        if (!this.form) return false;
         const { plan, paid } = this.allocation(Number(this.querySelector('[data-qty-input]').value));
         const unavailable = paid > 0 && plan.dataset.unavailable;
         const message = error || unavailable || '';
