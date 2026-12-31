@@ -12,11 +12,30 @@
     "main": {
       "type": "main-page",
       "disabled": true,
-      "settings": {}
+      "settings": {
+        "content_width": "80ch"
+      }
     },
     "contact": {
       "type": "contact",
-      "settings": {}
+      "settings": {
+        "full_width": true,
+        "subheading": "Contact Us",
+        "title": "Do you have any question?",
+        "heading_tag": "h1",
+        "content": "<p>HONGKONG SOULX LIMITED<br/>Unit 11, 9/F, The Cloud, No. 111 Tung Chau Street,&nbsp;<br/>Tai Kok Tsui, Hong Kong</p>",
+        "text_position": "start",
+        "contact_form_size": "large",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "contact_background": "",
+        "contact_text_color": "",
+        "button_background": "",
+        "button_text_color": ""
+      }
     }
   },
   "order": [

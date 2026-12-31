@@ -18,7 +18,7 @@ function loadScript(url) {
 
 // One sticky stage per section. Only the children move, never the page scroll position.
 class MoyaScienceScenes extends HTMLElement {
-  async connectedCallback() {
+  connectedCallback() {
     this.abort = new AbortController();
     const { signal } = this.abort;
     this.stage = this.querySelector('.moya-scenes__stage');
@@ -58,6 +58,23 @@ class MoyaScienceScenes extends HTMLElement {
       video.addEventListener('error', () => video.classList.remove('has-frame'), { signal });
     }
 
+    // The unstacked HTML is complete without either animation library.
+    const start = () => {
+      if (!this.motionAllowed()) return;
+      this.mobileQuery.removeEventListener('change', start);
+      this.reduced.removeEventListener('change', start);
+      this.initMotion(signal);
+    };
+    this.mobileQuery.addEventListener('change', start, { signal });
+    this.reduced.addEventListener('change', start, { signal });
+    start();
+  }
+
+  motionAllowed() {
+    return !this.reduced.matches && this.hasAttribute(this.mobileQuery.matches ? 'data-mobile-motion' : 'data-motion');
+  }
+
+  async initMotion(signal) {
     try {
       if (!window.gsap) await loadScript(this.dataset.gsap);
       if (!window.ScrollTrigger) await loadScript(this.dataset.trigger);
@@ -129,8 +146,7 @@ class MoyaScienceScenes extends HTMLElement {
     const mobile = this.mobileQuery.matches;
     if (!window.gsap || !window.ScrollTrigger) return;
 
-    const enabled = this.hasAttribute(mobile ? 'data-mobile-motion' : 'data-motion');
-    const allowed = enabled && !this.reduced.matches;
+    const allowed = this.motionAllowed();
     const hold = Number(mobile ? this.dataset.mobileHold : this.dataset.hold) / 100;
     const depth = Number(mobile ? this.dataset.mobileDepth : this.dataset.depth);
     // The stage uses svh so collapsing mobile browser chrome cannot advance a slide.

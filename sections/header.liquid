@@ -59,9 +59,6 @@ the underlying logic of the menu.
     white-space: nowrap;
   }
 
-  #shopify-section-{{ section.id }} [data-moya-cart-link][hidden],
-  #shopify-section-{{ section.id }} [data-moya-count][hidden] { display: none; }
-
   @media screen and (max-width: 1149px) {
     #shopify-section-{{ section.id }} {
       --header-grid-template: "logo secondary-nav main-nav" / auto minmax(0, 1fr) auto;
@@ -321,14 +318,13 @@ the underlying logic of the menu.
             </a>
           {%- endif -%}
 
-          {%- capture device_count -%}{%- render 'moya-device-count', cart: cart -%}{%- endcapture -%}
-          <a href="{{ routes.cart_url }}" data-moya-cart-link {% if cart.item_count == 0 %}hidden{% endif %} data-no-instant class="relative tap-area" {% if settings.cart_type != 'page' and request.page_type != 'cart' %}aria-controls="cart-drawer"{% endif %}>
+          <a href="{{ routes.cart_url }}" data-no-instant class="relative tap-area" {% if settings.cart_type != 'page' and request.page_type != 'cart' %}aria-controls="cart-drawer"{% endif %}>
             <span class="sr-only">{{ 'header.general.open_cart' | t }}</span>
             {%- render 'icon' with 'cart' -%}
 
-            <span class="header__cart-count" data-moya-count {% if device_count == '0' %}hidden{% endif %}>
-              <span class="count-bubble">{{- device_count -}}</span>
-            </span>
+            <div class="header__cart-count">
+              <cart-count class="count-bubble {% if cart.item_count == 0 %}opacity-0{% endif %}" aria-hidden="true">{{ cart.item_count }}</cart-count>
+            </div>
           </a>
           {%- assign shop_product = section.settings.shop_product -%}
           {%- if section.settings.shop_label != blank and shop_product != blank -%}

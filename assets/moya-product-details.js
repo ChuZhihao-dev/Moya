@@ -28,7 +28,6 @@ if (!customElements.get('moya-product-details')) {
         this.addEventListener('click', this.onClick.bind(this), { signal });
         this.addEventListener('keydown', this.onKeydown.bind(this), { signal });
         this.bindSwipe(signal);
-        this.bindBundleSubmit(signal);
         this.bindEditorEvents(signal);
         this.bindAddendumScroll(signal);
         this.bindDialogCancel(signal);
@@ -41,17 +40,6 @@ if (!customElements.get('moya-product-details')) {
         }, { signal });
         qtyInput?.addEventListener('change', () => this.syncQty(), { signal });
 
-        this.giftStock = undefined;
-        this.offer = this.querySelector('[data-gift-offer]');
-        this.defaultPlan = this.querySelector('[data-pdp-plan].is-selected');
-        if (this.offer) {
-          this.setGiftStock(this.offer.dataset.giftCount);
-          document.addEventListener('cart:change', () => this.refreshGiftStock().catch(() => {}), { signal });
-          document.addEventListener('moya:cart-edited', () => this.refreshGiftStock().catch(() => {}), { signal });
-          window.addEventListener('pageshow', event => {
-            if (event.persisted) this.refreshGiftStock().catch(() => {});
-          }, { signal });
-        }
         this.syncQty();
         this.renderGallery();
       }
@@ -230,141 +218,6 @@ if (!customElements.get('moya-product-details')) {
         );
       }
 
-      setGiftStock(count) {
-        const previous = this.giftStock;
-        this.giftStock = Math.max(0, Number(count) || 0);
-        const available = this.giftStock > 0;
-        this.querySelectorAll('[data-gift-benefits]').forEach(card => { card.hidden = !available; });
-        if (available && previous == null) this.selectPlan(this.offer);
-        else if (!available && previous > 0 && this.defaultPlan) this.selectPlan(this.defaultPlan);
-        else this.syncQty();
-      }
-
-      async refreshGiftStock() {
-        const url = new URL(location.href);
-        url.searchParams.set('section_id', this.dataset.offerSection);
-        const request = this.stockRequest = Symbol();
-        const response = await fetch(url, { cache: 'no-store', signal: this.abort.signal });
-        if (!response.ok) throw new Error('Cannot check the offer');
-        const html = new DOMParser().parseFromString(await response.text(), 'text/html');
-        const fresh = html.querySelector('moya-product-details');
-        if (request !== this.stockRequest || !fresh || fresh.dataset.devicePrice !== this.dataset.devicePrice) {
-          throw new Error('Product changed');
-        }
-        const plan = fresh.querySelector('[data-gift-offer]');
-        if (plan && (plan.dataset.giftId !== this.offer.dataset.giftId ||
-            plan.dataset.bundleVariantId !== this.offer.dataset.bundleVariantId ||
-            plan.dataset.totalPrice !== this.offer.dataset.totalPrice)) {
-          throw new Error('Pro offer changed');
-        }
-        this.toggleAttribute('data-extra-gifts', fresh.hasAttribute('data-extra-gifts'));
-        this.setGiftStock(plan?.dataset.giftCount || 0);
-      }
-
-      allocation(quantity) {
-        const plan = this.querySelector('[data-pdp-plan].is-selected');
-        const gifts = Math.min(quantity, this.giftStock || 0);
-        const paid = plan?.dataset.bundleVariantId ? quantity - (plan === this.offer ? gifts : 0) : 0;
-        return { plan, gifts, paid };
-      }
-
-      syncPurchase(error = '') {
-        if (!this.form) return false;
-        const { plan, paid } = this.allocation(Number(this.querySelector('[data-qty-input]').value));
-        const unavailable = paid > 0 && plan.dataset.unavailable;
-        const message = error || unavailable || '';
-        const status = this.querySelector('[data-pdp-purchase-status]');
-        status.textContent = message;
-        status.hidden = !message;
-        const disabled = this.dataset.deviceAvailable !== 'true' || !!unavailable || !!this.adding;
-        this.form.querySelector('.moya-pdp__actions')?.setAttribute('aria-busy', String(!!this.adding));
-        this.form.querySelectorAll('button[type="submit"]').forEach(button => {
-          button.disabled = disabled;
-        });
-        return !disabled;
-      }
-
-      bindBundleSubmit(signal) {
-        if (!this.form) return;
-        this.form.addEventListener(
-          'submit',
-          async (event) => {
-            if (!this.syncPurchase()) {
-              event.preventDefault();
-              event.stopImmediatePropagation();
-              return;
-            }
-            const bundleId = this.querySelector('[data-pdp-bundle-id]')?.value?.trim();
-            if (!bundleId && !this.offer) return;
-
-            event.preventDefault();
-            event.stopImmediatePropagation();
-
-            const submitter = event.submitter;
-            const isBuyNow = submitter?.name === 'checkout';
-            const mainVariantId = Number(this.querySelector('[data-pdp-variant-id]')?.value);
-            const qty = Math.max(1, Number(this.querySelector('[data-qty-input]')?.value) || 1);
-            const planProp = this.querySelector('[data-pdp-plan-property]')?.value || '';
-
-            if (!mainVariantId) return;
-
-            const mainItem = { id: mainVariantId, quantity: qty };
-            if (planProp) mainItem.properties = { 'AI Plan': planProp };
-            if (bundleId) mainItem.properties = { ...mainItem.properties, _moya_pro: '1' };
-
-            const { gifts, paid } = this.allocation(qty);
-            const items = [mainItem];
-            if (gifts) items.push({ id: Number(this.offer.dataset.giftId), quantity: gifts });
-            if (paid) items.push({ id: Number(bundleId), quantity: paid });
-
-            this.adding = true;
-            this.syncPurchase();
-            let error = '';
-            try {
-              if (this.offer) {
-                try {
-                  await this.refreshGiftStock();
-                } catch {
-                  error = 'Unable to verify the offer. Refresh this page before ordering.';
-                  return;
-                }
-                const current = this.allocation(qty);
-                if (current.gifts !== gifts || current.paid !== paid ||
-                    this.querySelector('[data-qty-input]').valueAsNumber !== qty ||
-                    this.querySelector('[data-pdp-plan-property]').value !== planProp) {
-                  error = 'Your selection or gift availability changed. Review the updated total and try again.';
-                  return;
-                }
-              }
-              const root = window.Shopify?.routes?.root || '/';
-              await window.MoyaCart.add(items, this.dataset.offerSection, this.offer?.dataset.giftId);
-              if (gifts) this.setGiftStock(this.giftStock - gifts);
-              if (isBuyNow) {
-                window.location.href = root + (this.hasAttribute('data-extra-gifts') ? 'cart' : 'checkout');
-                return;
-              }
-              document.documentElement.dispatchEvent(
-                new CustomEvent('cart:refresh', { bubbles: true }),
-              );
-              const cartDrawer = document.querySelector('cart-drawer');
-              if (cartDrawer && typeof cartDrawer.show === 'function') {
-                cartDrawer.show();
-              } else {
-                window.location.href = `${root}cart`;
-              }
-            } catch (err) {
-              error = err.message || 'Unable to confirm your cart. Please check it before trying again.';
-              document.documentElement.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true }));
-              if (this.offer) await this.refreshGiftStock().catch(() => {});
-            } finally {
-              this.adding = false;
-              this.syncPurchase(error);
-            }
-          },
-          { capture: true, signal },
-        );
-      }
-
       onClick(event) {
         const stepBtn = event.target.closest('[data-pdp-step]');
         if (stepBtn) {
@@ -443,12 +296,18 @@ if (!customElements.get('moya-product-details')) {
         }
 
         const planBtn = event.target.closest('[data-pdp-plan]');
-        if (planBtn) {
+        if (planBtn && !event.target.closest('a')) {
           this.selectPlan(planBtn);
         }
       }
 
       onKeydown(event) {
+        const planBtn = event.target.closest?.('[data-pdp-plan]');
+        if (planBtn && !event.target.closest('a') && (event.key === 'Enter' || event.key === ' ')) {
+          event.preventDefault();
+          this.selectPlan(planBtn);
+          return;
+        }
         if (!this.gallery?.contains(event.target)) return;
         if (event.key === 'ArrowLeft') {
           event.preventDefault();
@@ -593,18 +452,30 @@ if (!customElements.get('moya-product-details')) {
         this.lightboxMedia.innerHTML = '';
 
         const isMobile = this.mobileQuery.matches;
-        const video =
-          (isMobile && current.querySelector('video.moya-pdp__media--mobile')) ||
-          current.querySelector('video.moya-pdp__media--desktop') ||
-          current.querySelector('video');
+        const viewportEl =
+          (isMobile && current.querySelector('.moya-pdp__media--mobile')) ||
+          (!isMobile && current.querySelector('.moya-pdp__media--desktop')) ||
+          null;
+        const picture = current.querySelector('picture');
+        const video = current.querySelector('video');
         const img = current.querySelector('img');
-        if (video) {
-          const clone = video.cloneNode(true);
+        if (viewportEl?.tagName === 'VIDEO' || (!viewportEl && video)) {
+          const clone = (viewportEl || video).cloneNode(true);
           clone.classList.remove('moya-pdp__media--mobile', 'moya-pdp__media--desktop');
           clone.controls = true;
           clone.muted = false;
           this.lightboxMedia.appendChild(clone);
           clone.play().catch(() => {});
+        } else if (viewportEl?.tagName === 'IMG') {
+          const clone = viewportEl.cloneNode(true);
+          clone.classList.remove('moya-pdp__media--mobile', 'moya-pdp__media--desktop');
+          clone.removeAttribute('sizes');
+          this.lightboxMedia.appendChild(clone);
+        } else if (picture) {
+          const clone = picture.cloneNode(true);
+          clone.querySelector('img')?.removeAttribute('sizes');
+          clone.querySelector('source')?.setAttribute('sizes', '100vw');
+          this.lightboxMedia.appendChild(clone);
         } else if (img) {
           const clone = img.cloneNode(true);
           clone.removeAttribute('sizes');
@@ -664,35 +535,24 @@ if (!customElements.get('moya-product-details')) {
       updatePrice(quantity) {
         const row = this.querySelector('[data-money-sample]');
         if (!row) return;
-        const { plan, gifts, paid } = this.allocation(quantity);
-        const device = Number(this.dataset.devicePrice);
-        const deviceCompare = Number(this.dataset.deviceCompare);
-        const price = device * (quantity - paid) + Number((plan || row).dataset.totalPrice) * paid;
-        const compare = deviceCompare * (quantity - paid) + Number((plan || row).dataset.totalCompare) * paid;
-        if (this.offer) {
-          const free = gifts === quantity;
-          const regular = this.offer.querySelector('[data-regular-price]');
-          if (regular) regular.hidden = free;
-          this.offer.querySelector('[data-gift-label]').hidden = !free;
-          const summary = this.querySelector('[data-gift-summary]');
-          summary.hidden = !gifts;
-          summary.textContent = gifts
-            ? `${gifts} × 12-month Pro activation card included. Activate and renew in the Moya app.` + (paid ? ` ${paid} × regular Pro at the listed price.` : '')
-            : '';
-        }
-        this.syncPurchase();
+        const unitPrice = Number(row.dataset.unitPrice) || 0;
+        const unitCompare = Number(row.dataset.unitCompare) || unitPrice;
+        const price = unitPrice * quantity;
+        const compare = unitCompare * quantity;
         // Use Shopify's rendered currency placement, grouping and decimal precision.
-        const format = cents => row.dataset.moneySample.replace(/\d[\d\s.,'’]*\d/, sample => {
+        const format = (cents, trimZeros = false) => row.dataset.moneySample.replace(/\d[\d\s.,'’]*\d/, sample => {
           const decimal = sample.match(/([^\d])89$/)?.[1];
           const group = sample.match(/^1([^\d])234/)?.[1];
           const [whole, fraction] = (cents / 100).toFixed(decimal ? 2 : 0).split('.');
           const amount = group ? whole.replace(/\B(?=(\d{3})+(?!\d))/g, group) : whole;
-          return decimal ? amount + decimal + fraction : amount;
+          return decimal && !(trimZeros && fraction === '00') ? amount + decimal + fraction : amount;
         });
         row.querySelector('[data-pdp-price]').textContent = format(price);
         const original = row.querySelector('[data-pdp-compare-price]');
         original.hidden = compare <= price;
         original.textContent = compare > price ? format(compare) : '';
+        const savings = row.querySelector('[data-pdp-savings]');
+        if (savings) savings.textContent = 'Save ' + format(compare - price, true);
       }
 
       selectPlan(planBtn) {
@@ -702,17 +562,6 @@ if (!customElements.get('moya-product-details')) {
           btn.setAttribute('aria-pressed', String(selected));
         });
 
-        const propInput = this.querySelector('[data-pdp-plan-property]');
-        if (propInput && planBtn.dataset.planValue) {
-          propInput.value = planBtn.dataset.planValue;
-        }
-
-        const bundleInput = this.querySelector('[data-pdp-bundle-id]');
-        if (bundleInput) {
-          bundleInput.value = planBtn.dataset.bundleVariantId || '';
-        }
-
-        this.syncQty();
         const targetMode = planBtn.dataset.galleryMode || 'product';
         this.setMode(targetMode);
       }

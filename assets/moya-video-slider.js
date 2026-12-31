@@ -46,6 +46,12 @@ if (!customElements.get('moya-films')) {
         if (!visible || document.hidden || !wantsPlay || video.ended) {
           video.pause();
         } else if (video.paused) {
+          const sources = slides[active].querySelector('template');
+          if (sources) {
+            video.append(sources.content);
+            sources.remove();
+            video.load();
+          }
           video.muted = true;
           video.play().catch(() => {
             if (signal.aborted || video !== videos[active]) return;
@@ -120,14 +126,16 @@ if (!customElements.get('moya-films')) {
       select(0);
       this.resize = new ResizeObserver(() => go(active, true));
       this.resize.observe(rail);
-      if (autoplay && !navigator.connection?.saveData) {
-        this.warmup = new IntersectionObserver(([entry]) => {
-          if (!entry.isIntersecting || document.hidden || reduced.matches) return;
-          videos[active].preload = 'auto';
-          this.warmup.disconnect();
-        }, { rootMargin: '600px 0px' });
-        this.warmup.observe(rail);
-      }
+      this.posters = new IntersectionObserver(entries => {
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting) continue;
+          target.poster = target.dataset.poster;
+          this.posters.unobserve(target);
+        }
+      });
+      videos.forEach(video => {
+        if (video.dataset.poster && !video.poster) this.posters.observe(video);
+      });
       this.visibility = new IntersectionObserver(([entry]) => {
         visible = entry.intersectionRatio >= 0.25;
         syncPlayback();
@@ -139,7 +147,7 @@ if (!customElements.get('moya-films')) {
     disconnectedCallback() {
       this.controller.abort();
       this.resize.disconnect();
-      this.warmup?.disconnect();
+      this.posters.disconnect();
       this.visibility.disconnect();
       this.querySelectorAll('video').forEach(video => video.pause());
     }

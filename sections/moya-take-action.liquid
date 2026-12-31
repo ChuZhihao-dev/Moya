@@ -137,6 +137,9 @@
         {%- endif -%}
       </div>
     {%- endif -%}
+    {%- if action.bottom_text != blank -%}
+      <div class="moya-take-action__bottom-text">{{ action.bottom_text }}</div>
+    {%- endif -%}
   </div>
 </div>
 
@@ -290,6 +293,21 @@
     align-items: flex-start;
     text-align: left;
   }
+  .moya-take-action__bottom-text {
+    width: 100%;
+    max-width: 360px;
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .moya-take-action__bottom-text p {
+    margin: 0;
+  }
+  .moya-take-action__bottom-text a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
   .moya-take-action__content--animated {
     animation: moya-take-action-enter var(--mta-duration, 600ms) ease-out var(--mta-delay, 0ms) both;
   }
@@ -304,6 +322,9 @@
     }
   }
   @media (max-width: 749px) {
+    .moya-take-action__bottom-text {
+      font-size: 13px;
+    }
     .moya-take-action--signup {
       display: flex;
       align-items: center;
@@ -643,6 +664,11 @@
       "id": "media_email",
       "label": "Media inquiries email",
       "default": "media@Moya.com"
+    },
+    {
+      "type": "richtext",
+      "id": "bottom_text",
+      "label": "Text below contacts"
     },
     { "type": "header", "content": "Layout" },
     {

@@ -26,14 +26,25 @@ if (!customElements.get('moya-app-demo')) {
       const schedule = () => {
         if (!this.frame) this.frame = requestAnimationFrame(() => this.update());
       };
+      // Keep the sticky layout in place, but only track scroll near the demo.
+      const trackScroll = (enabled) => {
+        if (enabled) window.addEventListener('scroll', schedule, { ...options, passive: true });
+        else window.removeEventListener('scroll', schedule);
+      };
+      this.viewport = new IntersectionObserver(([entry]) => {
+        if (this.mobile.matches || options.signal.aborted) return;
+        trackScroll(entry.isIntersecting);
+        schedule();
+      }, { rootMargin: '100% 0px' });
       const setLayout = () => {
         this.stopTransition();
         this.rear.hidden = this.mobile.matches;
-        window.removeEventListener('scroll', schedule);
+        this.viewport.disconnect();
+        trackScroll(false);
         this.stopStackMotion();
         this.drag = null;
         this.position = 0;
-        if (!this.mobile.matches) window.addEventListener('scroll', schedule, { ...options, passive: true });
+        if (!this.mobile.matches) this.viewport.observe(this);
         this.active = -1;
         this.update();
       };
@@ -56,6 +67,7 @@ if (!customElements.get('moya-app-demo')) {
       this.rear?.remove();
       this.controller?.abort();
       this.resize?.disconnect();
+      this.viewport?.disconnect();
       cancelAnimationFrame(this.frame);
       this.frame = 0;
     }

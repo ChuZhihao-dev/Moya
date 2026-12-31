@@ -2,214 +2,127 @@
 
 <style>
   #Moya-Feature-Bar-{{ section.id }} {
+    --moya-fb-padding-top: {{ section.settings.padding_top }}px;
+    --moya-fb-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --moya-fb-mobile-padding-top: {{ section.settings.mobile_padding_top }}px;
+    --moya-fb-mobile-padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+    --moya-fb-count: {{ section.blocks.size | at_least: 1 }};
     --moya-fb-bg: {{ section.settings.background_color }};
     --moya-fb-title: {{ section.settings.title_color }};
     --moya-fb-text: {{ section.settings.text_color }};
     --moya-fb-icon-size: {{ section.settings.icon_size }}px;
     --moya-fb-divider: {{ section.settings.divider_color | color_modify: 'alpha', divider_alpha }};
     --moya-fb-mobile-bg: {{ section.settings.mobile_background_color }};
-    --moya-fb-divider-color: {{ section.settings.divider_color }};
-    --moya-fb-divider-strength: {{ section.settings.divider_opacity | divided_by: 10.0 }};
   }
   .moya-fb {
-    background-color: var(--moya-fb-bg, #f4f6f4);
-    padding: 56px var(--moya-page-inset) 56px;
-    font-family: var(--text-font-family, sans-serif);
+    padding-block: var(--moya-fb-padding-top) var(--moya-fb-padding-bottom);
+    background: var(--moya-fb-bg);
+    font-family: 'Albert Sans', Arial, sans-serif;
   }
   .moya-fb__grid {
-    width: 100%;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--moya-fb-count), minmax(0, 1fr));
+    max-width: 1280px;
+    margin-inline: auto;
+    border-top: 1px solid var(--moya-fb-divider);
+    padding-top: 43px;
   }
   .moya-fb__item {
-    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 18px;
-    padding: 0 42px;
+    gap: 16px;
+    padding-inline: clamp(12px, 1.69vw, 22px);
     text-align: center;
+    overflow-wrap: anywhere;
   }
-  .moya-fb__item:not(:first-child)::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 50%;
-    width: 1px;
-    height: 134px;
-    transform: translateY(-50%);
-    background-color: var(--moya-fb-divider, rgba(0, 53, 33, 0.1));
+  .moya-fb__item + .moya-fb__item {
+    border-inline-start: 1px solid var(--moya-fb-divider);
   }
   .moya-fb__icon-wrap {
-    flex: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: var(--moya-fb-icon-size, 56px);
-    height: var(--moya-fb-icon-size, 56px);
+    width: var(--moya-fb-icon-size);
+    height: var(--moya-fb-icon-size);
   }
   .moya-fb__icon-img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: contain;
-    -webkit-user-drag: none;
-    user-select: none;
   }
   .moya-fb__content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
     width: 100%;
+    display: grid;
+    gap: 9px;
   }
   .moya-fb__title {
-    margin: 0;
-    color: var(--moya-fb-title, #003521);
-    font-family: var(--text-font-family, sans-serif);
-    font-size: 24px;
-    font-weight: 500;
-    font-style: normal;
-    line-height: 100%;
-    letter-spacing: 0;
+    color: var(--moya-fb-title);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
   }
   .moya-fb__text {
-    margin: 0;
-    color: var(--moya-fb-text, #003521);
-    font-family: var(--text-font-family, sans-serif);
+    color: var(--moya-fb-text);
     font-size: 16px;
     font-weight: 400;
-    font-style: normal;
-    line-height: 150%;
-    letter-spacing: -0.04em;
+    line-height: 1.45;
+    letter-spacing: 0;
+    text-wrap: balance;
   }
   .moya-fb__title p,
   .moya-fb__text p {
     margin: 0;
   }
-
-  @media (min-width: 750px) {
-    .moya-fb__grid {
-      --moya-fb-column-gap: min(84px, 6vw);
-      max-width: 1055px;
-      margin-inline: auto;
-      grid-template-columns: minmax(0, 201fr) minmax(0, 199fr) minmax(0, 190fr) minmax(0, 213fr);
-      column-gap: var(--moya-fb-column-gap);
-      align-items: start;
-    }
-    .moya-fb__item {
-      min-width: 0;
-      padding-inline: 0;
-    }
-    .moya-fb__item:not(:first-child)::before {
-      left: calc(var(--moya-fb-column-gap) / -2);
-      top: 0;
-      transform: none;
-      background-color: var(--moya-fb-divider-color);
-      opacity: var(--moya-fb-divider-strength);
-      -webkit-mask: url('{{ 'moya-feature-divider-desktop.svg' | asset_url }}') center / 1px 134px no-repeat;
-      mask: url('{{ 'moya-feature-divider-desktop.svg' | asset_url }}') center / 1px 134px no-repeat;
-    }
-    .moya-fb__title {
-      line-height: normal;
-    }
-    .moya-fb__text {
-      opacity: 0.6;
-    }
-  }
-
-  @media (min-width: 750px) and (max-width: 1024px) {
-    .moya-fb {
-      padding: 56px 40px;
-    }
+  @media (max-width: 1024px) {
     .moya-fb__grid {
       max-width: 680px;
-      margin-inline: auto;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 44px 36px;
+      row-gap: 36px;
+      padding-block: 32px;
     }
-    .moya-fb__item {
-      min-width: 0;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      padding: 0;
-      text-align: center;
+    .moya-fb__item:nth-child(odd) {
+      border-inline-start: 0;
     }
-    .moya-fb__item:not(:first-child)::before {
-      display: none;
-    }
-    .moya-fb__icon-wrap {
-      width: 40px;
-      height: 40px;
-    }
-    .moya-fb__content {
-      min-width: 0;
-      align-items: center;
-      gap: 6px;
-      overflow-wrap: anywhere;
-    }
-    .moya-fb__title {
-      font-family: var(--text-font-family, sans-serif);
-      font-size: 18px;
-      font-weight: 600;
-      line-height: 1.25;
-    }
-    .moya-fb__text {
-      font-family: var(--text-font-family, sans-serif);
-      font-size: 15px;
-      font-weight: 400;
-      line-height: 1.45;
-      letter-spacing: 0;
-      opacity: 0.65;
-    }
+    .moya-fb__title { font-size: 18px; }
+    .moya-fb__text { font-size: 15px; }
   }
-
   @media (max-width: 749px) {
     .moya-fb {
-      padding: 44px 24px;
-      background-color: var(--moya-fb-mobile-bg, #f0f2f2);
+      padding: var(--moya-fb-mobile-padding-top) 20px var(--moya-fb-mobile-padding-bottom);
+      background: var(--moya-fb-mobile-bg);
     }
     .moya-fb__grid {
-      max-width: 360px;
-      margin-inline: auto;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 36px 20px;
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 350px;
+      row-gap: 23px;
+      padding-block: 26px 0;
     }
     .moya-fb__item {
-      min-width: 0;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      padding: 0;
-      text-align: center;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 14px;
+      padding-inline: 0;
+      text-align: left;
     }
-    .moya-fb__item:not(:first-child)::before {
-      display: none;
-    }
+    .moya-fb__item + .moya-fb__item { border-inline-start: 0; }
     .moya-fb__icon-wrap {
-      width: 32px;
-      height: 32px;
+      flex: none;
+      width: 26px;
+      height: 26px;
     }
     .moya-fb__content {
       min-width: 0;
-      align-items: center;
-      gap: 6px;
-      overflow-wrap: anywhere;
+      gap: 5px;
     }
     .moya-fb__title {
-      font-family: var(--text-font-family, sans-serif);
-      font-size: 16px;
-      font-weight: 600;
+      font-size: 17px;
       line-height: 1.25;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
     }
     .moya-fb__text {
-      font-family: var(--text-font-family, sans-serif);
-      font-size: 14px;
-      font-weight: 300;
-      line-height: 1.4;
-      letter-spacing: 0;
+      font-size: 15px;
+      line-height: 1.45;
+      text-wrap: wrap;
     }
   }
 </style>
@@ -218,7 +131,13 @@
   <div class='moya-fb__grid' role='list'>
     {%- for block in section.blocks -%}
       <div class='moya-fb__item' role='listitem' {{ block.shopify_attributes }}>
-        {%- if block.settings.icon_image != blank -%}
+        {%- if block.settings.icon != 'custom' and block.settings.icon != blank -%}
+          {%- assign icon_file = 'moya-feature-' | append: block.settings.icon | append: '.svg' -%}
+          <picture class='moya-fb__icon-wrap'>
+            <source media="(max-width: 749px)" srcset="{{ icon_file | replace: '.svg', '-mobile.svg' | asset_url }}" width="26" height="26">
+            <img class="moya-fb__icon-img" src="{{ icon_file | asset_url }}" width="34" height="34" loading="lazy" alt="">
+          </picture>
+        {%- elsif block.settings.icon_image != blank -%}
           <span class='moya-fb__icon-wrap'>
             {{
               block.settings.icon_image
@@ -254,37 +173,37 @@
       "max": 96,
       "step": 2,
       "unit": "px",
-      "default": 56
+      "default": 34
     },
     {
       "type": "color",
       "id": "mobile_background_color",
       "label": "Mobile background color",
-      "default": "#f0f2f2"
+      "default": "#f2f2f2"
     },
     {
       "type": "color",
       "id": "background_color",
       "label": "Background color",
-      "default": "#f0f2f2"
+      "default": "#f2f2f2"
     },
     {
       "type": "color",
       "id": "title_color",
       "label": "Title color",
-      "default": "#003521"
+      "default": "#000000"
     },
     {
       "type": "color",
       "id": "text_color",
       "label": "Description color",
-      "default": "#003521"
+      "default": "#495550"
     },
     {
       "type": "color",
       "id": "divider_color",
       "label": "Divider color",
-      "default": "#003521"
+      "default": "#d5ddda"
     },
     {
       "type": "range",
@@ -294,7 +213,55 @@
       "max": 100,
       "step": 5,
       "unit": "%",
-      "default": 10
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "Desktop and tablet spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 34
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile spacing"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 52
     }
   ],
   "blocks": [
@@ -303,10 +270,38 @@
       "name": "Feature",
       "settings": [
         {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "custom",
+          "options": [
+            {
+              "value": "custom",
+              "label": "Custom image or none"
+            },
+            {
+              "value": "warranty",
+              "label": "Warranty"
+            },
+            {
+              "value": "payment",
+              "label": "Payment"
+            },
+            {
+              "value": "returns",
+              "label": "Returns"
+            },
+            {
+              "value": "support",
+              "label": "Support"
+            }
+          ]
+        },
+        {
           "type": "image_picker",
           "id": "icon_image",
           "label": "Icon image",
-          "info": "Leave empty to display text only."
+          "info": "Used when Icon is set to Custom image or none. Leave empty for text only."
         },
         {
           "type": "richtext",
@@ -331,29 +326,33 @@
         {
           "type": "feature",
           "settings": {
-            "title": "<p>Warranty</p>",
-            "description": "<p>Coverage you can count on.</p>"
+            "icon": "warranty",
+            "title": "<p>1-Year Limited Warranty</p>",
+            "description": "<p>Covers defects in materials or workmanship under normal use.</p>"
           }
         },
         {
           "type": "feature",
           "settings": {
-            "title": "<p>Secure Checkout</p>",
-            "description": "<p>Safe and secure payments.</p>"
+            "icon": "payment",
+            "title": "<p>Secure Payment</p>",
+            "description": "<p>Safe and secure <br/>payments.</p>"
           }
         },
         {
           "type": "feature",
           "settings": {
-            "title": "<p>Easy Returns</p>",
-            "description": "<p>Simple, worry-free returns.</p>"
+            "icon": "returns",
+            "title": "<p>30-Day Returns</p>",
+            "description": "<p>Request a return for any reason within 30 days of delivery.</p>"
           }
         },
         {
           "type": "feature",
           "settings": {
-            "title": "<p>Customer Care</p>",
-            "description": "<p>We're here when you need us.</p>"
+            "icon": "support",
+            "title": "<p>Customer Support</p>",
+            "description": "<p>Reply within 1–2 business days.</p>"
           }
         }
       ]

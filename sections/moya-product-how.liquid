@@ -1,10 +1,14 @@
 {{ 'moya-product-how.css' | asset_url | stylesheet_tag }}
 <script type="module" src="{{ 'moya-product-how.js' | asset_url }}"></script>
 
+
+
 <moya-product-how
   class="moya-pdp-how"
   data-motion="{{ section.settings.enable_motion }}"
   data-duration="{{ section.settings.motion_duration }}"
+  data-sequence-autoplay="{{ section.settings.sequence_autoplay }}"
+  data-autoplay-delay="{{ section.settings.autoplay_delay }}"
   style="
     --moya-how-bg: {{ section.settings.background }};
     --moya-how-surface: {{ section.settings.surface_color }};
@@ -179,7 +183,26 @@
       "step": 40,
       "unit": "ms",
       "default": 440
-    }
+    },
+    {
+  "type": "checkbox",
+  "id": "sequence_autoplay",
+  "label": "Enable sequential autoplay",
+  "info": "Play videos in block order and continue from the first video after the last one.",
+  "default": false
+},
+{
+  "type": "range",
+  "id": "autoplay_delay",
+  "label": "Autoplay delay",
+  "info": "Delay before each video starts.",
+  "min": 0,
+  "max": 5000,
+  "step": 100,
+  "unit": "ms",
+  "default": 1400
+}
+    
   ],
   "blocks": [
     {

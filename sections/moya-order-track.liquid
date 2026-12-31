@@ -1,0 +1,303 @@
+{%- assign tracking_id = 'MoyaTracking-' | append: section.id -%}
+
+<moya-order-track
+  class="moya-track"
+  style="background: {{ section.settings.background }}; color: {{ section.settings.text_color }};"
+  data-empty="{{ section.settings.empty_message | escape }}"
+  data-invalid="{{ section.settings.invalid_message | escape }}"
+  data-error="{{ section.settings.error_message | escape }}"
+>
+  <div class="moya-track__intro">
+    <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+      <path d="M22 3 39 12.5V32L22 41 5 32V12.5Z"/>
+      <path d="m5 12.5 17 9 17-9M22 21.5V41M13.5 7.75l17 9.25v7"/>
+    </svg>
+    <{{ section.settings.heading_tag }} class="moya-track__heading">
+      {{ section.settings.heading | default: page.title | escape }}
+    </{{ section.settings.heading_tag }}>
+    {% if section.settings.description != blank %}
+      <p>{{ section.settings.description | escape }}</p>
+    {% endif %}
+  </div>
+
+  <form class="moya-track__form" novalidate>
+    <label for="{{ tracking_id }}" class="sr-only">Tracking number</label>
+    <div class="moya-track__controls">
+      <input
+        class="input"
+        id="{{ tracking_id }}"
+        type="text"
+        placeholder="{{ section.settings.placeholder | escape }}"
+        maxlength="50"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        aria-describedby="{{ tracking_id }}-hint {{ tracking_id }}-status"
+        required
+      >
+      <button class="button" type="submit" aria-controls="{{ tracking_id }}-result">
+        {{ section.settings.button_label | default: 'Track' | escape }}
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 12h16m-6-6 6 6-6 6"/>
+        </svg>
+      </button>
+    </div>
+    <p id="{{ tracking_id }}-status" class="moya-track__status" role="status"></p>
+    <p id="{{ tracking_id }}-hint" class="moya-track__hint">{{ section.settings.hint | escape }}</p>
+    <noscript><a class="link" href="https://www.17track.net/en">Track on 17TRACK</a></noscript>
+  </form>
+  <div class="moya-track__result" hidden>
+    {% if section.settings.result_heading != blank %}
+      <h2 class="moya-track__result-heading">{{ section.settings.result_heading | escape }}</h2>
+    {% endif %}
+    <div id="{{ tracking_id }}-result" class="moya-track__embed"></div>
+  </div>
+</moya-order-track>
+
+{% stylesheet %}
+  .moya-track {
+    display: block;
+    padding: clamp(64px, 8vw, 128px) var(--container-gutter, 20px);
+    text-align: center;
+    font: 400 17px/1.55 'Albert Sans', var(--text-font-family), sans-serif;
+    overflow-wrap: anywhere;
+  }
+
+  .moya-track__intro, .moya-track__form, .moya-track__result {
+    max-width: 660px;
+    margin-inline: auto;
+  }
+
+  .moya-track__intro {
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    text-wrap: balance;
+  }
+
+  .moya-track__heading {
+    font: 600 clamp(32px, 3.6vw, 48px)/1.08 'Albert Sans', var(--heading-font-family), sans-serif;
+    letter-spacing: -.045em;
+    text-transform: none;
+  }
+
+  .moya-track__intro p, .moya-track__hint {
+    opacity: .76;
+  }
+
+  .moya-track__form {
+    margin-top: 32px;
+  }
+
+  .moya-track__controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+
+  .moya-track .input, .moya-track .button {
+    min-height: 56px;
+    border-radius: var(--rounded-button);
+    font-family: inherit;
+    font-size: 16px;
+    letter-spacing: normal;
+  }
+
+  .moya-track .input {
+    min-width: 0;
+    padding-inline: 22px;
+    background: white;
+    color: #1a1a1a;
+    border: 1px solid #d4d4d2;
+  }
+
+  .moya-track .input:focus {
+    border-color: currentColor;
+  }
+
+  .moya-track .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding-inline: 32px;
+    font-weight: 600;
+  }
+
+  .moya-track .button:disabled {
+    opacity: .65;
+    cursor: wait;
+  }
+
+  .moya-track__hint:not(:empty), .moya-track__status:not(:empty) {
+    margin-top: 14px;
+    font-size: 14px;
+  }
+
+  .moya-track .input[aria-invalid="true"] {
+    border-color: #ae3023;
+  }
+
+  .moya-track__result {
+    max-width: 840px;
+    margin-top: 32px;
+    padding: 0 16px 12px;
+    color: #1a1a1a;
+    background: white;
+    text-align: start;
+    border-radius: 20px;
+    box-shadow: 0 4px 24px rgb(0 0 0 / 5%);
+    overflow: hidden;
+  }
+
+  .moya-track__result-heading {
+    padding: 22px 10px 16px;
+    border-bottom: 1px solid #ebebe9;
+    font: 600 21px/1.25 'Albert Sans', var(--heading-font-family), sans-serif;
+    letter-spacing: -.03em;
+    text-transform: none;
+  }
+
+  .moya-track__result iframe {
+    display: block;
+    width: 100%;
+    /* Override the frame chrome injected by 17TRACK, preserving its dynamic height. */
+    min-width: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  @media (max-width: 699px) {
+    .moya-track { font-size: 15px; }
+    .moya-track__intro { gap: 14px; }
+    .moya-track__form { margin-top: 24px; }
+    .moya-track__controls { grid-template-columns: minmax(0, 1fr); }
+    .moya-track .input, .moya-track .button { min-height: 52px; }
+    .moya-track__result {
+      margin: 24px -8px 0;
+      padding: 0 0 6px;
+      border-radius: 14px;
+    }
+    .moya-track__result-heading { padding: 16px; font-size: 18px; }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  let trackingScript;
+
+  function loadTrackingScript() {
+    if (window.YQV5?.trackSingle) return Promise.resolve();
+    if (trackingScript) return trackingScript;
+
+    trackingScript = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      const timeout = setTimeout(fail, 15000);
+
+      function fail() {
+        clearTimeout(timeout);
+        script.remove();
+        trackingScript = null;
+        reject(new Error('17TRACK unavailable'));
+      }
+
+      script.src = 'https://www.17track.net/externalcall.js';
+      script.onerror = fail;
+      script.onload = () => {
+        clearTimeout(timeout);
+        if (window.YQV5?.trackSingle) resolve();
+        else fail();
+      };
+      document.head.append(script);
+    });
+    return trackingScript;
+  }
+
+  customElements.define('moya-order-track', class extends HTMLElement {
+    constructor() {
+      super();
+      this.addEventListener('submit', (event) => this.track(event));
+      this.addEventListener('input', (event) => {
+        event.target.removeAttribute('aria-invalid');
+        this.querySelector('[role="status"]').textContent = '';
+        this.clearResult();
+      });
+    }
+
+    clearResult() {
+      this.querySelector('.moya-track__result').hidden = true;
+      this.querySelector('.moya-track__embed').replaceChildren();
+    }
+
+    async track(event) {
+      event.preventDefault();
+      const input = this.querySelector('input');
+      const button = this.querySelector('button');
+      const status = this.querySelector('[role="status"]');
+      const result = this.querySelector('.moya-track__embed');
+      const number = input.value.trim();
+      if (button.disabled) return;
+      if (number.length < 2) {
+        input.setAttribute('aria-invalid', 'true');
+        status.textContent = number
+          ? this.dataset.invalid || 'Please enter the full tracking number.'
+          : this.dataset.empty || 'Enter your tracking number.';
+        input.focus();
+        return;
+      }
+
+      button.disabled = true;
+      status.textContent = 'Loading tracking details…';
+      this.clearResult();
+      try {
+        await loadTrackingScript();
+        if (!this.isConnected || input.value.trim() !== number) return;
+        this.querySelector('.moya-track__result').hidden = false;
+        window.YQV5.trackSingle({
+          YQ_ContainerId: result.id,
+          YQ_Height: 560,
+          YQ_Fc: '0',
+          YQ_Lang: 'en',
+          YQ_RmHeader: true,
+          YQ_RmAD: true,
+          YQ_Num: number
+        });
+        const frame = result.querySelector('iframe');
+        if (!frame) throw new Error('Missing tracking frame');
+        frame.title = 'Shipment tracking details';
+        status.textContent = '';
+      } catch {
+        this.clearResult();
+        status.textContent = this.dataset.error || 'Tracking is unavailable. Please try again.';
+      } finally {
+        button.disabled = false;
+      }
+    }
+  });
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Moya order tracking",
+  "tag": "section",
+  "enabled_on": { "templates": ["page"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Track Your MoYa Shipment" },
+    {
+      "type": "select", "id": "heading_tag", "label": "Heading level",
+      "options": [{"value":"h1","label":"H1"},{"value":"h2","label":"H2"}],
+      "default": "h2"
+    },
+    { "type": "textarea", "id": "description", "label": "Description", "default": "Enter your tracking number below to see exactly where your MoYa is — from our warehouse to your door." },
+    { "type": "text", "id": "placeholder", "label": "Placeholder", "default": "Enter your tracking number" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Track" },
+    { "type": "text", "id": "hint", "label": "Help text", "default": "You'll find your tracking number in your shipping confirmation email." },
+    { "type": "text", "id": "empty_message", "label": "Empty field message", "default": "Please enter your tracking number." },
+    { "type": "text", "id": "invalid_message", "label": "Incomplete number message", "default": "Please enter the full tracking number from your shipping confirmation email." },
+    { "type": "text", "id": "result_heading", "label": "Results heading", "default": "Shipment details" },
+    { "type": "text", "id": "error_message", "label": "Loading error message", "default": "Tracking is temporarily unavailable. Please try again." },
+    { "type": "color", "id": "background", "label": "Background", "default": "#f0f0ef" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#1a1a1a" }
+  ],
+  "presets": [{ "name": "Moya order tracking" }]
+}
+{% endschema %}

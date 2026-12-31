@@ -14,7 +14,7 @@
       "name": "Moya Hero",
       "settings": {
         "image": "shopify://shop_images/moya-hero-reading-1600.webp",
-        "mobile_image": "shopify://shop_images/moya-hero-reading-mobile.webp",
+        "mobile_image": "shopify://shop_images/83d429e932ae00bb0d8a27558b6dffeb.webp",
         "mode": "screen",
         "height": 900,
         "mobile_height": 680,
@@ -36,7 +36,7 @@
       "settings": {
         "anchor": "film-intro",
         "heading": "A hug says a lot.",
-        "description": "Love in a hug / Ease in a hug / Comfort in a hug",
+        "description": "<p>Love in a hug / Ease in a hug / Comfort in a hug</p>",
         "background": "#faf9f7",
         "text_color": "#000000",
         "padding_top": 160,
@@ -88,7 +88,7 @@
         "item_KXnpjz": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/moya-link-warmth.svg",
+            "image": "shopify://shop_images/img.png",
             "title": "Hugs & Gentle pats",
             "link": "#science-touch"
           }
@@ -96,7 +96,7 @@
         "item_4bzM84": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/moya-link-warmth.svg",
+            "image": "shopify://shop_images/img_72db4114-569b-49f8-acb7-c2a13c3e8aea.png",
             "title": "Warmth & Breathing",
             "link": "#science-warmth"
           }
@@ -104,7 +104,7 @@
         "item_y8pP77": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/moya-link-base.svg",
+            "image": "shopify://shop_images/img_d52363d3-3e9a-47e5-82e7-45723ae6353b.png",
             "title": "Conversation & Storytelling",
             "link": "#science-bedtime"
           }
@@ -112,7 +112,7 @@
         "item_63RHjY": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/moya-link-base.svg",
+            "image": "shopify://shop_images/img_92042fc0-9cf4-4c46-966f-fd331feded6a.png",
             "title": "An easygoing AI friend",
             "link": "#science-conversation"
           }
@@ -312,6 +312,21 @@
         "mobile_look_down_video": "shopify://files/videos/moya-talk-look-down-mobile.mp4"
       }
     },
+    "moya_text_intro_f4kU9K": {
+      "type": "moya-text-intro",
+      "name": "Moya Text Intro",
+      "settings": {
+        "anchor": "",
+        "heading": "The science behind Moya",
+        "description": "<p>Inspired by how we find comfort in<br/>touch, warmth, and conversation.</p>",
+        "background": "#faf9f7",
+        "text_color": "#000000",
+        "padding_top": 0,
+        "padding_bottom": 100,
+        "mobile_padding_top": 74,
+        "mobile_padding_bottom": 52
+      }
+    },
     "moya_science_scenes_NMadet": {
       "type": "moya-science-scenes",
       "blocks": {
@@ -320,7 +335,7 @@
           "settings": {
             "title": "Responsive hugs",
             "anchor": "science-touch",
-            "description": "Research linked handholding and a hug to a smaller rise in heart rate under stress. This informed Moya’s hug design.",
+            "description": "Research linked handholding and a hug\nto a smaller rise in heart rate under\nstress. This informed Moya’s hug design.",
             "narrow_overlay": false,
             "side": "left",
             "video": "shopify://files/videos/science-hug-pat.mp4",
@@ -336,7 +351,7 @@
           "settings": {
             "title": "Gentle warmth",
             "anchor": "science-warmth",
-            "description": "Warmth can feel more pleasant when your body is cooler. Moya brings gentle, reassuring warmth to your back.",
+            "description": "Warmth can feel more pleasant when\nyour body is cooler. Moya brings gentle,\nreassuring warmth to your back.",
             "narrow_overlay": false,
             "side": "right",
             "video": "shopify://files/videos/science-warmth.mp4",
@@ -368,12 +383,12 @@
           "settings": {
             "title": "Connection",
             "anchor": "science-conversation",
-            "description": "Active listening can help people feel understood. Moya listens closely, asks follow-up questions, and builds on what you’ve shared.",
+            "description": "Active listening can help\npeople feel understood. Moya\nlistens closely, asks follow-up\nquestions, and builds on what\nyou’ve shared.",
             "narrow_overlay": true,
             "side": "left",
             "video": "shopify://files/videos/moya-app-pop.mp4",
             "mobile_focus_x": 50,
-            "loop": false,
+            "loop": true,
             "trend": "none",
             "metric": "",
             "note": "Illustrative trend"
@@ -402,8 +417,9 @@
       "type": "moya-text-intro",
       "name": "Moya Text Intro",
       "settings": {
+        "anchor": "",
         "heading": "The Moya App",
-        "description": "Adjust the warmth / Explore Moya’s dreams / Revisi",
+        "description": "<p>Control / Dreams / Memories</p>",
         "background": "#faf9f7",
         "text_color": "#000000",
         "padding_top": 160,
@@ -430,22 +446,22 @@
           "type": "slide",
           "settings": {
             "heading": "Dreams",
-            "description": "Pick a day to open Moya’s dream journal and explore an illustrated dream.",
+            "description": "Revisit Moya’s dreams—\na little gift for you.",
             "preset": "dreams",
             "image": "shopify://shop_images/moya-app-dream-bedroom.webp",
             "mirror": true,
-            "screen": "shopify://shop_images/moya-app-scroll-dream.webp"
+            "screen": "shopify://shop_images/App_-Dreams-_-desktop.webp"
           }
         },
         "memories": {
           "type": "slide",
           "settings": {
             "heading": "Memories",
-            "description": "Revisit the little things you’ve shared with Moya, all in one place.",
+            "description": "Mark the highlights of your\nconversations, and keep moments of\ncomfort and encouragement close.",
             "preset": "memories",
             "image": "shopify://shop_images/moya-app-memories-5026.webp",
             "mirror": true,
-            "screen": "shopify://shop_images/moya-science-app-memories.webp"
+            "screen": "shopify://shop_images/app-demo-phone.webp"
           }
         }
       },
@@ -469,8 +485,9 @@
           "type": "feature",
           "settings": {
             "heading": "Materials",
-            "description": "A soft, removable plush cover over supportive filling.",
-            "video": "shopify://files/videos/how-material-knit.mp4",
+            "description": "A removable cover in soft, textured plush.\nA slow-recovery core for gentle support.",
+            "image": "shopify://shop_images/how-material-knit.jpg",
+            "video": "shopify://files/videos/how-material-knit_eb6c91a7-b3c2-46bf-b148-4b424e9257e9.mp4",
             "alt": "",
             "focus": 50,
             "loop": false,
@@ -483,7 +500,8 @@
           "settings": {
             "heading": "Air-powered embrace",
             "description": "Air chambers we designed in-house let Moya’s soft arms gently wrap around you.",
-            "image": "shopify://shop_images/gallery-bedside-5158.jpg",
+            "image": "shopify://shop_images/how-movement.jpg",
+            "video": "shopify://files/videos/how-movement_6a8e7157-e601-4744-9a8d-3f8c72ecc0e5.mp4",
             "alt": "",
             "focus": 74,
             "loop": false,
@@ -496,7 +514,8 @@
           "settings": {
             "heading": "An embrace that adjusts",
             "description": "When Moya senses you’re lying on your side, it automatically releases some air from its arms for a gentler hold.",
-            "video": "shopify://files/videos/how-movement.mp4",
+            "image": "shopify://shop_images/how-posture-unfold-v6.jpg",
+            "video": "shopify://files/videos/how-posture-unfold-v6.mp4",
             "alt": "",
             "focus": 50,
             "loop": false,
@@ -508,8 +527,9 @@
           "type": "feature",
           "settings": {
             "heading": "Friend",
-            "description": "An AI friend that listens closely, asks follow-up questions, and offers practical self-care suggestions. As Moya builds on what you’ve shared, your connection can deepen.",
-            "video": "shopify://files/videos/how-companion.mp4",
+            "description": "An AI friend that listens closely, asks\nfollow-up questions, and offers practical\nself-care suggestions. As Moya builds on\nwhat you’ve shared, your connection can\ndeepen.",
+            "image": "shopify://shop_images/how-companion.jpg",
+            "video": "shopify://files/videos/how-companion_35d799d8-ba0f-42b0-ba3e-ed4110e315d6.mp4",
             "alt": "",
             "focus": 50,
             "loop": false,
@@ -533,6 +553,82 @@
         "inset": 7,
         "mobile_gap": 48,
         "mobile_padding": 64
+      }
+    },
+    "moya_text_intro_TkeFhr": {
+      "type": "moya-text-intro",
+      "name": "Moya Text Intro",
+      "settings": {
+        "anchor": "",
+        "heading": "Pre-order",
+        "description": "<p>Thank you for believing in Moya and supporting us from<br/>the very beginning. Your trust means a great deal to us.<br/><br/>Pre-orders are expected to ship in March. We sincerely<br/>appreciate your patience and look forward to bringing Moya to you.<br/><br/>If you have any questions, please feel free to reach out to us at <a href=\"mailto:contact@soulx.world\" title=\"mailto:contact@soulx.world\">contact@soulx.world</a>.</p>",
+        "background": "#f2f2f2",
+        "text_color": "#000000",
+        "padding_top": 100,
+        "padding_bottom": 24,
+        "mobile_padding_top": 52,
+        "mobile_padding_bottom": 50
+      }
+    },
+    "moya_feature_bar_gmr8aA": {
+      "type": "moya-feature-bar",
+      "blocks": {
+        "feature_CccjE7": {
+          "type": "feature",
+          "settings": {
+            "icon": "warranty",
+            "icon_image": "shopify://shop_images/Icon.svg",
+            "title": "<p>1-Year Limited Warranty</p>",
+            "description": "<p>Covers defects in materials or workmanship under normal use.</p>"
+          }
+        },
+        "feature_y8P9MW": {
+          "type": "feature",
+          "settings": {
+            "icon": "payment",
+            "icon_image": "shopify://shop_images/Icon_1.svg",
+            "title": "<p>Secure Payment</p>",
+            "description": "<p>Safe and secure <br/>payments.</p>"
+          }
+        },
+        "feature_jmyX8b": {
+          "type": "feature",
+          "settings": {
+            "icon": "returns",
+            "icon_image": "shopify://shop_images/Icon_2.svg",
+            "title": "<p>30-Day Returns</p>",
+            "description": "<p>Request a return for any reason within 30 days of delivery.</p>"
+          }
+        },
+        "feature_LL9byR": {
+          "type": "feature",
+          "settings": {
+            "icon": "support",
+            "icon_image": "shopify://shop_images/Icon_3.svg",
+            "title": "<p>Customer Support</p>",
+            "description": "<p>Reply within 1–2 business days.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "feature_CccjE7",
+        "feature_y8P9MW",
+        "feature_jmyX8b",
+        "feature_LL9byR"
+      ],
+      "name": "Moya Feature Bar",
+      "settings": {
+        "icon_size": 34,
+        "mobile_background_color": "#f2f2f2",
+        "background_color": "#f2f2f2",
+        "title_color": "#000000",
+        "text_color": "#495550",
+        "divider_color": "#d5ddda",
+        "divider_opacity": 100,
+        "padding_top": 34,
+        "padding_bottom": 100,
+        "mobile_padding_top": 16,
+        "mobile_padding_bottom": 52
       }
     },
     "moya_research": {
@@ -586,6 +682,7 @@
         "award_4",
         "award_5"
       ],
+      "disabled": true,
       "settings": {
         "eyebrow": "Recognition",
         "heading": "Innovation & Research",
@@ -600,59 +697,6 @@
         "mobile_bottom": 16
       }
     },
-    "moya_feature_bar_gmr8aA": {
-      "type": "moya-feature-bar",
-      "blocks": {
-        "feature_CccjE7": {
-          "type": "feature",
-          "settings": {
-            "icon_image": "shopify://shop_images/Icon.svg",
-            "title": "<p>Warranty</p>",
-            "description": "<p>Coverage you can count&nbsp;<br/>on.</p>"
-          }
-        },
-        "feature_y8P9MW": {
-          "type": "feature",
-          "settings": {
-            "icon_image": "shopify://shop_images/Icon_1.svg",
-            "title": "<p>Secure Checkout</p>",
-            "description": "<p>Safe and secure&nbsp;<br/>payments.</p>"
-          }
-        },
-        "feature_jmyX8b": {
-          "type": "feature",
-          "settings": {
-            "icon_image": "shopify://shop_images/Icon_2.svg",
-            "title": "<p>Easy Returns</p>",
-            "description": "<p>Simple, worry-free&nbsp;<br/>returns.</p>"
-          }
-        },
-        "feature_LL9byR": {
-          "type": "feature",
-          "settings": {
-            "icon_image": "shopify://shop_images/Icon_3.svg",
-            "title": "<p>Customer Care</p>",
-            "description": "<p>We're here when you&nbsp;<br/>need us.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "feature_CccjE7",
-        "feature_y8P9MW",
-        "feature_jmyX8b",
-        "feature_LL9byR"
-      ],
-      "name": "Moya Feature Bar",
-      "settings": {
-        "icon_size": 48,
-        "mobile_background_color": "#f0f0ef",
-        "background_color": "#f0f0ef",
-        "title_color": "#000000",
-        "text_color": "#000000",
-        "divider_color": "#385950",
-        "divider_opacity": 15
-      }
-    },
     "moya_take_action_bVbgKf": {
       "type": "moya-take-action",
       "settings": {
@@ -664,7 +708,7 @@
         "overlay_color": "#000000",
         "overlay_opacity": 60,
         "kicker": "Stay close",
-        "heading": "Take Action",
+        "heading": "Take Action",
         "description": "<p>Join the early access waitlist and be first in line when MoYa Launched.</p><p>No payment required to reserve your spot.</p>",
         "text_color": "#ffffff",
         "shop_label": "Shop Moya",
@@ -680,6 +724,7 @@
         "general_email": "info@Moya.com",
         "media_label": "Media Inquiries:",
         "media_email": "media@Moya.com",
+        "bottom_text": "<p><strong>HONGKONG SOULX LIMITED</strong><br/>Unit 11, 9/F, The Cloud, No. 111 Tung Chau Street, Tai Kok Tsui, Hong Kong</p>",
         "alignment": "center",
         "padding_vertical": 90,
         "padding_vertical_mobile": 45,
@@ -695,12 +740,14 @@
     "moya_video_slider_nGQK6e",
     "moya_image_links_ccJ9c4",
     "moya_talk",
+    "moya_text_intro_f4kU9K",
     "moya_science_scenes_NMadet",
     "moya_text_intro_JdQqpC",
     "moya_app_demo",
     "moya_how_layout",
-    "moya_research",
+    "moya_text_intro_TkeFhr",
     "moya_feature_bar_gmr8aA",
+    "moya_research",
     "moya_take_action_bVbgKf"
   ]
 }

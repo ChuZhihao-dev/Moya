@@ -1,4 +1,3 @@
-{%- capture gift_warning -%}{%- render 'moya-gift-warning', cart: cart -%}{%- endcapture -%}
 <div class="container">
   {%- if cart.item_count == 0 -%}
     <div class="empty-state">
@@ -32,7 +31,11 @@
             ORDER SUMMARY
             ----------------------------------------------------------------------------------------------------------------
             {%- endcomment -%}
-            {%- render 'moya-cart-lines', cart: cart -%}
+            <div class="moya-bag__lines">
+              {%- for item in cart.items -%}
+                {%- render 'line-item', line_item: item, show_desktop_quantity: true -%}
+              {%- endfor -%}
+            </div>
             <a class="moya-bag__continue" href="{{ routes.root_url }}">{{ 'cart.general.continue_shopping' | t }}</a>
 
             {%- comment -%}
@@ -126,17 +129,13 @@
                     {%- endif -%}
 
                   {%- when 'accelerated_buttons' -%}
-                    {% if additional_checkout_buttons and gift_warning == blank %}
+                    {% if additional_checkout_buttons %}
                       <div class="additional-checkout-buttons additional-checkout-buttons--vertical" {{ block.shopify_attributes }}>
                         {{- content_for_additional_checkout_buttons -}}
                       </div>
                     {% endif %}
 
                   {%- when 'checkout_button' -%}
-                    {%- if gift_warning != blank -%}
-                      {{- gift_warning -}}
-                      {%- continue -%}
-                    {%- endif -%}
                     {%- assign checkout_button = 'cart.general.checkout' | t -%}
                     {%- render 'button', type: 'submit', icon: 'picto-lock', content: checkout_button, size: 'xl', name: 'checkout', stretch: true, block: block -%}
                 {%- endcase -%}

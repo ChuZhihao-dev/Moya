@@ -35,18 +35,27 @@
     "heading_letter_spacing": -2,
     "text_font": "outfit_n4",
     "moya_smooth_scroll": "all",
-    "show_page_transition": true,
+    "show_page_transition": false,
+    "zoom_image_on_hover": false,
     "heading_apparition": "split_fade",
     "product_color_display": "swatch",
     "product_info_alignment": "start",
     "cart_icon": "shopping_cart",
     "cart_show_free_shipping_threshold": true,
     "cart_free_shipping_threshold": "5000",
-    "social_facebook": "https://www.facebook.com/people/SoulX-Moya/61585266765599/",
+    "social_facebook": "",
     "social_instagram": "https://www.instagram.com/soulx_moya/",
+    "social_tiktok": "https://www.tiktok.com/@innermoya",
     "checkout_accent_color": "#f0c417",
     "checkout_button_color": "#1a1a1a",
-    "content_for_index": []
+    "content_for_index": [],
+    "blocks": {
+      "12412247409707363845": {
+        "type": "shopify://apps/contentsquare-analytics/blocks/csq_tag_snippet_script/019a7cb2-3ace-7c1e-bb5d-112ee54f5310",
+        "disabled": false,
+        "settings": {}
+      }
+    }
   },
   "presets": {
     "Sound": {

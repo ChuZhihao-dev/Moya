@@ -480,6 +480,22 @@ moya-product-details[data-motion='false'] .moya-pdp__slide {
   font-variant-numeric: tabular-nums;
 }
 
+.moya-pdp__plan-top:has(.moya-pdp__plan-price-note) {
+  align-items: flex-start;
+}
+
+.moya-pdp__plan-price-note {
+  display: block;
+  margin-top: 2px;
+  text-align: right;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--moya-pdp-muted, #6e6e70);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .moya-pdp__plan-price strong {
   font-weight: 650;
 }
@@ -496,13 +512,54 @@ moya-product-details[data-motion='false'] .moya-pdp__slide {
   color: var(--moya-pdp-muted, #6e6e70);
 }
 
+.moya-pdp__plan-desc :is(p, ul, ol, h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+}
+
+.moya-pdp__plan-desc > * + * {
+  margin-top: 0.4em;
+}
+
+.moya-pdp__plan-desc :is(ul, ol) {
+  padding-inline-start: 1.25em;
+}
+
+.moya-pdp__plan-desc a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* 2. The First Batch Card */
 .moya-pdp__batch {
-  border: 1px solid #d9e1de;
-  background: #ffffff;
-  border-radius: 24px;
-  padding: 18px 20px;
+  container-type: inline-size;
+  background: #fff;
+  border-radius: 26px;
+  overflow: hidden;
   color: #161616;
+}
+
+.moya-pdp__batch-body {
+  display: grid;
+  grid-template-columns: 38% minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5%;
+  padding-block: clamp(16px, 3.7cqi, 24px);
+}
+
+.moya-pdp__batch-media :is(img, svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 7 / 8;
+  object-fit: contain;
+}
+
+.moya-pdp__batch-content {
+  display: grid;
+  gap: clamp(12px, 3.6cqi, 20px);
+  padding-inline-end: clamp(10px, 3cqi, 20px);
+  overflow-wrap: anywhere;
 }
 
 .moya-pdp__batch-header {
@@ -510,101 +567,96 @@ moya-product-details[data-motion='false'] .moya-pdp__slide {
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 12px;
-  margin-bottom: 8px;
-  overflow-wrap: anywhere;
 }
 
 .moya-pdp__batch-edition {
-  margin-inline-start: auto;
   color: #6e6e70;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .moya-pdp__batch-title {
   margin: 0;
-  font-size: 20px;
-  font-weight: 600;
+  font: inherit;
+  font-size: clamp(16px, 4.6cqi, 24px);
+  font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.2;
-  color: #101010;
-}
-
-.moya-pdp__batch-body {
-  display: grid;
-  grid-template-columns: minmax(110px, 37%) minmax(0, 1fr);
-  align-items: center;
-  gap: 16px;
-}
-
-.moya-pdp__batch-body--text-only {
-  grid-template-columns: 1fr;
-}
-
-.moya-pdp__batch-media {
-  aspect-ratio: 1 / 1;
-  border-radius: 14px;
-  overflow: hidden;
-  background: transparent;
-  display: grid;
-  place-items: center;
-}
-
-.moya-pdp__batch-media :is(img, svg) {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
+  text-transform: none;
 }
 
 .moya-pdp__batch-list {
   margin: 0;
   padding: 0;
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  display: grid;
+  gap: clamp(9px, 2.1cqi, 12px);
 }
+
+.moya-pdp__batch-list:empty { display: none; }
 
 .moya-pdp__batch-list li {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.35;
-  color: #161616;
-}
-
-.moya-pdp__batch-list li span {
-  overflow-wrap: anywhere;
+  gap: clamp(5px, 1.4cqi, 8px);
+  font-size: clamp(12px, 3.08cqi, 16px);
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 .moya-pdp__batch-list :is(svg, img) {
-  width: 18px;
-  height: 18px;
+  width: 1.125em;
+  height: 1.125em;
   object-fit: contain;
-  flex: 0 0 18px;
-  color: #6e6e70;
+  flex: none;
+  color: #456b59;
 }
 
-.moya-pdp__batch-fallback-copy {
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--moya-pdp-muted, #6e6e70);
-}
-
-.moya-pdp__batch-fallback-copy p {
-  margin: 0;
+@container (max-width: 399px) {
+  .moya-pdp__batch-body {
+    grid-template-columns: 34% minmax(0, 1fr);
+  }
 }
 
 /* 3. Device Note + Quantity Stepper Row */
 .moya-pdp__device-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  container-type: inline-size;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  gap: 4px 16px;
   padding-bottom: 10px;
   border-bottom: 1px solid #d2d2d0;
+}
+
+.moya-pdp__assurances {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #456b59;
+  font-size: clamp(12px, 3.45cqi, 14px);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.moya-pdp__assurances li {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.moya-pdp__assurances li + li::before {
+  content: '';
+  flex: none;
+  width: 4px;
+  height: 4px;
+  margin-inline: clamp(5px, 2.5cqi, 12px);
+  border-radius: 50%;
+  background: #829888;
 }
 
 .moya-pdp__device-label {
@@ -662,14 +714,6 @@ moya-product-details[data-motion='false'] .moya-pdp__slide {
 }
 
 /* 4. Purchase Dock */
-.moya-pdp__dock:has(.moya-pdp__purchase-status:not([hidden])) { flex-wrap: wrap; }
-.moya-pdp__purchase-status {
-  width: 100%;
-  margin: 0;
-  font-size: 14px;
-  color: #963d21;
-}
-
 .moya-pdp__dock {
   display: flex;
   align-items: center;
@@ -688,6 +732,23 @@ moya-product-details[data-motion='false'] .moya-pdp__slide {
   align-items: flex-start;
   gap: 3px;
   flex: 0 0 auto;
+}
+
+.moya-pdp__price-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.moya-pdp__save-badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #e2eee5;
+  color: #275640;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.2;
 }
 
 .moya-pdp__price-row {
@@ -1260,42 +1321,10 @@ moya-product-details[data-motion='false'] .moya-pdp__slide {
     font-size: 13px;
   }
 
-  .moya-pdp__batch {
-    padding: 16px;
-    border-radius: 14px;
-    border: 1px solid #d3d3d5;
-  }
-
-  .moya-pdp__batch-title {
-    font-size: 16px;
-  }
-
-  .moya-pdp__batch-body {
-    grid-template-columns: minmax(96px, 34%) minmax(0, 1fr);
-    gap: 12px;
-  }
-
-  .moya-pdp__batch-edition { font-size: 12px; }
-  .moya-pdp__batch-list :is(svg, img) {
-    width: 15px;
-    height: 15px;
-    flex-basis: 15px;
-  }
-
-  .moya-pdp__batch-list {
-    gap: 10px;
-  }
-
-  .moya-pdp__batch-list li {
-    font-size: 12px;
-    font-weight: 400;
-    gap: 4px;
-  }
-
   .moya-pdp__device-row {
     padding-bottom: 0;
     border-bottom: 0;
-    gap: 6px;
+    gap: 10px 6px;
   }
 
   .moya-pdp__device-label { font-size: 14px; }
@@ -1518,18 +1547,4 @@ moya-product-details[data-motion='false'] .moya-pdp__lightbox[open]::backdrop {
     transition: none;
     animation: none;
   }
-}
-
-.moya-pdp__gift-summary {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.45;
-  color: var(--moya-pdp-accent);
-}
-
-.moya-pdp__plan-price[data-gift-label] {
-  font-size: 14px;
-  text-align: right;
-  white-space: normal;
-  color: var(--moya-pdp-accent);
 }

@@ -1,0 +1,187 @@
+{%- comment -%}
+  Renders a product detail gallery slide with optional mobile media override.
+  Uses <picture> for image/image pairs to avoid double downloads, and
+  viewport-scoped elements (.moya-pdp__media--desktop / --mobile) when either
+  side is a video.
+{%- endcomment -%}
+{%- liquid
+  assign slide_eager = eager | default: false
+
+  assign desktop_is_video = false
+  if desktop.media_type == 'video' or desktop.sources != blank
+    assign desktop_is_video = true
+  endif
+  assign desktop_img = desktop.image | default: desktop.preview_image
+  if desktop_img == blank and desktop.media_type == 'image'
+    assign desktop_img = desktop
+  endif
+
+  assign has_mobile = false
+  assign mobile_is_video = false
+  assign mobile_img = nil
+  if mobile != blank
+    if mobile.media_type == 'video' or mobile.sources != blank
+      assign mobile_is_video = true
+      assign has_mobile = true
+    else
+      assign mobile_img = mobile.image | default: mobile.preview_image
+      if mobile_img == blank and mobile.media_type == 'image'
+        assign mobile_img = mobile
+      endif
+      if mobile_img != blank
+        assign has_mobile = true
+      endif
+    endif
+  endif
+-%}
+
+{%- if has_mobile and desktop_is_video == false and mobile_is_video == false and desktop_img != blank -%}
+  <picture class="moya-pdp__picture">
+    <source
+      media="(max-width: 749px)"
+      srcset="{{ mobile_img | image_url: width: 480 }} 480w, {{ mobile_img | image_url: width: 760 }} 760w, {{ mobile_img | image_url: width: 1080 }} 1080w, {{ mobile_img | image_url: width: 1400 }} 1400w"
+      sizes="100vw"
+    >
+    {%- if slide_eager -%}
+      {{
+        desktop_img
+        | image_url: width: 1600
+        | image_tag:
+          class: 'moya-pdp__media',
+          widths: '480, 760, 1080, 1400, 1600',
+          sizes: '(max-width: 1024px) 100vw, 62vw',
+          loading: 'eager',
+          fetchpriority: 'high',
+          alt: alt
+      }}
+    {%- else -%}
+      {{
+        desktop_img
+        | image_url: width: 1600
+        | image_tag:
+          class: 'moya-pdp__media',
+          widths: '480, 760, 1080, 1400, 1600',
+          sizes: '(max-width: 1024px) 100vw, 62vw',
+          loading: 'lazy',
+          alt: alt
+      }}
+    {%- endif -%}
+  </picture>
+{%- elsif has_mobile -%}
+  {%- if desktop_is_video -%}
+    <video
+      class="moya-pdp__media moya-pdp__media--desktop"
+      muted
+      playsinline
+      loop
+      preload="none"
+      {% if desktop.preview_image != blank %}poster="{{ desktop.preview_image | image_url: width: 1400 }}"{% endif %}
+      aria-label="{{ alt | escape }}"
+    >
+      {%- render 'moya-video-sources', video: desktop -%}
+    </video>
+  {%- elsif desktop_img != blank -%}
+    {%- if slide_eager -%}
+      {{
+        desktop_img
+        | image_url: width: 1600
+        | image_tag:
+          class: 'moya-pdp__media moya-pdp__media--desktop',
+          widths: '480, 760, 1080, 1400, 1600',
+          sizes: '(max-width: 1024px) 100vw, 62vw',
+          loading: 'eager',
+          fetchpriority: 'high',
+          alt: alt
+      }}
+    {%- else -%}
+      {{
+        desktop_img
+        | image_url: width: 1600
+        | image_tag:
+          class: 'moya-pdp__media moya-pdp__media--desktop',
+          widths: '480, 760, 1080, 1400, 1600',
+          sizes: '(max-width: 1024px) 100vw, 62vw',
+          loading: 'lazy',
+          alt: alt
+      }}
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- if mobile_is_video -%}
+    <video
+      class="moya-pdp__media moya-pdp__media--mobile"
+      muted
+      playsinline
+      loop
+      preload="none"
+      {% if mobile.preview_image != blank %}poster="{{ mobile.preview_image | image_url: width: 1080 }}"{% endif %}
+      aria-label="{{ alt | escape }}"
+    >
+      {%- render 'moya-video-sources', video: mobile -%}
+    </video>
+  {%- elsif mobile_img != blank -%}
+    {%- if slide_eager -%}
+      {{
+        mobile_img
+        | image_url: width: 1400
+        | image_tag:
+          class: 'moya-pdp__media moya-pdp__media--mobile',
+          widths: '480, 760, 1080, 1400',
+          sizes: '100vw',
+          loading: 'eager',
+          fetchpriority: 'high',
+          alt: alt
+      }}
+    {%- else -%}
+      {{
+        mobile_img
+        | image_url: width: 1400
+        | image_tag:
+          class: 'moya-pdp__media moya-pdp__media--mobile',
+          widths: '480, 760, 1080, 1400',
+          sizes: '100vw',
+          loading: 'lazy',
+          alt: alt
+      }}
+    {%- endif -%}
+  {%- endif -%}
+{%- else -%}
+  {%- if desktop_is_video -%}
+    <video
+      class="moya-pdp__media"
+      muted
+      playsinline
+      loop
+      preload="none"
+      {% if desktop.preview_image != blank %}poster="{{ desktop.preview_image | image_url: width: 1400 }}"{% endif %}
+      aria-label="{{ alt | escape }}"
+    >
+      {%- render 'moya-video-sources', video: desktop -%}
+    </video>
+  {%- elsif desktop_img != blank -%}
+    {%- if slide_eager -%}
+      {{
+        desktop_img
+        | image_url: width: 1600
+        | image_tag:
+          class: 'moya-pdp__media',
+          widths: '480, 760, 1080, 1400, 1600',
+          sizes: '(max-width: 1024px) 100vw, 62vw',
+          loading: 'eager',
+          fetchpriority: 'high',
+          alt: alt
+      }}
+    {%- else -%}
+      {{
+        desktop_img
+        | image_url: width: 1600
+        | image_tag:
+          class: 'moya-pdp__media',
+          widths: '480, 760, 1080, 1400, 1600',
+          sizes: '(max-width: 1024px) 100vw, 62vw',
+          loading: 'lazy',
+          alt: alt
+      }}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}

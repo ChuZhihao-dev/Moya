@@ -11,10 +11,472 @@
   "sections": {
     "main": {
       "type": "main-page",
-      "settings": {}
+      "disabled": true,
+      "settings": {
+        "content_width": "80ch"
+      }
+    },
+    "moya_faq_piKr4Q": {
+      "type": "moya-faq",
+      "blocks": {
+        "category_LQqVJH": {
+          "type": "category",
+          "settings": {
+            "title": "About Moya"
+          }
+        },
+        "question_RXtEJV": {
+          "type": "question",
+          "settings": {
+            "question": "What is Moya?",
+            "answer": "<p>Moya is a soft, huggable friend for quiet moments during the day and before bed. It can hug<br/>you back, chat with you, or simply keep you company as you wind down.</p>",
+            "open": false
+          }
+        },
+        "question_XFWYFr": {
+          "type": "question",
+          "settings": {
+            "question": "Who is Moya designed for?",
+            "answer": "<p>Moya is designed for people <strong>ages 18 and older.</strong></p>",
+            "open": false
+          }
+        },
+        "category_XdBaM3": {
+          "type": "category",
+          "settings": {
+            "title": "Using Moya"
+          }
+        },
+        "question_NUqrPf": {
+          "type": "question",
+          "settings": {
+            "question": "How do hugs and gentle pats work?",
+            "answer": "<p>When you hold Moya close and make contact with the sensor area on its chest and belly, its soft arms gradually wrap around you. While holding it in this position, you can also ask for a hug or ask Moya to hold you a little tighter or loosen its hold. To end the hug, let go and break contact with the sensor area. Say “Pat my back” to ask Moya to give gentle, rhythmic pats with <strong>one arm</strong>.</p>",
+            "open": false
+          }
+        },
+        "question_AdWRxW": {
+          "type": "question",
+          "settings": {
+            "question": "How does Moya respond to voice and touch?",
+            "answer": "<p>Moya supports conversations and voice commands in English. It follows the context of the<br/>conversation as you ask follow-up questions or change topics. When you gently stroke its<br/>head, Moya can respond with a change in expression or a soft sound.</p>",
+            "open": false
+          }
+        },
+        "question_C4N8PX": {
+          "type": "question",
+          "settings": {
+            "question": "What does Sleep Mode do?",
+            "answer": "<p>Say “Good night, Moya” to enter Sleep Mode. Moya dims its eyes, and its replies become softer<br/>and shorter. As you wind down, you can feel its body gently rise and fall as it simulates<br/>breathing, or ask for gentle pats. Say “Wake up, Moya” to return to Awake Mode.</p>",
+            "open": false
+          }
+        },
+        "question_b4ncBx": {
+          "type": "question",
+          "settings": {
+            "question": "How do I set an alarm on Moya?",
+            "answer": "<p>You can set a one-time or recurring alarm by voice or in the Moya app. For example, say “Wake<br/>me up at seven tomorrow.”</p>",
+            "open": false
+          }
+        },
+        "category_yYjNpN": {
+          "type": "category",
+          "settings": {
+            "title": "App & Subscriptions"
+          }
+        },
+        "question_bTRKQQ": {
+          "type": "question",
+          "settings": {
+            "question": "What do I need to set up Moya?",
+            "answer": "<p>The Moya app guides you through creating or signing in to your account, pairing your device,<br/>and connecting it to your network. You can also use the app to turn the warming feature on or<br/>off, adjust the brightness of Moya’s eyes, and check the battery level.</p>",
+            "open": false
+          }
+        },
+        "question_z4QhaT": {
+          "type": "question",
+          "settings": {
+            "question": "What is the difference between Lite and Pro?",
+            "answer": "<p><strong>Lite</strong> includes Moya’s core features, including English conversations, touch responses, hugs, gentle pats, Sleep Mode, and alarms. Moya can also carry context from recent chats into later conversations.</p><p><strong>Pro</strong> adds long-term memory, so Moya can pick up on people and topics you mentioned in earlier conversations. It can also personalize wake-up messages using your preferred name and the plans you’ve shared. In the app, revisit Moya’s dreams as a little gift for you, and mark conversation highlights to keep moments of comfort and encouragement close.</p>",
+            "open": false
+          }
+        },
+        "question_FGG7gR": {
+          "type": "question",
+          "settings": {
+            "question": "How do I subscribe to Pro or manage my subscription?",
+            "answer": "<p>Visit the subscription section of the Moya app to explore Pro options, check your current plan<br/>and subscription status, or manage your subscription.</p>",
+            "open": false
+          }
+        },
+        "category_7QGMpC": {
+          "type": "category",
+          "settings": {
+            "title": "Materials & Care"
+          }
+        },
+        "question_iH7JGT": {
+          "type": "question",
+          "settings": {
+            "question": "What is Moya’s plush cover made of?",
+            "answer": "<p>The cover is made from 95% nylon and 5% polyester. The fine, fur-like pile is soft and feels cool on first contact. The fabric stretches and conforms as you hug Moya. The fibers are firmly anchored to help reduce shedding, and the pattern is integrated into the fabric for a smooth feel.</p>",
+            "open": false
+          }
+        },
+        "question_DkbRV6": {
+          "type": "question",
+          "settings": {
+            "question": "How do I remove and wash Moya’s cover?",
+            "answer": "<p>Undo the hook-and-loop fastener to remove the cover. For best results, hand wash with a pH-neutral detergent in water no warmer than 86°F (30°C). Gently press out excess water, then brush the pile in the direction it lies. Lay the cover flat to dry in the shade, away from direct sunlight, and put it back on once fully dry. Do not wring, bleach, hang to dry, tumble dry, iron, or dry-clean.</p>",
+            "open": false
+          }
+        },
+        "category_3TATwV": {
+          "type": "category",
+          "settings": {
+            "title": "Product Details"
+          }
+        },
+        "question_VY7zLH": {
+          "type": "question",
+          "settings": {
+            "question": "What are Moya’s dimensions and weight?",
+            "answer": "<p>Moya is <strong>26.8 inches high, 18.9 inches wide, and 15.4 inches deep</strong> (68 × 48 × 39 cm) and weighs about <strong>11 lb (5 kg)</strong>. Its arms span about <strong>55 inches (1.4 m)</strong> when fully extended.</p>",
+            "open": false
+          }
+        },
+        "question_YnYGzF": {
+          "type": "question",
+          "settings": {
+            "question": "How do I charge Moya, and how long does a full charge last?",
+            "answer": "<p>Connect the included power adapter to the charging port on the lower right of Moya’s back. You can check the charging status in the Moya app. Battery life varies with use. As a guide, a full charge lasts about <strong>2 hours with frequent hugs and pats</strong>, or about <strong>24 hours with mostly conversation and occasional hugs and pats.</strong></p>",
+            "open": false
+          }
+        },
+        "question_GEjpND": {
+          "type": "question",
+          "settings": {
+            "question": "What is included with Moya?",
+            "answer": "<p>Each set includes one Moya with its removable plush cover, a power adapter, a thank-you gift<br/>set, and a user manual.</p>",
+            "open": false
+          }
+        },
+        "category_qmQDdD": {
+          "type": "category",
+          "settings": {
+            "title": "Privacy"
+          }
+        },
+        "question_hU3Mma": {
+          "type": "question",
+          "settings": {
+            "question": "How does voice activation work?",
+            "answer": "<p>Moya responds to your voice when you call its name.</p>",
+            "open": false
+          }
+        },
+        "question_q7hn3E": {
+          "type": "question",
+          "settings": {
+            "question": "Does Moya have a camera?",
+            "answer": "<p>No. Moya does not have a camera.</p>",
+            "open": false
+          }
+        },
+        "category_zWwhEp": {
+          "type": "category",
+          "settings": {
+            "title": "Support"
+          }
+        },
+        "question_rbjwq4": {
+          "type": "question",
+          "settings": {
+            "question": "How can I contact the Moya team?",
+            "answer": "<p>For any other questions, email the Moya team at <a href=\"mailto:support@soulx.world\" title=\"mailto:support@soulx.world\">support@soulx.world</a>.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "category_LQqVJH",
+        "question_RXtEJV",
+        "question_XFWYFr",
+        "category_XdBaM3",
+        "question_NUqrPf",
+        "question_AdWRxW",
+        "question_C4N8PX",
+        "question_b4ncBx",
+        "category_yYjNpN",
+        "question_bTRKQQ",
+        "question_z4QhaT",
+        "question_FGG7gR",
+        "category_7QGMpC",
+        "question_iH7JGT",
+        "question_DkbRV6",
+        "category_3TATwV",
+        "question_VY7zLH",
+        "question_YnYGzF",
+        "question_GEjpND",
+        "category_qmQDdD",
+        "question_hU3Mma",
+        "question_q7hn3E",
+        "category_zWwhEp",
+        "question_rbjwq4"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading": "Moya FAQ",
+        "background": "#ffffff",
+        "text_color": "#000000",
+        "muted_color": "#000000",
+        "accent_color": "#000000",
+        "padding_block": 96,
+        "single_open": false,
+        "enable_motion": true,
+        "duration": 320,
+        "empty_answer": "Please contact our team for more information.",
+        "enable_schema": true,
+        "show_waitlist": true,
+        "waitlist_heading": "Get Early Access",
+        "waitlist_placeholder": "you@example.com",
+        "waitlist_button": "Join the waitlist",
+        "waitlist_caption": "Be the first to know when Moya is available for pre-order.",
+        "waitlist_success": "Thanks for joining! We’ll keep you updated."
+      }
+    },
+    "moya_faq_iKDQU6": {
+      "type": "moya-faq",
+      "blocks": {
+        "category_AVDdkb": {
+          "type": "category",
+          "settings": {
+            "title": "About Moya"
+          }
+        },
+        "question_MLUNfM": {
+          "type": "question",
+          "settings": {
+            "question": "What is Moya?",
+            "answer": "<p>Moya is a soft, huggable friend for quiet moments during the day and before bed. It can hug<br/>you back, chat with you, or simply keep you company as you wind down.</p>",
+            "open": false
+          }
+        },
+        "question_WMxWLP": {
+          "type": "question",
+          "settings": {
+            "question": "Who is Moya designed for?",
+            "answer": "<p>Moya is designed for people <strong>ages 18 and older.</strong></p>",
+            "open": false
+          }
+        },
+        "category_89QWEA": {
+          "type": "category",
+          "settings": {
+            "title": "Using Moya"
+          }
+        },
+        "question_ibykPC": {
+          "type": "question",
+          "settings": {
+            "question": "How do hugs and gentle pats work?",
+            "answer": "<p>When you hold Moya close and make contact with the sensor area on its chest and belly, its soft arms gradually wrap around you. While holding it in this position, you can also ask for a hug or ask Moya to hold you a little tighter or loosen its hold. To end the hug, let go and break contact with the sensor area. Say “Pat my back” to ask Moya to give gentle, rhythmic pats with <strong>one arm</strong>.</p>",
+            "open": false
+          }
+        },
+        "question_FbqzLA": {
+          "type": "question",
+          "settings": {
+            "question": "How does Moya respond to voice and touch?",
+            "answer": "<p>Moya supports conversations and voice commands in English. It follows the context of the<br/>conversation as you ask follow-up questions or change topics. When you gently stroke its<br/>head, Moya can respond with a change in expression or a soft sound.</p>",
+            "open": false
+          }
+        },
+        "question_dET4nf": {
+          "type": "question",
+          "settings": {
+            "question": "What does Sleep Mode do?",
+            "answer": "<p>Say “Good night, Moya” to enter Sleep Mode. Moya dims its eyes, and its replies become softer<br/>and shorter. As you wind down, you can feel its body gently rise and fall as it simulates<br/>breathing, or ask for gentle pats. Say “Wake up, Moya” to return to Awake Mode.</p>",
+            "open": false
+          }
+        },
+        "question_it9PGF": {
+          "type": "question",
+          "settings": {
+            "question": "How do I set an alarm on Moya?",
+            "answer": "<p>You can set a one-time or recurring alarm by voice or in the Moya app. For example, say “Wake<br/>me up at seven tomorrow.”</p>",
+            "open": false
+          }
+        },
+        "category_Y9FX8r": {
+          "type": "category",
+          "settings": {
+            "title": "App & Subscriptions"
+          }
+        },
+        "question_n43yhW": {
+          "type": "question",
+          "settings": {
+            "question": "What do I need to set up Moya?",
+            "answer": "<p>The Moya app guides you through creating or signing in to your account, pairing your device,<br/>and connecting it to your network. You can also use the app to turn the warming feature on or<br/>off, adjust the brightness of Moya’s eyes, and check the battery level.</p>",
+            "open": false
+          }
+        },
+        "question_MtctJc": {
+          "type": "question",
+          "settings": {
+            "question": "What is the difference between Lite and Pro?",
+            "answer": "<p><strong>Lite</strong> includes Moya’s core features, including English conversations, touch responses, hugs, gentle pats, Sleep Mode, and alarms. Moya can also carry context from recent chats into later conversations.</p><p><strong>Pro</strong> adds long-term memory, so Moya can pick up on people and topics you mentioned inearlier conversations. It can also personalize wake-up messages using your preferred name and the plans you've shared.<br/><br/><strong>Dreams<br/></strong>Revisit Moya’s dreams—a little gift for you.<br/><br/><strong>Memories<br/></strong>Mark the highlights of your conversations, and keep moments of comfort and encouragement close.</p>",
+            "open": false
+          }
+        },
+        "question_knp9WU": {
+          "type": "question",
+          "settings": {
+            "question": "How do I subscribe to Pro or manage my subscription?",
+            "answer": "<p>Visit the subscription section of the Moya app to explore Pro options, check your current plan<br/>and subscription status, or manage your subscription.</p>",
+            "open": false
+          }
+        },
+        "category_GAjeJ8": {
+          "type": "category",
+          "settings": {
+            "title": "Materials & Care"
+          }
+        },
+        "question_BJFxgE": {
+          "type": "question",
+          "settings": {
+            "question": "What is Moya’s plush cover made of?",
+            "answer": "<p>The cover is made from 95% nylon and 5% polyester. The fine, fur-like pile is soft and feels cool on first contact. The fabric stretches and conforms as you hug Moya. The fibers are firmly anchored to help reduce shedding, and the pattern is integrated into the fabric for a smooth feel.</p>",
+            "open": false
+          }
+        },
+        "question_wBydwj": {
+          "type": "question",
+          "settings": {
+            "question": "How do I remove and wash Moya’s cover?",
+            "answer": "<p>Undo the hook-and-loop fastener to remove the cover. For best results, hand wash with a pH-neutral detergent in water no warmer than 86°F (30°C). Gently press out excess water, then brush the pile in the direction it lies. Lay the cover flat to dry in the shade, away from direct sunlight, and put it back on once fully dry. Do not wring, bleach, hang to dry, tumble dry, iron, or dry-clean.</p>",
+            "open": false
+          }
+        },
+        "category_nfWpCR": {
+          "type": "category",
+          "settings": {
+            "title": "Product Details"
+          }
+        },
+        "question_XNfVEw": {
+          "type": "question",
+          "settings": {
+            "question": "What are Moya’s dimensions and weight?",
+            "answer": "<p>Moya is <strong>26.8 inches high, 18.9 inches wide, and 15.4 inches deep</strong> (68 × 48 × 39 cm) and weighs about <strong>11 lb (5 kg)</strong>. Its arms span about <strong>55 inches (1.4 m)</strong> when fully extended.</p>",
+            "open": false
+          }
+        },
+        "question_rehLC8": {
+          "type": "question",
+          "settings": {
+            "question": "How do I charge Moya, and how long does a full charge last?",
+            "answer": "<p>Connect the included power adapter to the charging port on the lower right of Moya’s back. You can check the charging status in the Moya app. Battery life varies with use. As a guide, a full charge lasts about <strong>2 hours with frequent hugs and pats</strong>, or about <strong>24 hours with mostly conversation and occasional hugs and pats.</strong></p>",
+            "open": false
+          }
+        },
+        "question_rfKT6G": {
+          "type": "question",
+          "settings": {
+            "question": "What is included with Moya?",
+            "answer": "<p>Each set includes one Moya with its removable plush cover, a power adapter, a thank-you gift<br/>set, and a user manual.</p>",
+            "open": false
+          }
+        },
+        "category_7VwD4j": {
+          "type": "category",
+          "settings": {
+            "title": "Privacy"
+          }
+        },
+        "question_dp7GDX": {
+          "type": "question",
+          "settings": {
+            "question": "How does voice activation work?",
+            "answer": "<p>Moya responds to your voice when you call its name.</p>",
+            "open": false
+          }
+        },
+        "question_qm6kQ8": {
+          "type": "question",
+          "settings": {
+            "question": "Does Moya have a camera?",
+            "answer": "<p>No. Moya does not have a camera.</p>",
+            "open": false
+          }
+        },
+        "category_W7h4yP": {
+          "type": "category",
+          "settings": {
+            "title": "Support"
+          }
+        },
+        "question_MCgtFU": {
+          "type": "question",
+          "settings": {
+            "question": "How can I contact the Moya team?",
+            "answer": "<p>For any other questions, email the Moya team at <a href=\"mailto:support@soulx.world\" title=\"mailto:support@soulx.world\">support@soulx.world</a>.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "category_AVDdkb",
+        "question_MLUNfM",
+        "question_WMxWLP",
+        "category_89QWEA",
+        "question_ibykPC",
+        "question_FbqzLA",
+        "question_dET4nf",
+        "question_it9PGF",
+        "category_Y9FX8r",
+        "question_n43yhW",
+        "question_MtctJc",
+        "question_knp9WU",
+        "category_GAjeJ8",
+        "question_BJFxgE",
+        "question_wBydwj",
+        "category_nfWpCR",
+        "question_XNfVEw",
+        "question_rehLC8",
+        "question_rfKT6G",
+        "category_7VwD4j",
+        "question_dp7GDX",
+        "question_qm6kQ8",
+        "category_W7h4yP",
+        "question_MCgtFU"
+      ],
+      "settings": {
+        "heading": "Moya FAQ",
+        "background": "#FFFFFF",
+        "text_color": "#000000",
+        "muted_color": "#000000",
+        "accent_color": "#000000",
+        "padding_block": 96,
+        "single_open": false,
+        "enable_motion": true,
+        "duration": 320,
+        "empty_answer": "Please contact our team for more information.",
+        "enable_schema": true,
+        "show_waitlist": true,
+        "waitlist_heading": "Get Early Access",
+        "waitlist_placeholder": "you@example.com",
+        "waitlist_button": "Join the waitlist",
+        "waitlist_caption": "Be among the first to bring Moya home.",
+        "waitlist_success": "Thanks for joining! We’ll keep you updated."
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "moya_faq_piKr4Q",
+    "moya_faq_iKDQU6"
   ]
 }

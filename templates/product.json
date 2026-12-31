@@ -18,83 +18,84 @@
             "title": "Lite",
             "badge": "",
             "price_label": "Included",
-            "description": "Essential AI companionship",
-            "bundle_product": "",
-            "gift_device": "",
-            "gift_product": "",
-            "enable_gift": false,
+            "price_note": "",
+            "description": "<p>Essential AI features</p>",
             "media_metafield": "custom.lite_media",
-            "is_default": true
+            "mobile_media_metafield": "custom.lite_mobile_media",
+            "is_default": false
           }
         },
         "plan_pro": {
           "type": "ai_plan",
           "settings": {
             "title": "Pro",
-            "badge": "Enhanced Experience",
-            "price_label": "$19.00 / month",
-            "description": "More AI content\nAdvanced companion experiences",
-            "bundle_product": "moya-pro",
-            "gift_device": "moya",
-            "gift_product": "moya-pro-12-month-activation-card",
-            "enable_gift": true,
-            "media_metafield": "",
-            "is_default": false
+            "badge": "3 Months Free · Launch Exclusive",
+            "price_label": "$29.00 / month",
+            "price_note": "After the free trial",
+            "description": "<p>More AI content<br/>More ways to interact with Moya</p>",
+            "media_metafield": "custom.pro_media",
+            "mobile_media_metafield": "custom.pro_mobile_media",
+            "is_default": true
           }
         },
         "first_batch_card": {
           "type": "first_batch",
           "settings": {
-            "heading": "The First 50 Hugs",
-            "edition": "Founding Edition",
-            "image": "shopify://shop_images/moya-front-1203.webp",
-            "perk_1": "6 gifts & exclusive packaging",
-            "perk_2": "12 months of Moya Pro",
-            "perk_3": "A unique edition number",
-            "perk_4": "Golden Star Eyes",
-            "perk_5": "Member badge & early access"
+            "heading": "First Access Benefits",
+            "edition": "",
+            "image": "shopify://shop_images/ad1a1b7183951dc89f508a6b6c422144_b7a59025-93d0-47c6-97b4-957812455f37.png",
+            "perk_1": "A special thank-you gift set",
+            "perk_1_icon": "shopify://shop_images/object.svg",
+            "perk_2": "Exclusive $310 instant discount",
+            "perk_2_icon": "shopify://shop_images/object_4.svg",
+            "perk_3": "3 Months of Moya Pro",
+            "perk_3_icon": "shopify://shop_images/object_3.svg",
+            "perk_4": "A unique edition number",
+            "perk_4_icon": "shopify://shop_images/object_2.svg",
+            "perk_5": "Founding Circle & Priority Access",
+            "perk_5_icon": "shopify://shop_images/object_8715f29b-f1e8-4758-9424-eb1abfa41d16.svg"
           }
         },
         "addendum_1": {
           "type": "addendum_topic",
           "settings": {
-            "title": "Availability and purchase limits",
-            "content": "<p>Product availability and any limits on the number of devices per order.</p>"
+            "title": "Limited allocation and purchase limit",
+            "content": "<p>First Access ends when the first batch sells out. The purchase limit per customer is shown at checkout. Adding Moya to your cart doesn’t reserve it.</p>"
           }
         },
         "addendum_2": {
           "type": "addendum_topic",
           "settings": {
-            "title": "Pricing and payment",
-            "content": "<p>Launch pricing, payment methods and when charges apply.</p>"
+            "title": "First Access price and payment",
+            "content": "<p>Pre-order Moya for <strong>$559 USD</strong>. The regular price is $869 USD. Review your total and authorize the full amount through PayPal at checkout. We’ll email you an order confirmation after payment.<br/>Moya is a one-time purchase. Lite is included, and Moya Pro is optional.</p>"
           }
         },
         "addendum_3": {
           "type": "addendum_topic",
           "settings": {
-            "title": "Launch offer benefits",
-            "content": "<p>Eligibility, included benefits and how to claim them.</p>"
+            "title": "First Access exclusive benefits",
+            "content": "<p>Your First Access order includes a complimentary gift set, available only with this offer.</p>"
           }
         },
         "addendum_4": {
           "type": "addendum_topic",
           "settings": {
-            "title": "Shipping and cancellations",
-            "content": "<p>Delivery regions, shipping times and how to change or cancel an order.</p>"
+            "title": "Shipping, delivery, and cancellation",
+            "content": "<p><strong>Shipping begins in March 2027.</strong>&nbsp;We ship only to the 48 contiguous U.S. states and Washington, D.C. We don’t ship to Alaska, Hawaii, or U.S. territories. Check your estimated shipping window at checkout. We’ll email you tracking details when your order ships.</p><p>Cancel anytime before shipment for a full refund with no fee. Just email <a href=\"mailto:contact@soulx.world?subject=Moya%20First%20Access%20order\"><span style=\"text-decoration:underline\"><strong>contact@soulx.world</strong></span></a>&nbsp;with your order number before we hand your package to the carrier.</p><p>Try a few hugs at home. You have <strong>30 days from delivery</strong>&nbsp;to request a return for any reason. You cover return shipping for standard returns. If Moya is defective or doesn’t meet our agreement, SoulX covers reasonable standard return shipping.</p><p>We’ll refund your original payment method within the time required by law after we receive Moya or acceptable proof of return shipment, whichever comes first.</p>"
           }
         },
         "addendum_5": {
           "type": "addendum_topic",
           "settings": {
             "title": "Warranty",
-            "content": "<p>Coverage, exclusions and how to request support.</p>"
+            "content": "<p>Your <strong>one-year limited warranty</strong>&nbsp;starts on delivery and covers defects in materials or workmanship under normal use. If we confirm a covered hardware defect, we’ll replace Moya at no cost and cover standard U.S. shipping both ways.</p><p>Report a covered defect within 30 days of delivery and you can choose a full refund or a replacement once we confirm it.</p><p>The warranty excludes accidental damage, liquid damage, misuse, and normal wear of the fabric shell.</p>"
           }
         },
         "addendum_6": {
           "type": "addendum_topic",
           "settings": {
-            "title": "Taxes and other terms",
-            "content": "<p>Applicable taxes and additional conditions of sale.</p>"
+            "title": "Taxes and terms",
+            "content": "<p>Prices are in U.S. dollars before tax. You’ll see shipping charges, applicable state and local sales taxes, and your total at checkout before you pay.</p><p>See our <a href=\"/pages/terms-of-sales\" title=\"Terms Of Sales\"><strong>Terms of Sale</strong></a>&nbsp;and <a href=\"/policies/refund-policy\" target=\"_blank\" title=\"Refund Policy\"><strong>After-Sales Policy</strong></a>&nbsp;for refund details, return conditions, and any restocking fees that may apply.</p>"
           }
         }
       },
@@ -111,20 +112,24 @@
       ],
       "settings": {
         "mobile_gallery_dots": true,
-        "subtitle": "A soft companion that hugs you back.",
+        "mobile_media_metafield": "custom.mobile_media",
+        "subtitle": "Soft, cuddly, and ready to hug you back",
         "offer_badge": "Launch Offer",
         "addendum_label": "Sale Addendum",
         "addendum_notice": "Moya launch offer · Full terms have not yet been published.",
         "addendum_content": "",
         "price_note": "One-time purchase · Moya device",
+        "shipping_label": "Free shipping",
+        "returns_label": "30-day Returns",
+        "warranty_label": "1-year Warranty",
         "quantity_label": "Quantity",
         "plan_heading": "Choose Your AI Plan",
         "back_to_photos_label": "Back to photos",
-        "coming_soon": true,
+        "coming_soon": false,
         "coming_soon_label": "Coming Soon",
         "add_to_cart_label": "Add to Cart",
         "show_buy_now": true,
-        "buy_now_label": "Buy it now",
+        "buy_now_label": "Pre-Order Now",
         "shipping_note": "Shipping calculated at checkout.",
         "background": "#fafafa",
         "surface_color": "#eeeae5",
@@ -143,9 +148,11 @@
           "type": "feature",
           "settings": {
             "title": "Materials",
-            "description": "A removable cover in soft, textured plush. A slow-recovery core for gentle support.",
-            "desktop_description": "A soft, removable plush cover over supportive filling.",
+            "description": "A removable cover in soft, textured plush.\nA slow-recovery core for gentle support.",
+            "desktop_description": "A removable cover in soft, textured plush.\nA slow-recovery core for gentle support.",
+            "image": "shopify://shop_images/how-material-knit.jpg",
             "fallback_image": "materials",
+            "video": "shopify://files/videos/how-material-knit_eb6c91a7-b3c2-46bf-b148-4b424e9257e9.mp4",
             "alt": ""
           }
         },
@@ -153,9 +160,11 @@
           "type": "feature",
           "settings": {
             "title": "Air-powered embrace",
-            "description": "Air chambers we designed in-house let Moya’s soft arms gently wrap around you.",
+            "description": "Air chambers we designed in-house let\nMoya’s soft arms gently wrap around you.",
             "desktop_description": "",
+            "image": "shopify://shop_images/how-movement.jpg",
             "fallback_image": "embrace",
+            "video": "shopify://files/videos/how-movement_6a8e7157-e601-4744-9a8d-3f8c72ecc0e5.mp4",
             "alt": ""
           }
         },
@@ -163,10 +172,11 @@
           "type": "feature",
           "settings": {
             "title": "An embrace that adjusts",
-            "description": "When Moya senses you’re lying on your side, it automatically releases some air from its arms for a gentler hold.",
+            "description": "When Moya senses you’re lying on your\nside, it automatically releases some air\nfrom its arms for a gentler hold.",
             "desktop_description": "",
-            "image": "shopify://shop_images/gallery-bedside-5158.jpg",
+            "image": "shopify://shop_images/how-posture-unfold-v6.jpg",
             "fallback_image": "none",
+            "video": "shopify://files/videos/how-posture-unfold-v6.mp4",
             "alt": ""
           }
         },
@@ -174,9 +184,11 @@
           "type": "feature",
           "settings": {
             "title": "Friend",
-            "description": "An AI friend that listens closely, asks follow-up questions, and offers practical self-care suggestions. As Moya builds on what you’ve shared, your connection can deepen.",
+            "description": "An AI friend that listens closely, asks\nfollow-up questions, and offers practical\nself-care suggestions. As Moya builds on\nwhat you’ve shared, your connection can\ndeepen.",
             "desktop_description": "",
+            "image": "shopify://shop_images/how-companion.jpg",
             "fallback_image": "friend",
+            "video": "shopify://files/videos/how-companion_35d799d8-ba0f-42b0-ba3e-ed4110e315d6.mp4",
             "alt": ""
           }
         }
@@ -195,7 +207,9 @@
         "muted_color": "#62625f",
         "padding_block": 96,
         "enable_motion": true,
-        "motion_duration": 440
+        "motion_duration": 440,
+        "sequence_autoplay": false,
+        "autoplay_delay": 1400
       }
     },
     "moya_specifications": {
@@ -205,14 +219,18 @@
           "type": "box_item",
           "settings": {
             "image": "shopify://shop_images/moya-front-1203.webp",
-            "title": "Moya Hug Pillow"
+            "title": "Moya with removable plush cover",
+            "extra_icon": "gift",
+            "extra_title": "Thank-you gift set"
           }
         },
         "box_charger": {
           "type": "box_item",
           "settings": {
-            "image": "shopify://shop_images/ad1a1b7183951dc89f508a6b6c422144.png",
-            "title": "Charger"
+            "image": "shopify://shop_images/ad1a1b7183951dc89f508a6b6c422144_cbc71885-b811-4306-a063-c289fea4fed2.png",
+            "title": "Power adapter",
+            "extra_icon": "manual",
+            "extra_title": "User manual"
           }
         },
         "spec_model": {
@@ -225,64 +243,78 @@
         "spec_dimensions": {
           "type": "spec_row",
           "settings": {
-            "label": "Dimensions",
-            "value": "293 × 395 × 582 mm"
+            "label": "Dimensions (H × W × D)",
+            "value": "26.8 × 18.9 × 15.4 in (68 × 48 × 39 cm)"
           }
         },
         "spec_weight": {
           "type": "spec_row",
           "settings": {
-            "label": "Weight",
-            "value": "Approx. 5 kg"
+            "label": "Arm span (fully extended)",
+            "value": "Approx. 55 in (1.4 m)"
           }
         },
         "spec_materials": {
           "type": "spec_row",
           "settings": {
-            "label": "Materials",
-            "value": "Plush cover and slow-recovery core"
+            "label": "Weight",
+            "value": "Approx. 11 lb (5 kg)"
           }
         },
         "spec_color": {
           "type": "spec_row",
           "settings": {
-            "label": "Color",
-            "value": "Soft ivory"
+            "label": "Materials",
+            "value": "Plush cover with a slow-rebound core"
           }
         },
         "spec_battery": {
+          "type": "spec_row",
+          "settings": {
+            "label": "Color",
+            "value": "Soft Ivory"
+          }
+        },
+        "spec_charge_time": {
           "type": "spec_row",
           "settings": {
             "label": "Battery capacity",
             "value": "5,000 mAh"
           }
         },
-        "spec_charge_time": {
+        "spec_charge_power": {
           "type": "spec_row",
           "settings": {
-            "label": "Charge time (0–80%)",
+            "label": "Charging time (0–80%)",
             "value": "Approx. 1.5 hours"
           }
         },
-        "spec_charge_power": {
+        "spec_wifi": {
           "type": "spec_row",
           "settings": {
             "label": "Charging power",
             "value": "36 W"
           }
         },
-        "spec_wifi": {
+        "spec_temp": {
           "type": "spec_row",
           "settings": {
             "label": "Wi-Fi",
             "value": "2.4 GHz"
           }
         },
-        "spec_temp": {
+        "spec_row_eXLzhb": {
           "type": "spec_row",
           "settings": {
-            "label": "Operating temperature",
-            "value": "Up to 40°C (104°F)"
+            "label": "Max. operating temperature",
+            "value": "104°F (40°C)"
+          }
+        },
+        "spec_row_9bWjn3": {
+          "type": "spec_row",
+          "settings": {
+            "label": "Noise Level",
+            "value": "Approx. 35 dB"
           }
         }
       },
@@ -298,13 +330,15 @@
         "spec_charge_time",
         "spec_charge_power",
         "spec_wifi",
-        "spec_temp"
+        "spec_temp",
+        "spec_row_eXLzhb",
+        "spec_row_9bWjn3"
       ],
       "settings": {
         "box_heading": "In the Box",
-        "details_heading": "Details",
+        "details_heading": "Specifications",
         "background": "#fafafa",
-        "panel_background": "#f0f0ef",
+        "panel_background": "#fffffe",
         "text_color": "#000000",
         "muted_color": "#666666",
         "padding_block": 88
@@ -316,196 +350,178 @@
         "cat_orders": {
           "type": "category",
           "settings": {
-            "title": "Orders and support"
+            "title": "About Moya"
           }
         },
         "q_order_flow": {
           "type": "question",
           "settings": {
-            "question": "How do I order Moya?",
-            "answer": "<p>Choose your quantity and AI plan, then select Start an order. Review your selection and send us the email. We’ll confirm availability, shipping, and payment details by email.</p>",
+            "question": "What is Moya?",
+            "answer": "<p>Moya is a soft, huggable friend for quiet moments during the day and before bed. It can hug<br/>you back, chat with you, or simply keep you company as you wind down.</p>",
             "open": false
           }
         },
         "q_shipping": {
           "type": "question",
           "settings": {
-            "question": "What should I know about shipping, returns, and warranty coverage?",
-            "answer": "<p>Email <a href=\"mailto:info@moya.com\">info@moya.com</a> and tell us where you’re ordering from. We’ll confirm shipping, returns, and warranty details before you order.</p>",
+            "question": "Who is Moya designed for?",
+            "answer": "<p>Moya is designed for people <strong>ages 18 and older.</strong></p>",
             "open": false
           }
         },
         "cat_meet": {
           "type": "category",
           "settings": {
-            "title": "Meet Moya"
+            "title": "Using Moya"
           }
         },
         "q_what_is": {
           "type": "question",
           "settings": {
-            "question": "What is Moya?",
-            "answer": "<p>Moya is a soft home robot and an AI friend you can talk to and hug. It hugs back, gives gentle pats, and has a slow breathing motion you can feel.</p>",
+            "question": "How do hugs and gentle pats work?",
+            "answer": "<p>When you hold Moya close and make contact with the sensor area on its chest and belly, its soft arms gradually wrap around you. While holding it in this position, you can also ask for a hug or ask Moya to hold you a little tighter or loosen its hold. To end the hug, let go and break contact with the sensor area. Say “Pat my back” to ask Moya to give gentle, rhythmic pats with <strong>one arm</strong>.</p>",
             "open": false
           }
         },
         "q_diff": {
           "type": "question",
           "settings": {
-            "question": "What happens when I hug Moya?",
-            "answer": "<p>When you lean in, Moya can wrap its arms around you. While you’re close, you can feel its breathing motion and gentle warmth.</p>",
+            "question": "How does Moya respond to voice and touch?",
+            "answer": "<p>Moya supports conversations and voice commands in English. It follows the context of the<br/>conversation as you ask follow-up questions or change topics. When you gently stroke its<br/>head, Moya can respond with a change in expression or a soft sound.</p>",
             "open": false
           }
         },
         "q_talk": {
           "type": "question",
           "settings": {
-            "question": "Can I talk with Moya?",
-            "answer": "<p>Yes. Tell Moya how your day went or start with whatever’s on your mind. You can try a sample chat on the <a href=\"/#shopify-section-moya_talk\">home page</a>.</p>",
+            "question": "What does Sleep Mode do?",
+            "answer": "<p>Say “Good night, Moya” to enter Sleep Mode. Moya dims its eyes, and its replies become softer<br/>and shorter. As you wind down, you can feel its body gently rise and fall as it simulates<br/>breathing, or ask for gentle pats. Say “Wake up, Moya” to return to Awake Mode.</p>",
+            "open": false
+          }
+        },
+        "question_ynwKDA": {
+          "type": "question",
+          "settings": {
+            "question": "How do I set an alarm on Moya?",
+            "answer": "<p>You can set a one-time or recurring alarm by voice or in the Moya app. For example, say “Wake<br/>me up at seven tomorrow.”</p>",
             "open": false
           }
         },
         "cat_features": {
           "type": "category",
           "settings": {
-            "title": "Features and setup"
+            "title": "App & Subscriptions"
           }
         },
         "q_hug": {
           "type": "question",
           "settings": {
-            "question": "How does Moya hug back?",
-            "answer": "<p>Sensors in Moya’s chest and belly pick up your touch. Flexible air chambers move the padded arms around you. Lean away or use a voice command to release the hug.</p>",
+            "question": "What do I need to set up Moya?",
+            "answer": "<p>The Moya app guides you through creating or signing in to your account, pairing your device,<br/>and connecting it to your network. You can also use the app to turn the warming feature on or<br/>off, adjust the brightness of Moya’s eyes, and check the battery level.</p>",
             "open": false
           }
         },
         "q_rhythm": {
           "type": "question",
           "settings": {
-            "question": "What is Calming Rhythm mode?",
-            "answer": "<p>Rest your hand against Moya and feel it slowly rise and fall. Settle in and breathe at your own pace.</p>",
+            "question": "What is the difference between Lite and Pro?",
+            "answer": "<p><strong>Lite</strong> includes Moya’s core features, including English conversations, touch responses, hugs, gentle pats, Sleep Mode, and alarms. Moya can also carry context from recent chats into later conversations.</p><p><strong>Pro</strong> adds long-term memory, so Moya can pick up on people and topics you mentioned inearlier conversations. It can also personalize wake-up messages using your preferred name and the plans you've shared.<br/><br/><strong>Dreams<br/></strong>Revisit Moya’s dreams—a little gift for you.<br/><br/><strong>Memories<br/></strong>Mark the highlights of your conversations, and keep moments of comfort and encouragement close.</p>",
             "open": false
           }
         },
         "q_noise": {
           "type": "question",
           "settings": {
-            "question": "How loud is Moya?",
-            "answer": "<p>Moya is designed to run at around 45 dB. What you hear depends on the movement and the room.</p>",
-            "open": false
-          }
-        },
-        "q_app": {
-          "type": "question",
-          "settings": {
-            "question": "What can I do in the Moya app?",
-            "answer": "<p>The product guide will cover app features and setup. For current availability and device compatibility, email <a href=\"mailto:info@moya.com\">info@moya.com</a>.</p>",
-            "open": false
-          }
-        },
-        "q_power": {
-          "type": "question",
-          "settings": {
-            "question": "How do I turn Moya on and off?",
-            "answer": "<p>The quick-start guide walks you through turning Moya on and off. If you have a setup question before you order, email <a href=\"mailto:info@moya.com\">info@moya.com</a>.</p>",
+            "question": "How do I subscribe to Pro or manage my subscription?",
+            "answer": "<p>Visit the subscription section of the Moya app to explore Pro options, check your current plan<br/>and subscription status, or manage your subscription.</p>",
             "open": false
           }
         },
         "cat_materials": {
           "type": "category",
           "settings": {
-            "title": "Materials and care"
+            "title": "Materials & Care"
           }
         },
         "q_made_of": {
           "type": "question",
           "settings": {
-            "question": "What is Moya made of?",
-            "answer": "<p>Moya has a removable cover in soft, textured plush and a slow-recovery core for gentle support. Follow the care label when you wash the cover.</p>",
+            "question": "What is Moya’s plush cover made of?",
+            "answer": "<p>The cover is made from 95% nylon and 5% polyester. The fine, fur-like pile is soft and feels cool on first contact. The fabric stretches and conforms as you hug Moya. The fibers are firmly anchored to help reduce shedding, and the pattern is integrated into the fabric for a smooth feel.</p>",
             "open": false
           }
         },
         "q_clean": {
           "type": "question",
           "settings": {
-            "question": "How do I clean Moya?",
-            "answer": "<p>Unplug Moya before cleaning. Remove the cover and follow its care label. Keep the electronics dry.</p>",
-            "open": false
-          }
-        },
-        "q_sensitive": {
-          "type": "question",
-          "settings": {
-            "question": "What if I’m sensitive to certain fabrics?",
-            "answer": "<p>If you’re sensitive to certain materials, email us for the fabric details before you order.</p>",
+            "question": "How do I remove and wash Moya’s cover?",
+            "answer": "<p>Undo the hook-and-loop fastener to remove the cover. For best results, hand wash with a pH-neutral detergent in water no warmer than 86°F (30°C). Gently press out excess water, then brush the pile in the direction it lies. Lay the cover flat to dry in the shade, away from direct sunlight, and put it back on once fully dry. Do not wring, bleach, hang to dry, tumble dry, iron, or dry-clean.</p>",
             "open": false
           }
         },
         "cat_safety": {
           "type": "category",
           "settings": {
-            "title": "Safety and privacy"
+            "title": "Product Details"
           }
         },
         "q_sleep": {
           "type": "question",
           "settings": {
-            "question": "Can I use Moya before bed?",
-            "answer": "<p>Yes. You can settle in with Moya’s gentle breathing motion and optional warmth. Follow the safety instructions in the product manual.</p>",
+            "question": "What are Moya’s dimensions and weight?",
+            "answer": "<p>Moya is <strong>26.8 inches high, 18.9 inches wide, and 15.4 inches deep</strong> (68 × 48 × 39 cm) and weighs about <strong>11 lb (5 kg)</strong>. Its arms span about <strong>55 inches (1.4 m)</strong> when fully extended.</p>",
             "open": false
           }
         },
         "q_conversations": {
           "type": "question",
           "settings": {
-            "question": "How does Moya handle my conversations?",
-            "answer": "<p>Email <a href=\"mailto:info@moya.com\">info@moya.com</a> to ask about conversation storage and deletion before turning on connected features.</p>",
+            "question": "How do I charge Moya, and how long does a full charge last?",
+            "answer": "<p>Connect the included power adapter to the charging port on the lower right of Moya’s back. You can check the charging status in the Moya app. Battery life varies with use. As a guide, a full charge lasts about <strong>2 hours with frequent hugs and pats</strong>, or about <strong>24 hours with mostly conversation and occasional hugs and pats.</strong></p>",
             "open": false
           }
         },
         "q_privacy": {
           "type": "question",
           "settings": {
-            "question": "Where can I find Moya’s privacy information?",
-            "answer": "<p>See the privacy information for the connected service. You can also email questions about your data to <a href=\"mailto:info@moya.com\">info@moya.com</a>.</p>",
-            "open": false
-          }
-        },
-        "q_certs": {
-          "type": "question",
-          "settings": {
-            "question": "Which certifications apply to Moya?",
-            "answer": "<p>Email us with your location and model number so we can help you find the relevant certification documents.</p>",
+            "question": "What is included with Moya?",
+            "answer": "<p>Each set includes one Moya with its removable plush cover, a power adapter, a thank-you gift<br/>set, and a user manual.</p>",
             "open": false
           }
         },
         "cat_who": {
           "type": "category",
           "settings": {
-            "title": "Who it’s for"
+            "title": "Privacy"
           }
         },
         "q_audience": {
           "type": "question",
           "settings": {
-            "question": "Who is Moya for?",
-            "answer": "<p>Moya is for ages 14 and up. Think a chat on the couch, a hug after work, or a few quiet minutes at the end of the day.</p>",
+            "question": "How does voice activation work?",
+            "answer": "<p>Moya responds to your voice when you call its name.</p>",
             "open": false
           }
         },
         "q_medical": {
           "type": "question",
           "settings": {
-            "question": "What is Moya designed for?",
-            "answer": "<p>Moya is made for everyday moments at home, like talking, hugging, or unwinding before bed.</p>",
+            "question": "Does Moya have a camera?",
+            "answer": "<p>No. Moya does not have a camera.</p>",
             "open": false
           }
         },
-        "q_age": {
+        "category_mBPpkb": {
+          "type": "category",
+          "settings": {
+            "title": "Support"
+          }
+        },
+        "question_yGnCUM": {
           "type": "question",
           "settings": {
-            "question": "What age is Moya for?",
-            "answer": "<p>Moya is designed for ages 14 and up. Follow the age and safety guidance in the product manual.</p>",
+            "question": "How can I contact the Moya team?",
+            "answer": "<p>For any other questions, email the Moya team at <a href=\"mailto:support@soulx.world\" title=\"mailto:support@soulx.world\">support@soulx.world</a>.</p>",
             "open": false
           }
         }
@@ -518,32 +534,30 @@
         "q_what_is",
         "q_diff",
         "q_talk",
+        "question_ynwKDA",
         "cat_features",
         "q_hug",
         "q_rhythm",
         "q_noise",
-        "q_app",
-        "q_power",
         "cat_materials",
         "q_made_of",
         "q_clean",
-        "q_sensitive",
         "cat_safety",
         "q_sleep",
         "q_conversations",
         "q_privacy",
-        "q_certs",
         "cat_who",
         "q_audience",
         "q_medical",
-        "q_age"
+        "category_mBPpkb",
+        "question_yGnCUM"
       ],
       "settings": {
-        "heading": "Before you order",
+        "heading": "Moya FAQ",
         "background": "#f0f0ef",
         "text_color": "#000000",
-        "muted_color": "#4f5450",
-        "accent_color": "#385950",
+        "muted_color": "#000000",
+        "accent_color": "#000000",
         "padding_block": 96,
         "single_open": false,
         "enable_motion": true,
@@ -551,10 +565,10 @@
         "empty_answer": "Please contact our team for more information.",
         "enable_schema": true,
         "show_waitlist": true,
-        "waitlist_heading": "Email for early access",
+        "waitlist_heading": "Get Early Access",
         "waitlist_placeholder": "you@example.com",
         "waitlist_button": "Join the waitlist",
-        "waitlist_caption": "Get notified about launch updates and new companion experiences.",
+        "waitlist_caption": "Be among the first to bring Moya home.",
         "waitlist_success": "Thanks for joining! We’ll keep you updated."
       }
     }

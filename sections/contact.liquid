@@ -6,6 +6,64 @@
   #shopify-section-{{ section.id }} {
     --section-stack-intro: {% if text_position == 'center' %}66.6667%{% elsif section.settings.contact_form_size == 'small' %}50%{% else %}41.6667%{% endif %};
     --section-stack-main: {% if section.settings.contact_form_size == 'small' %}50%{% else %}58.3334%{% endif %};
+    font-family: 'Albert Sans', var(--text-font-family), Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #shopify-section-{{ section.id }} .subheading {
+    font-family: 'Albert Sans', var(--text-font-family), Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+
+  #shopify-section-{{ section.id }} .h2 {
+    font-family: 'Albert Sans', var(--heading-font-family), Arial, sans-serif;
+    font-size: clamp(28px, 3.2vw, 46px);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    text-transform: none;
+  }
+
+  #shopify-section-{{ section.id }} .prose {
+    font-family: 'Albert Sans', var(--text-font-family), Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  #shopify-section-{{ section.id }} :is(.input, .textarea, .select, .floating-label) {
+    font-family: 'Albert Sans', var(--text-font-family), Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+  }
+
+  #shopify-section-{{ section.id }} .button {
+    font-family: 'Albert Sans', var(--text-font-family), Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 550;
+    letter-spacing: -0.01em;
+  }
+
+  @media (min-width: 1150px) {
+    #shopify-section-{{ section.id }} .section-stack--horizontal .section-stack__intro > .prose {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    #shopify-section-{{ section.id }} .section-stack--horizontal .contact-description:not(:first-child) {
+      margin-block-start: auto;
+      padding-block-start: var(--spacing-5);
+    }
+  }
+
+  @media (max-width: 749px) {
+    #shopify-section-{{ section.id }} .prose {
+      font-size: 15px;
+    }
   }
 </style>
 
@@ -19,12 +77,15 @@
       {%- endif -%}
 
       {%- if section.settings.title != blank -%}
-        <h2 class="h2">
+        {%- assign heading_tag = section.settings.heading_tag | default: 'h2' -%}
+        <{{ heading_tag }} class="h2">
           {%- render 'styled-text', content: section.settings.title, text_color: section.settings.heading_color, gradient: section.settings.heading_gradient -%}
-        </h2>
+        </{{ heading_tag }}>
       {%- endif -%}
 
-      {{- section.settings.content -}}
+      {%- if section.settings.content != blank -%}
+        <div class="contact-description">{{ section.settings.content }}</div>
+      {%- endif -%}
     {%- endcapture -%}
 
     {%- if content != blank -%}
@@ -128,6 +189,18 @@
       "id": "title",
       "label": "Heading",
       "default": "Do you have any question?"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading tag",
+      "info": "Use H1 only once per page (e.g. when Page main heading is hidden).",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ],
+      "default": "h2"
     },
     {
       "type": "richtext",

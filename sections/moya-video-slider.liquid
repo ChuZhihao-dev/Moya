@@ -31,10 +31,11 @@
           <video
             aria-label="{{ title | escape }}"
             muted playsinline preload="none"
-            {% if cover != blank %}poster="{{ cover | image_url: width: 1920 }}"{% endif %}
-          >
+            {% if cover != blank %}data-poster="{{ cover | image_url: width: 1920 }}"{% endif %}
+          ></video>
+          <template>
             {% render 'moya-video-sources', video: film %}
-          </video>
+          </template>
           {% unless control_rendered %}
             {% assign control_rendered = true %}
             <button type="button" class="moya-films__control" aria-label="Play film">

@@ -50,8 +50,8 @@
 .moya-specs__box-media {
   width: 100%;
   aspect-ratio: 1 / 1;
-  background: #ffffff;
-  border-radius: 14px;
+  background: transparent;
+  border-radius: 0;
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -73,6 +73,30 @@
   line-height: 1.4;
   color: var(--moya-specs-ink, #000000);
   text-align: center;
+}
+
+.moya-specs__box-extra {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 32px;
+  text-align: center;
+  color: var(--moya-specs-ink, #000000);
+}
+
+.moya-specs__box-extra-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  display: block;
+}
+
+.moya-specs__box-extra-title {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
 }
 
 /* Details spec table (clean borderless rows) */
@@ -122,9 +146,12 @@
     margin-right: min(2.778vw, 40px);
   }
 
-  .moya-specs__col--box { display: contents; }
-  .moya-specs__col--box .moya-specs__heading {
-    grid-column: 1 / -1;
+  .moya-specs__col--box,
+  .moya-specs__col--details {
+    display: contents;
+  }
+
+  .moya-specs__heading {
     margin: 0;
     font-size: 46px;
     font-weight: 600;
@@ -132,20 +159,35 @@
     letter-spacing: -.035em;
   }
 
+  .moya-specs__col--box .moya-specs__heading {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .moya-specs__col--details .moya-specs__heading {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
   .moya-specs__box-panel {
+    grid-column: 1;
+    grid-row: 2;
     align-self: stretch;
     min-height: 474px;
-    padding: 40px 10px;
+    padding: 36px 28px 34px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px 0;
-    background: #fff;
-    border: 1px solid #cfdad5;
+    gap: 24px 16px;
+    background: var(--moya-specs-surface, #f0f0ef);
+    border: 0;
   }
 
   .moya-specs__box-media { max-width: 286px; }
   .moya-specs__box-media img { padding: 0; }
-  .moya-specs__col--details .moya-specs__heading { display: none; }
-  .moya-specs__list { gap: 25px; }
+  .moya-specs__list {
+    grid-column: 2;
+    grid-row: 2;
+    gap: 25px;
+  }
   .moya-specs__key, .moya-specs__val { line-height: 24px; }
 }
 
@@ -200,14 +242,22 @@
 
   .moya-specs__heading--sentence { text-transform: lowercase; }
   .moya-specs__heading--sentence::first-letter { text-transform: uppercase; }
-  .moya-specs__col--details .moya-specs__heading { display: none; }
 
   .moya-specs__box-panel {
-    background: #fff;
-    border: 1px solid #cfdad5;
+    background: var(--moya-specs-surface, #f0f0ef);
+    border: 0;
     border-radius: 24px;
     padding: 26px 16px;
-    gap: 20px 0;
+    gap: 20px 12px;
+  }
+
+  .moya-specs__box-extra {
+    padding-top: 24px;
+  }
+
+  .moya-specs__box-extra-title {
+    font-size: 14px;
+    line-height: 1.35;
   }
 
   .moya-specs__box-media {

@@ -15,7 +15,7 @@
       <h2>{{ section.settings.heading | escape }}</h2>
     {% endif %}
     {% if section.settings.description != blank %}
-      <p>{{ section.settings.description | escape | newline_to_br }}</p>
+      <div class="moya-text-intro__description">{{ section.settings.description }}</div>
     {% endif %}
   </div>
 {% endif %}
@@ -39,11 +39,31 @@
     text-transform: none;
   }
 
-  .moya-text-intro > p {
+  .moya-text-intro__description {
     margin: 0;
     max-width: 80ch;
     font: 400 21px/1.6 var(--text-font-family);
     letter-spacing: normal;
+  }
+
+  .moya-text-intro__description :is(p, ul, ol, h1, h2, h3, h4, h5, h6) {
+    margin: 0;
+  }
+
+  .moya-text-intro__description > * + * {
+    margin-top: 1em;
+  }
+
+  .moya-text-intro__description :is(ul, ol) {
+    display: inline-block;
+    padding-inline-start: 1.25em;
+    text-align: start;
+  }
+
+  .moya-text-intro__description a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
   }
 
   @media (min-width: 750px) and (max-width: 1024px) {
@@ -56,7 +76,7 @@
       font-size: 38px;
     }
 
-    .moya-text-intro > p {
+    .moya-text-intro__description {
       font-size: 18px;
     }
   }
@@ -71,7 +91,7 @@
       font-size: 26px;
     }
 
-    .moya-text-intro > p {
+    .moya-text-intro__description {
       font-size: 15px;
       line-height: 1.2;
       color: #62625F;
@@ -93,10 +113,10 @@
       "default": "A hug says a lot."
     },
     {
-      "type": "textarea",
+      "type": "richtext",
       "id": "description",
       "label": "Description",
-      "default": "Love in a hug / Ease in a hug / Comfort in a hug"
+      "default": "<p>Love in a hug / Ease in a hug / Comfort in a hug</p>"
     },
     { "type": "color", "id": "background", "label": "Background", "default": "#faf9f7" },
     { "type": "color", "id": "text_color", "label": "Text color", "default": "#000000" },
